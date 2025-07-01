@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Bell } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+} from "./ui/collapsible";
+import { Button } from "./ui/button";
 
 const notices = [
   {

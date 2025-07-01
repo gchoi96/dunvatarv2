@@ -1,10 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 import {
   GetAvatarPartsParams,
   GetAvatarPartsResponseDto,
   CreateAvatarPartRequestDto,
-  GetAvatarPartResponseDto,
-  UpdateAvatarPartPriceRequestDto,
   GetLookListParams,
   GetLookListResponseDto,
   PostLookRequestDto,
@@ -19,25 +17,32 @@ import {
   GetNoticeListParams,
   GetNoticeListResponseDto,
   GetNoticeDetailResponseDto,
-} from '@/types/api';
+} from "@/types/api";
 
 // API 기본 URL 설정
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000';
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000";
 
 // axios 인스턴스 생성
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
+
+type ResponseType<T> = {
+  data: T;
+  statusCode: number;
+  message?: string;
+};
 
 // 요청 인터셉터
 apiClient.interceptors.request.use(
   (config) => {
     // 로그인 토큰이 있으면 헤더에 추가
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -56,8 +61,8 @@ apiClient.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // 토큰 만료 시 로그아웃 처리
-      localStorage.removeItem('token');
-      window.location.href = '/login';
+      localStorage.removeItem("token");
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }
@@ -66,14 +71,18 @@ apiClient.interceptors.response.use(
 // 아바타 파츠 API
 export const avatarPartApi = {
   // 아바타 파츠 목록 조회
-  getAvatarParts: async (params?: GetAvatarPartsParams): Promise<GetAvatarPartsResponseDto> => {
-    const response = await apiClient.get('/avatar-part', { params });
+  getAvatarParts: async (
+    params?: GetAvatarPartsParams
+  ): Promise<GetAvatarPartsResponseDto> => {
+    const response = await apiClient.get("/avatar-part", { params });
     return response.data;
   },
 
   // 아바타 파츠 생성
-  createAvatarPart: async (data: CreateAvatarPartRequestDto): Promise<GetAvatarPartResponseDto> => {
-    const response = await apiClient.post('/avatar-part', data);
+  createAvatarPart: async (
+    data: CreateAvatarPartRequestDto
+  ): Promise<GetAvatarPartResponseDto> => {
+    const response = await apiClient.post("/avatar-part", data);
     return response.data;
   },
 
@@ -82,25 +91,23 @@ export const avatarPartApi = {
     const response = await apiClient.get(`/avatar-part/${id}`);
     return response.data;
   },
-
-  // 아바타 파츠 가격 업데이트
-  updateAvatarPartPrice: async (id: number, data: UpdateAvatarPartPriceRequestDto): Promise<GetAvatarPartResponseDto> => {
-    const response = await apiClient.patch(`/avatar-part/${id}/price`, data);
-    return response.data;
-  },
 };
 
 // 룩 API
 export const lookApi = {
   // 룩 목록 조회
-  getLookList: async (params?: GetLookListParams): Promise<GetLookListResponseDto> => {
-    const response = await apiClient.get('/look', { params });
+  getLookList: async (
+    params?: GetLookListParams
+  ): Promise<ResponseType<GetLookListResponseDto>> => {
+    const response = await apiClient.get("/look", { params });
     return response.data;
   },
 
   // 룩 생성
-  createLook: async (data: PostLookRequestDto): Promise<PostLookResponseDto> => {
-    const response = await apiClient.post('/look', data);
+  createLook: async (
+    data: PostLookRequestDto
+  ): Promise<PostLookResponseDto> => {
+    const response = await apiClient.post("/look", data);
     return response.data;
   },
 
@@ -111,7 +118,10 @@ export const lookApi = {
   },
 
   // 룩 수정
-  updateLook: async (id: number, data: PatchLookRequestDto): Promise<GetLookDetailResponseDto> => {
+  updateLook: async (
+    id: number,
+    data: PatchLookRequestDto
+  ): Promise<GetLookDetailResponseDto> => {
     const response = await apiClient.patch(`/look/${id}`, data);
     return response.data;
   },
@@ -129,19 +139,25 @@ export const lookApi = {
   },
 
   // 룩 미리보기 생성
-  createPreview: async (lookId: number): Promise<PostLookPreviewResponseDto> => {
-    const response = await apiClient.post('/look/previews', { lookId });
+  createPreview: async (
+    lookId: number
+  ): Promise<PostLookPreviewResponseDto> => {
+    const response = await apiClient.post("/look/previews", { lookId });
     return response.data;
   },
 
   // 룩 애니메이션 미리보기 생성
-  createAnimationPreview: async (data: PostLookAnimationPreviewRequestDto): Promise<PostLookAnimationResponseDto> => {
-    const response = await apiClient.post('/look/previews/animations', data);
+  createAnimationPreview: async (
+    data: PostLookAnimationPreviewRequestDto
+  ): Promise<PostLookAnimationResponseDto> => {
+    const response = await apiClient.post("/look/previews/animations", data);
     return response.data;
   },
 
   // 룩 애니메이션 조회
-  getLookAnimations: async (id: number): Promise<PostLookAnimationResponseDto[]> => {
+  getLookAnimations: async (
+    id: number
+  ): Promise<PostLookAnimationResponseDto[]> => {
     const response = await apiClient.get(`/look/${id}/animations`);
     return response.data;
   },
@@ -150,8 +166,10 @@ export const lookApi = {
 // 공지사항 API
 export const noticeApi = {
   // 공지사항 목록 조회
-  getNoticeList: async (params?: GetNoticeListParams): Promise<GetNoticeListResponseDto> => {
-    const response = await apiClient.get('/notice', { params });
+  getNoticeList: async (
+    params?: GetNoticeListParams
+  ): Promise<GetNoticeListResponseDto> => {
+    const response = await apiClient.get("/notice", { params });
     return response.data;
   },
 
@@ -162,4 +180,4 @@ export const noticeApi = {
   },
 };
 
-export default apiClient; 
+export default apiClient;

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/layout/navigation";
-import { QueryProvider } from "@/components/providers/query-provider";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import Footer from "@/components/layout/footer";
+import Navigation from "@/app/_components/navigation";
+import { QueryProvider } from "@/app/_components/providers/query-provider";
+import { ThemeProvider } from "@/app/_components/providers/theme-provider";
+import Footer from "@/app/_components/footer";
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
@@ -24,11 +24,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body
-        className={`${notoSansKr.variable} font-sans antialiased`}
-      >
+      <body className={`${notoSansKr.variable} font-sans antialiased`}>
         <QueryProvider>
-          <ThemeProvider             
+          <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem

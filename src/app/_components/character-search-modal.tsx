@@ -1,15 +1,21 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
 
 interface CharacterSearchModalProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSearch: (server: string, nickname: string) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSearch: (server: string, nickname: string) => void;
 }
 
 const servers = [
@@ -20,16 +26,20 @@ const servers = [
   { value: "hilder", label: "힐더" },
   { value: "prey", label: "프레이" },
   { value: "siroco", label: "시로코" },
-]
+];
 
-export function CharacterSearchModal({ open, onOpenChange, onSearch }: CharacterSearchModalProps) {
-  const [server, setServer] = useState("anton")
-  const [nickname, setNickname] = useState("")
+export function CharacterSearchModal({
+  open,
+  onOpenChange,
+  onSearch,
+}: CharacterSearchModalProps) {
+  const [server, setServer] = useState("anton");
+  const [nickname, setNickname] = useState("");
 
   const handleSearch = () => {
-    onSearch(server, nickname)
-    onOpenChange(false)
-  }
+    onSearch(server, nickname);
+    onOpenChange(false);
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -64,5 +74,5 @@ export function CharacterSearchModal({ open, onOpenChange, onSearch }: Character
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

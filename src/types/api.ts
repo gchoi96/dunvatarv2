@@ -1,14 +1,4 @@
 // 기본 타입 정의
-export type JOB =
-  | "BERSERKER"
-  | "SOUL_BENDER"
-  | "ASURA"
-  | "BLADE_MASTER"
-  | "SWORD_MASTER"
-  | "DARK_TEMPLAR"
-  | "CREATOR"
-  | "VAGABOND"
-  | "DEMON_SLAYER";
 
 export type SLOT =
   | "HAIR"
@@ -36,7 +26,7 @@ export type AVATAR_PART_ORDER_TYPE =
   | "NAME_ASC"
   | "NAME_DESC";
 
-export type LOOK_ORDER_TYPE = "LATEST" | "VIEWS" | "LIKES" | "OLDEST";
+export type LOOK_ORDER_TYPE = "LATEST" | "VIEWS" | "LIKES";
 
 // 아바타 파츠 관련 타입
 export interface AvatarPart {
@@ -61,7 +51,7 @@ export interface GetAvatarPartsResponseDto {
 export interface CreateAvatarPartRequestDto {
   name: string;
   slot: SLOT;
-  job: JOB;
+  job: string;
   price: number;
   imageUrl: string;
   description?: string;
@@ -102,14 +92,14 @@ export interface PaginationInfoDto {
 }
 
 export interface GetLookListResponseDto {
-  data: LookSummary[];
+  items: LookSummary[];
   pagination: PaginationInfoDto;
 }
 
 export interface PostLookRequestDto {
   title: string;
   description?: string;
-  job: JOB;
+  job: string;
   avatarPartIds: number[];
 }
 
@@ -190,17 +180,16 @@ export interface GetAvatarPartsParams {
   page?: number;
   limit?: number;
   slot?: SLOT;
-  job?: JOB;
+  job?: string;
   order?: AVATAR_PART_ORDER_TYPE;
   search?: string;
 }
 
 export interface GetLookListParams {
   page?: number;
-  limit?: number;
-  job?: JOB;
-  order?: LOOK_ORDER_TYPE;
-  search?: string;
+  job?: string;
+  order?: string;
+  avatarPartIds?: string[];
 }
 
 export interface GetNoticeListParams {

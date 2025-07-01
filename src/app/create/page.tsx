@@ -1,13 +1,28 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Save, Share2, RotateCcw, Download, Palette, Plus, X } from "lucide-react"
-import { ItemSelectionSidebar } from "@/components/item-selection-sidebar"
-import { ColorPalette } from "@/components/color-palette"
-import { AnimationControls } from "@/components/animation-control"
+import { useState } from "react";
+import Image from "next/image";
+
+import {
+  Save,
+  Share2,
+  RotateCcw,
+  Download,
+  Palette,
+  Plus,
+  X,
+} from "lucide-react";
+import { ItemSelectionSidebar } from "@/app/_components/item-selection-sidebar";
+import { ColorPalette } from "@/app/_components/color-palette";
+import { AnimationControls } from "@/app/_components/animation-control";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../_components/ui/select";
+import { Button } from "../_components/ui/button";
 
 // 더미 데이터
 const itemCategories = [
@@ -17,7 +32,7 @@ const itemCategories = [
   { id: "bottom", name: "하의" },
   { id: "shoes", name: "신발" },
   { id: "weapon", name: "무기" },
-]
+];
 
 const characterClasses = [
   { value: "all", label: "직업 선택" },
@@ -36,87 +51,175 @@ const characterClasses = [
   { value: "마창사", label: "마창사" },
   { value: "총검사", label: "총검사" },
   { value: "아처", label: "아처" },
-]
+];
 
 const itemsData = {
   head: [
-    { id: "h1", name: "그레이트 헬름", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "h2", name: "마법사의 모자", rarity: "에픽", imageUrl: "/placeholder.svg" },
-    { id: "h3", name: "닌자 두건", rarity: "레어", imageUrl: "/placeholder.svg" },
+    {
+      id: "h1",
+      name: "그레이트 헬름",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "h2",
+      name: "마법사의 모자",
+      rarity: "에픽",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "h3",
+      name: "닌자 두건",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
   ],
   face: [
-    { id: "f1", name: "전사의 안대", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "f2", name: "마법 안경", rarity: "유니크", imageUrl: "/placeholder.svg" },
-    { id: "f3", name: "암살자의 마스크", rarity: "에픽", imageUrl: "/placeholder.svg" },
+    {
+      id: "f1",
+      name: "전사의 안대",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "f2",
+      name: "마법 안경",
+      rarity: "유니크",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "f3",
+      name: "암살자의 마스크",
+      rarity: "에픽",
+      imageUrl: "/placeholder.svg",
+    },
   ],
   top: [
-    { id: "t1", name: "용기사의 갑옷", rarity: "에픽", imageUrl: "/placeholder.svg" },
-    { id: "t2", name: "마법 로브", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "t3", name: "그림자 상의", rarity: "유니크", imageUrl: "/placeholder.svg" },
+    {
+      id: "t1",
+      name: "용기사의 갑옷",
+      rarity: "에픽",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "t2",
+      name: "마법 로브",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "t3",
+      name: "그림자 상의",
+      rarity: "유니크",
+      imageUrl: "/placeholder.svg",
+    },
   ],
   bottom: [
-    { id: "b1", name: "강철 레그아머", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "b2", name: "마법사의 바지", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "b3", name: "닌자 하의", rarity: "에픽", imageUrl: "/placeholder.svg" },
+    {
+      id: "b1",
+      name: "강철 레그아머",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "b2",
+      name: "마법사의 바지",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "b3",
+      name: "닌자 하의",
+      rarity: "에픽",
+      imageUrl: "/placeholder.svg",
+    },
   ],
   shoes: [
-    { id: "s1", name: "전투 부츠", rarity: "레어", imageUrl: "/placeholder.svg" },
-    { id: "s2", name: "마법 샌들", rarity: "유니크", imageUrl: "/placeholder.svg" },
-    { id: "s3", name: "그림자 신발", rarity: "레어", imageUrl: "/placeholder.svg" },
+    {
+      id: "s1",
+      name: "전투 부츠",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "s2",
+      name: "마법 샌들",
+      rarity: "유니크",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "s3",
+      name: "그림자 신발",
+      rarity: "레어",
+      imageUrl: "/placeholder.svg",
+    },
   ],
   weapon: [
-    { id: "w1", name: "그레이트소드", rarity: "유니크", imageUrl: "/placeholder.svg" },
-    { id: "w2", name: "마법 지팡이", rarity: "레전더리", imageUrl: "/placeholder.svg" },
+    {
+      id: "w1",
+      name: "그레이트소드",
+      rarity: "유니크",
+      imageUrl: "/placeholder.svg",
+    },
+    {
+      id: "w2",
+      name: "마법 지팡이",
+      rarity: "레전더리",
+      imageUrl: "/placeholder.svg",
+    },
     { id: "w3", name: "쌍검", rarity: "에픽", imageUrl: "/placeholder.svg" },
   ],
-}
+};
 
 export default function CreatePage() {
-  const [selectedItems, setSelectedItems] = useState<Record<string, string | null>>({
+  const [selectedItems, setSelectedItems] = useState<
+    Record<string, string | null>
+  >({
     head: null,
     face: null,
     top: null,
     bottom: null,
     shoes: null,
     weapon: null,
-  })
-  const [itemColors, setItemColors] = useState<Record<string, string>>({})
-  const [isSaveModalOpen, setIsSaveModalOpen] = useState(false)
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [activeCategory, setActiveCategory] = useState("head")
-  const [showColorPalette, setShowColorPalette] = useState<string | null>(null)
-  const [selectedClass, setSelectedClass] = useState("all")
-
+  });
+  const [itemColors, setItemColors] = useState<Record<string, string>>({});
+  const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("head");
+  const [showColorPalette, setShowColorPalette] = useState<string | null>(null);
+  const [selectedClass, setSelectedClass] = useState("all");
 
   const handleSelectItem = (categoryId: string, itemId: string) => {
     setSelectedItems((prev) => ({
       ...prev,
       [categoryId]: prev[categoryId] === itemId ? null : itemId,
-    }))
-  }
+    }));
+  };
 
   const getSelectedItem = (categoryId: string) => {
-    const itemId = selectedItems[categoryId]
-    if (!itemId) return null
-    return itemsData[categoryId as keyof typeof itemsData].find((item) => item.id === itemId)
-  }
+    const itemId = selectedItems[categoryId];
+    if (!itemId) return null;
+    return itemsData[categoryId as keyof typeof itemsData].find(
+      (item) => item.id === itemId
+    );
+  };
 
   const handleSave = (formData: LookFormData) => {
-    console.log("Saving look with data:", formData)
+    console.log("Saving look with data:", formData);
     // 실제로는 여기서 저장 로직 구현
-  }
+  };
 
   const handleColorSelect = (itemKey: string, color: string) => {
     setItemColors((prev) => ({
       ...prev,
       [itemKey]: color,
-    }))
-    setShowColorPalette(null)
-  }
+    }));
+    setShowColorPalette(null);
+  };
 
   const getCurrentItems = () => {
-    return itemsData[activeCategory as keyof typeof itemsData] || []
-  }
+    return itemsData[activeCategory as keyof typeof itemsData] || [];
+  };
 
   return (
     <div className="space-y-6 py-4">
@@ -129,7 +232,10 @@ export default function CreatePage() {
             </SelectTrigger>
             <SelectContent>
               {characterClasses.map((characterClass) => (
-                <SelectItem key={characterClass.value} value={characterClass.value}>
+                <SelectItem
+                  key={characterClass.value}
+                  value={characterClass.value}
+                >
                   {characterClass.label}
                 </SelectItem>
               ))}
@@ -137,19 +243,34 @@ export default function CreatePage() {
           </Select>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" className="rounded-full bg-transparent">
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-full bg-transparent"
+          >
             <RotateCcw className="mr-2 h-4 w-4" />
             초기화
           </Button>
-          <Button variant="outline" size="sm" className="rounded-full bg-transparent">
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-full bg-transparent"
+          >
             <Download className="mr-2 h-4 w-4" />
             이미지 저장
           </Button>
-          <Button variant="outline" size="sm" className="rounded-full bg-transparent">
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-full bg-transparent"
+          >
             <Share2 className="mr-2 h-4 w-4" />
             공유하기
           </Button>
-          <Button className="rounded-full" onClick={() => setIsSaveModalOpen(true)}>
+          <Button
+            className="rounded-full"
+            onClick={() => setIsSaveModalOpen(true)}
+          >
             <Save className="mr-2 h-4 w-4" />
             저장하기
           </Button>
@@ -161,7 +282,12 @@ export default function CreatePage() {
           {/* 아바타 미리보기 */}
           <div className="relative overflow-hidden rounded-xl border bg-muted/30">
             <div className="flex aspect-[4/3] items-center justify-center">
-              <Image src="https://storage.googleapis.com/dfscouter-avatar/thumbnail/02129c1b-f91e-4faf-9924-ee02459cc7e3.png" alt="아바타 미리보기" fill className="object-contain" />
+              <Image
+                src="https://storage.googleapis.com/dfscouter-avatar/thumbnail/02129c1b-f91e-4faf-9924-ee02459cc7e3.png"
+                alt="아바타 미리보기"
+                fill
+                className="object-contain"
+              />
               <span className="sr-only">아바타 미리보기</span>
             </div>
           </div>
@@ -188,13 +314,15 @@ export default function CreatePage() {
             </div>
             <div className="space-y-4">
               {itemCategories.map((category) => {
-                const selectedItem = getSelectedItem(category.id)
-                const itemKey = `${category.id}_${selectedItem?.id}`
-                const currentColor = itemColors[itemKey]
+                const selectedItem = getSelectedItem(category.id);
+                const itemKey = `${category.id}_${selectedItem?.id}`;
+                const currentColor = itemColors[itemKey];
 
                 return (
                   <div key={category.id}>
-                    <div className="text-sm font-medium text-muted-foreground mb-2">{category.name}</div>
+                    <div className="text-sm font-medium text-muted-foreground mb-2">
+                      {category.name}
+                    </div>
                     {selectedItem ? (
                       <div className="space-y-3">
                         {/* Detail 페이지 스타일의 아이템 카드 */}
@@ -214,15 +342,22 @@ export default function CreatePage() {
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm">{selectedItem.name}</p>
+                            <p className="font-medium text-sm">
+                              {selectedItem.name}
+                            </p>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                               <span>{category.name}</span>
                               <span>•</span>
-                              <span className="text-primary">{selectedItem.rarity}</span>
+                              <span className="text-primary">
+                                {selectedItem.rarity}
+                              </span>
                             </div>
                             <div className="flex items-center gap-3 mt-2">
                               <div className="text-xs text-muted-foreground">
-                                <span className="font-medium text-foreground">100,000,000</span> 골드
+                                <span className="font-medium text-foreground">
+                                  100,000,000
+                                </span>{" "}
+                                골드
                               </div>
                               {currentColor && (
                                 <div className="flex items-center gap-1">
@@ -233,7 +368,9 @@ export default function CreatePage() {
                                     height={12}
                                     className="opacity-70"
                                   />
-                                  <span className="text-xs text-muted-foreground">염색됨</span>
+                                  <span className="text-xs text-muted-foreground">
+                                    염색됨
+                                  </span>
                                 </div>
                               )}
                             </div>
@@ -242,7 +379,9 @@ export default function CreatePage() {
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 rounded-full flex-shrink-0"
-                            onClick={() => handleSelectItem(category.id, selectedItem.id)}
+                            onClick={() =>
+                              handleSelectItem(category.id, selectedItem.id)
+                            }
                           >
                             <X className="h-4 w-4" />
                             <span className="sr-only">제거</span>
@@ -257,7 +396,11 @@ export default function CreatePage() {
                               variant="outline"
                               size="sm"
                               className="rounded-full h-8 bg-transparent"
-                              onClick={() => setShowColorPalette(showColorPalette === itemKey ? null : itemKey)}
+                              onClick={() =>
+                                setShowColorPalette(
+                                  showColorPalette === itemKey ? null : itemKey
+                                )
+                              }
                             >
                               <Palette className="mr-2 h-3 w-3" />
                               색상 선택
@@ -269,10 +412,17 @@ export default function CreatePage() {
                               <span>현재 색상:</span>
                               <div
                                 className="w-4 h-4 rounded border"
-                                style={{ backgroundColor: currentColor === "transparent" ? "#f0f0f0" : currentColor }}
+                                style={{
+                                  backgroundColor:
+                                    currentColor === "transparent"
+                                      ? "#f0f0f0"
+                                      : currentColor,
+                                }}
                               />
                               <span className="text-muted-foreground">
-                                {currentColor === "transparent" ? "기본색" : currentColor}
+                                {currentColor === "transparent"
+                                  ? "기본색"
+                                  : currentColor}
                               </span>
                             </div>
                           )}
@@ -280,7 +430,9 @@ export default function CreatePage() {
                           {showColorPalette === itemKey && (
                             <div className="p-3 border rounded-lg bg-muted/30">
                               <ColorPalette
-                                onColorSelect={(color) => handleColorSelect(itemKey, color)}
+                                onColorSelect={(color) =>
+                                  handleColorSelect(itemKey, color)
+                                }
                                 selectedColor={currentColor}
                               />
                             </div>
@@ -293,11 +445,10 @@ export default function CreatePage() {
                       </div>
                     )}
                   </div>
-                )
+                );
               })}
             </div>
           </div>
-
         </div>
       </div>
 
@@ -311,7 +462,6 @@ export default function CreatePage() {
         selectedItems={selectedItems}
         onSelectItem={handleSelectItem}
       />
-
     </div>
-  )
+  );
 }

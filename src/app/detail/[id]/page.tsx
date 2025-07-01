@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import {
   Heart,
   Share2,
@@ -10,9 +9,10 @@ import {
   ChevronRight,
   Edit,
 } from "lucide-react";
-import { AnimationControls } from "@/components/animation-control";
+import { AnimationControls } from "@/app/_components/animation-control";
 import { Look } from "@/types/api";
-import AvatarPartCard from "@/components/avatar-part-card";
+import AvatarPartCard from "@/app/_components/avatar-part-card";
+import { Button } from "@/app/_components/ui/button";
 
 const avatarDetail: Look = {
   job: "b9cb48777665de22c006fabaf9a560b3",

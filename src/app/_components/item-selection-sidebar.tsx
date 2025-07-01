@@ -1,23 +1,23 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { Search, X } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { useState } from "react";
+import Image from "next/image";
+import { Search, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { ScrollArea } from "./ui/scroll-area";
+import { Sheet, SheetContent } from "./ui/sheet";
 
 interface ItemSelectionSidebarProps {
-  isOpen: boolean
-  onOpenChange: (open: boolean) => void
-  activeCategory: string
-  onCategoryChange: (category: string) => void
-  items: any[]
-  selectedItems: Record<string, string | null>
-  onSelectItem: (categoryId: string, itemId: string) => void
-  isMobile?: boolean
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  activeCategory: string;
+  onCategoryChange: (category: string) => void;
+  items: any[];
+  selectedItems: Record<string, string | null>;
+  onSelectItem: (categoryId: string, itemId: string) => void;
+  isMobile?: boolean;
 }
 
 const itemCategories = [
@@ -31,7 +31,7 @@ const itemCategories = [
   { id: "hair", name: "머리" },
   { id: "skin", name: "스킨" },
   { id: "misc", name: "무기" },
-]
+];
 
 export function ItemSelectionSidebar({
   isOpen,
@@ -43,9 +43,11 @@ export function ItemSelectionSidebar({
   onSelectItem,
   isMobile = false,
 }: ItemSelectionSidebarProps) {
-  const [searchQuery, setSearchQuery] = useState("")
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredItems = items.filter((item) => item.name.toLowerCase().includes(searchQuery.toLowerCase()))
+  const filteredItems = items.filter((item) =>
+    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-background">
@@ -97,12 +99,17 @@ export function ItemSelectionSidebar({
               key={item.id}
               className={cn(
                 "flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-secondary transition-colors",
-                selectedItems[activeCategory] === item.id && "bg-secondary",
+                selectedItems[activeCategory] === item.id && "bg-secondary"
               )}
               onClick={() => onSelectItem(activeCategory, item.id)}
             >
               <div className="relative h-10 w-10 overflow-hidden rounded-md bg-muted flex-shrink-0">
-                <Image src={item.imageUrl || "/placeholder.svg"} alt={item.name} fill className="object-cover" />
+                <Image
+                  src={item.imageUrl || "/placeholder.svg"}
+                  alt={item.name}
+                  fill
+                  className="object-cover"
+                />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{item.name}</p>
@@ -111,12 +118,14 @@ export function ItemSelectionSidebar({
             </div>
           ))}
           {filteredItems.length === 0 && (
-            <div className="text-center py-8 text-muted-foreground">검색 결과가 없습니다</div>
+            <div className="text-center py-8 text-muted-foreground">
+              검색 결과가 없습니다
+            </div>
           )}
         </div>
       </ScrollArea>
     </div>
-  )
+  );
 
   if (isMobile) {
     return (
@@ -125,17 +134,17 @@ export function ItemSelectionSidebar({
           <SidebarContent />
         </SheetContent>
       </Sheet>
-    )
+    );
   }
 
   return (
     <div
       className={cn(
         "fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 bg-background border-l shadow-lg transform transition-transform duration-300 z-40",
-        isOpen ? "translate-x-0" : "translate-x-full",
+        isOpen ? "translate-x-0" : "translate-x-full"
       )}
     >
       <SidebarContent />
     </div>
-  )
+  );
 }

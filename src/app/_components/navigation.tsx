@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import {  Menu, Search, X } from 'lucide-react';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { cn } from '@/lib/utils';
-import { CharacterSearchModal } from '@/components/character-search-modal';
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, Search, X } from "lucide-react";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
+import { cn } from "@/lib/utils";
+import { CharacterSearchModal } from "@/app/_components/character-search-modal";
+import { Button } from "./ui/button";
 
 const navItems = [
   {
-    href: '/list',
-    label: '룩 목록',
+    href: "/list",
+    label: "룩 목록",
   },
   {
-    href: '/create',
-    label: '쇼룸',
+    href: "/create",
+    label: "쇼룸",
   },
   {
-    href: '/utils',
-    label: '유틸',
+    href: "/utils",
+    label: "유틸",
   },
 ];
 
@@ -27,8 +27,8 @@ export default function Navigation() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const handleCharacterSearch = (server: string, nickname: string) => {
-    console.log("Searching for character:", server, nickname)
-  }
+    console.log("Searching for character:", server, nickname);
+  };
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-xs">
       <div className="container flex h-16 items-center justify-between px-4">
@@ -39,7 +39,11 @@ export default function Navigation() {
             className="sm:hidden rounded-full"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
             <span className="sr-only">메뉴 토글</span>
           </Button>
           <Link href="/" className="flex items-center gap-2">
@@ -49,7 +53,13 @@ export default function Navigation() {
         <div className="hidden sm:flex items-center gap-6">
           <nav className="flex items-center gap-8 text-sm font-medium">
             {navItems.map((item) => (
-              <Link href={item.href} key={item.href} className={'flex items-center gap-2 text-foreground hover:text-primary'}>
+              <Link
+                href={item.href}
+                key={item.href}
+                className={
+                  "flex items-center gap-2 text-foreground hover:text-primary"
+                }
+              >
                 <span>{item.label}</span>
               </Link>
             ))}
@@ -72,7 +82,7 @@ export default function Navigation() {
       <div
         className={cn(
           "sm:hidden fixed inset-0 top-16 z-50 bg-background border-t p-4 transition-transform duration-300",
-          isMenuOpen ? "translate-x-0" : "-translate-x-full",
+          isMenuOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <div className="relative flex items-center mb-6">
@@ -80,8 +90,8 @@ export default function Navigation() {
             variant="ghost"
             className="flex items-center gap-2 text-muted-foreground rounded-full pl-3 pr-4 border w-full justify-start"
             onClick={() => {
-              setIsSearchModalOpen(true)
-              setIsMenuOpen(false)
+              setIsSearchModalOpen(true);
+              setIsMenuOpen(false);
             }}
           >
             <Search className="h-4 w-4" />
@@ -108,4 +118,4 @@ export default function Navigation() {
       />
     </header>
   );
-} 
+}

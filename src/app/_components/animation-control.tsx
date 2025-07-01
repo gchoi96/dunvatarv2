@@ -1,12 +1,18 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Play, Pause, SkipBack, SkipForward, RotateCcw } from "lucide-react"
+import { useState } from "react";
+import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { Button } from "./ui/button";
 
 interface AnimationControlsProps {
-  className?: string
+  className?: string;
 }
 
 // 더미 애니메이션 데이터
@@ -21,39 +27,47 @@ const animations = [
   { id: "jump", name: "점프" },
   { id: "victory", name: "승리" },
   { id: "defeat", name: "패배" },
-]
+];
 
 export function AnimationControls({ className }: AnimationControlsProps) {
-  const [selectedAnimation, setSelectedAnimation] = useState("idle")
-  const [isPlaying, setIsPlaying] = useState(false)
+  const [selectedAnimation, setSelectedAnimation] = useState("idle");
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const handlePlayPause = () => {
-    setIsPlaying(!isPlaying)
-  }
+    setIsPlaying(!isPlaying);
+  };
 
   const handlePrevious = () => {
-    const currentIndex = animations.findIndex((anim) => anim.id === selectedAnimation)
-    const previousIndex = currentIndex > 0 ? currentIndex - 1 : animations.length - 1
-    setSelectedAnimation(animations[previousIndex].id)
-  }
+    const currentIndex = animations.findIndex(
+      (anim) => anim.id === selectedAnimation
+    );
+    const previousIndex =
+      currentIndex > 0 ? currentIndex - 1 : animations.length - 1;
+    setSelectedAnimation(animations[previousIndex].id);
+  };
 
   const handleNext = () => {
-    const currentIndex = animations.findIndex((anim) => anim.id === selectedAnimation)
-    const nextIndex = currentIndex < animations.length - 1 ? currentIndex + 1 : 0
-    setSelectedAnimation(animations[nextIndex].id)
-  }
+    const currentIndex = animations.findIndex(
+      (anim) => anim.id === selectedAnimation
+    );
+    const nextIndex =
+      currentIndex < animations.length - 1 ? currentIndex + 1 : 0;
+    setSelectedAnimation(animations[nextIndex].id);
+  };
 
   const handleReset = () => {
-    setIsPlaying(false)
-  }
+    setIsPlaying(false);
+  };
 
   const handleAnimationChange = (animationId: string) => {
-    setSelectedAnimation(animationId)
-    setIsPlaying(false)
-  }
+    setSelectedAnimation(animationId);
+    setIsPlaying(false);
+  };
 
   return (
-    <div className={`flex flex-col gap-2 sm:flex-row justify-between  ${className}`}>
+    <div
+      className={`flex flex-col gap-2 sm:flex-row justify-between  ${className}`}
+    >
       <div className="flex items-center justify-center gap-4">
         <span className="text-sm font-medium text-muted-foreground">모션:</span>
         <Select value={selectedAnimation} onValueChange={handleAnimationChange}>
@@ -70,19 +84,38 @@ export function AnimationControls({ className }: AnimationControlsProps) {
         </Select>
       </div>
       <div className="flex items-center justify-center gap-2">
-        <Button variant="outline" size="icon" className="rounded-full bg-transparent" onClick={handlePrevious}>
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full bg-transparent"
+          onClick={handlePrevious}
+        >
           <SkipBack className="h-4 w-4" />
           <span className="sr-only">이전 모션</span>
         </Button>
-        <Button variant="default" size="icon" className="rounded-full" onClick={handlePlayPause}>
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        <Button
+          variant="default"
+          size="icon"
+          className="rounded-full"
+          onClick={handlePlayPause}
+        >
+          {isPlaying ? (
+            <Pause className="h-4 w-4" />
+          ) : (
+            <Play className="h-4 w-4" />
+          )}
           <span className="sr-only">{isPlaying ? "일시정지" : "재생"}</span>
         </Button>
-        <Button variant="outline" size="icon" className="rounded-full bg-transparent" onClick={handleNext}>
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full bg-transparent"
+          onClick={handleNext}
+        >
           <SkipForward className="h-4 w-4" />
           <span className="sr-only">다음 모션</span>
         </Button>
       </div>
     </div>
-  )
+  );
 }

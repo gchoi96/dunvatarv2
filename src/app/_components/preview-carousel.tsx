@@ -1,12 +1,12 @@
-import { Card } from "@/components/ui/card";
+import Image from "next/image";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
-import Image from "next/image";
+} from "./ui/carousel";
+import { Card } from "./ui/card";
 
 export default function PreviewCarousel() {
   return (
