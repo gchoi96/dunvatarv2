@@ -1,0 +1,31 @@
+import Link from "next/link"
+import { Mail, MessageCircle } from "lucide-react"
+
+export default function Footer() {
+  return (
+    <footer className="border-t py-6 md:py-0">
+      <div className="container flex flex-col items-center justify-between gap-4 lg:h-16 lg:flex-row">
+        <div className="flex items-center gap-4 flex-col sm:flex-row">
+          <Link href="https://developers.neople.co.kr/main" className="flex items-center gap-1 ">
+            <span className="text-md text-[#B0AFAF]">Powered by</span>
+            <span className="text-md text-[#F7C219]">Neople</span>
+            <span className="text-md text-[#474747]">OpenAPI</span>
+          </Link>
+          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} dunvatar all rights reserved.</p>
+        </div>
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <MessageCircle className="h-4 w-4" />
+              <span>카카오톡: @dunvatar</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Mail className="h-4 w-4" />
+              <span>dunvatar@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
