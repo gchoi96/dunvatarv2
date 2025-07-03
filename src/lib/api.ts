@@ -73,7 +73,7 @@ export const avatarPartApi = {
   // 아바타 파츠 목록 조회
   getAvatarParts: async (
     params?: GetAvatarPartsParams
-  ): Promise<GetAvatarPartsResponseDto> => {
+  ): Promise<ResponseType<GetAvatarPartsResponseDto>> => {
     const response = await apiClient.get("/avatar-part", { params });
     return response.data;
   },

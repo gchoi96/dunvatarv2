@@ -1,4 +1,4 @@
-import { JOB, LOOK_ORDER_TYPE } from "./enum";
+import { JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
 
 export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
   [JOB.SWORDMAN]: {
@@ -53,4 +53,17 @@ export const LOOK_ORDER_TYPE_MAP: Record<
   [LOOK_ORDER_TYPE.LATEST]: { id: "LATEST", display: "최신순" },
   [LOOK_ORDER_TYPE.VIEWS]: { id: "VIEWS", display: "조회순" },
   [LOOK_ORDER_TYPE.LIKES]: { id: "LIKES", display: "인기순" },
+};
+
+export const SLOT_MAP: Record<SLOT, { id: string; display: string }> = {
+  [SLOT.HAIR]: { id: "HAIR", display: "머리" },
+  [SLOT.HEADGEAR]: { id: "HEADGEAR", display: "모자" },
+  [SLOT.FACE]: { id: "FACE", display: "얼굴" },
+  [SLOT.BREAST]: { id: "BREAST", display: "목가슴" },
+  [SLOT.JACKET]: { id: "JACKET", display: "상의" },
+  [SLOT.SKIN]: { id: "SKIN", display: "피부" },
+  [SLOT.WAIST]: { id: "WAIST", display: "허리" },
+  [SLOT.PANTS]: { id: "PANTS", display: "하의" },
+  [SLOT.SHOES]: { id: "SHOES", display: "신발" },
+  [SLOT.WEAPON]: { id: "WEAPON", display: "무기" },
 };

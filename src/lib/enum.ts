@@ -19,3 +19,16 @@ export enum LOOK_ORDER_TYPE {
   VIEWS = "VIEWS",
   LIKES = "LIKES",
 }
+
+export enum SLOT {
+  HAIR = "HAIR",
+  HEADGEAR = "HEADGEAR",
+  FACE = "FACE",
+  BREAST = "BREAST",
+  JACKET = "JACKET",
+  SKIN = "SKIN",
+  WAIST = "WAIST",
+  PANTS = "PANTS",
+  SHOES = "SHOES",
+  WEAPON = "WEAPON",
+}

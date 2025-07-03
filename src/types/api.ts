@@ -42,10 +42,9 @@ export interface AvatarPart {
 }
 
 export interface GetAvatarPartsResponseDto {
-  data: AvatarPart[];
-  total: number;
-  page: number;
-  limit: number;
+  items: AvatarPart[];
+  isLastPage: boolean;
+  currentPage: number;
 }
 
 export interface CreateAvatarPartRequestDto {
@@ -178,11 +177,9 @@ export interface GetNoticeDetailResponseDto {
 // API 파라미터 타입
 export interface GetAvatarPartsParams {
   page?: number;
-  limit?: number;
-  slot?: SLOT;
+  slot?: string;
   job?: string;
-  order?: AVATAR_PART_ORDER_TYPE;
-  search?: string;
+  query?: string;
 }
 
 export interface GetLookListParams {

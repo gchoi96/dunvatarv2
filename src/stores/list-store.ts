@@ -1,17 +1,14 @@
 import { create } from "zustand";
-import { JOB_MAP, LOOK_ORDER_TYPE_MAP } from "@/lib/constants";
-import { JOB, LOOK_ORDER_TYPE } from "@/lib/enum";
+import { JOB_MAP, LOOK_ORDER_TYPE_MAP, SLOT_MAP } from "@/lib/constants";
+import { JOB, LOOK_ORDER_TYPE, SLOT } from "@/lib/enum";
 
 interface ListState {
   selectedJob: string;
   selectedOrder: string;
-  selectedAvatarPartIds: string[];
+
   setSelectedJob: (jobId: string) => void;
   setSelectedOrder: (orderId: string) => void;
-  setSelectedAvatarPartIds: (partIds: string[]) => void;
-  addAvatarPartId: (partId: string) => void;
-  removeAvatarPartId: (partId: string) => void;
-  clearAvatarPartIds: () => void;
+
   isFilterModalOpen: boolean;
   setIsFilterModalOpen: (isOpen: boolean) => void;
 }
@@ -19,7 +16,7 @@ interface ListState {
 export const useListStore = create<ListState>((set) => ({
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.LATEST].id,
-  selectedAvatarPartIds: [],
+
   isFilterModalOpen: false,
 
   setIsFilterModalOpen: (isOpen: boolean) =>
@@ -29,21 +26,39 @@ export const useListStore = create<ListState>((set) => ({
 
   setSelectedOrder: (orderId: string) =>
     set(() => ({ selectedOrder: orderId })),
+}));
 
-  setSelectedAvatarPartIds: (partIds: string[]) =>
-    set(() => ({ selectedAvatarPartIds: partIds })),
+interface AvatarFilterState {
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  selectedSlot: string;
+  setSelectedSlot: (slot: string) => void;
+  selectedAvatarParts: {
+    [key: string]: string;
+  };
+  setSelectedAvatarParts: (parts: { [key: string]: string }) => void;
+  deleteSelectedAvatarPart: (slot: string) => void;
+  clearSelectedAvatarParts: () => void;
+}
 
-  addAvatarPartId: (partId: string) =>
+export const useAvatarFilterStore = create<AvatarFilterState>((set) => ({
+  searchQuery: "",
+  setSearchQuery: (query: string) => set(() => ({ searchQuery: query })),
+  selectedSlot: SLOT_MAP[SLOT.HAIR].id,
+  setSelectedSlot: (slot: string) => set(() => ({ selectedSlot: slot })),
+  selectedAvatarParts: {},
+  setSelectedAvatarParts: (parts: { [key: string]: string }) =>
     set((state) => ({
-      selectedAvatarPartIds: [...state.selectedAvatarPartIds, partId],
+      selectedAvatarParts: {
+        ...state.selectedAvatarParts,
+        ...parts,
+      },
     })),
-
-  removeAvatarPartId: (partId: string) =>
-    set((state) => ({
-      selectedAvatarPartIds: state.selectedAvatarPartIds.filter(
-        (id) => id !== partId
-      ),
-    })),
-
-  clearAvatarPartIds: () => set(() => ({ selectedAvatarPartIds: [] })),
+  deleteSelectedAvatarPart: (slot: string) =>
+    set((state) => {
+      const prev = { ...state.selectedAvatarParts };
+      delete prev[slot];
+      return { selectedAvatarParts: prev };
+    }),
+  clearSelectedAvatarParts: () => set(() => ({ selectedAvatarParts: {} })),
 }));
