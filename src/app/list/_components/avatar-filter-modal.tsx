@@ -1,31 +1,30 @@
 "use client";
 
-import { useAvatarFilterStore, useListStore } from "@/stores/list-store";
+import { Button } from "@/app/_components/ui/button";
+import { useListStore } from "@/stores/list-store";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/app/_components/ui/dialog";
-
-import { Button } from "@/app/_components/ui/button";
 import SlotSelector from "./slot-selector";
 import AvatarFilterSearch from "./avatar-filter-search";
 import AvatarFilterList from "./avatar-filter-list";
-
 export default function AvatarFilterModal() {
-  const { setIsFilterModalOpen: onOpenChange, isFilterModalOpen: open } =
-    useListStore((state) => state);
-
-  const { clearSelectedAvatarParts } = useAvatarFilterStore();
+  const { isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts } =
+    useListStore();
 
   const handleReset = () => {
     clearSelectedAvatarParts();
   };
 
+  const handleOpenChange = (open: boolean) => {
+    setIsFilterModalOpen(open);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={isFilterModalOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center text-xl">아바타 필터</DialogTitle>
@@ -42,16 +41,13 @@ export default function AvatarFilterModal() {
             >
               초기화
             </Button>
-            <DialogClose>
-              <Button
-                className="cursor-pointer"
-                variant={"secondary"}
-                onClick={() => onOpenChange(false)}
-                asChild
-              >
-                닫기
-              </Button>
-            </DialogClose>
+            <Button
+              className="cursor-pointer"
+              variant={"secondary"}
+              onClick={() => handleOpenChange(false)}
+            >
+              닫기
+            </Button>
           </div>
         </div>
       </DialogContent>

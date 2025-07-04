@@ -1,24 +1,21 @@
-// import { ScrollArea } from "@/app/_components/ui/scroll-area";
+"use client";
+
+import { useListStore } from "@/stores";
 import useAvatarPartListQuery from "../_hooks/use-avatar-part-list-query";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/loading-spinner";
-import Image from "next/image";
-import { useAvatarFilterStore } from "@/stores/list-store";
-import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
+import { ScrollArea } from "@/app/_components/ui/scroll-area";
 
 export default function AvatarFilterList() {
+  const {
+    selectedAvatarParts,
+    setSelectedAvatarParts,
+    deleteSelectedAvatarPart,
+    selectedSlot,
+  } = useListStore();
+
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery();
-  const selectedAvatarParts = useAvatarFilterStore(
-    (state) => state.selectedAvatarParts
-  );
-  const setSelectedAvatarParts = useAvatarFilterStore(
-    (state) => state.setSelectedAvatarParts
-  );
-  const deleteSelectedAvatarPart = useAvatarFilterStore(
-    (state) => state.deleteSelectedAvatarPart
-  );
-  const selectedSlot = useAvatarFilterStore((state) => state.selectedSlot);
 
   const handleSelectItem = (id: string) => {
     if (selectedAvatarParts[selectedSlot] === id) {

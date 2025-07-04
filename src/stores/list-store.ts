@@ -2,33 +2,13 @@ import { create } from "zustand";
 import { JOB_MAP, LOOK_ORDER_TYPE_MAP, SLOT_MAP } from "@/lib/constants";
 import { JOB, LOOK_ORDER_TYPE, SLOT } from "@/lib/enum";
 
-interface ListState {
+interface ListFilterState {
   selectedJob: string;
   selectedOrder: string;
-
   setSelectedJob: (jobId: string) => void;
   setSelectedOrder: (orderId: string) => void;
-
   isFilterModalOpen: boolean;
   setIsFilterModalOpen: (isOpen: boolean) => void;
-}
-
-export const useListStore = create<ListState>((set) => ({
-  selectedJob: JOB_MAP[JOB.SWORDMAN].id,
-  selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.LATEST].id,
-
-  isFilterModalOpen: false,
-
-  setIsFilterModalOpen: (isOpen: boolean) =>
-    set(() => ({ isFilterModalOpen: isOpen })),
-
-  setSelectedJob: (jobId: string) => set(() => ({ selectedJob: jobId })),
-
-  setSelectedOrder: (orderId: string) =>
-    set(() => ({ selectedOrder: orderId })),
-}));
-
-interface AvatarFilterState {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   selectedSlot: string;
@@ -41,7 +21,15 @@ interface AvatarFilterState {
   clearSelectedAvatarParts: () => void;
 }
 
-export const useAvatarFilterStore = create<AvatarFilterState>((set) => ({
+export const useListStore = create<ListFilterState>((set) => ({
+  selectedJob: JOB_MAP[JOB.SWORDMAN].id,
+  selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.LATEST].id,
+  isFilterModalOpen: false,
+  setIsFilterModalOpen: (isOpen: boolean) =>
+    set(() => ({ isFilterModalOpen: isOpen })),
+  setSelectedJob: (jobId: string) => set(() => ({ selectedJob: jobId })),
+  setSelectedOrder: (orderId: string) =>
+    set(() => ({ selectedOrder: orderId })),
   searchQuery: "",
   setSearchQuery: (query: string) => set(() => ({ searchQuery: query })),
   selectedSlot: SLOT_MAP[SLOT.HAIR].id,

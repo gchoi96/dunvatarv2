@@ -19,7 +19,7 @@ export default function FilterSection() {
     selectedOrder,
     setSelectedOrder,
     setIsFilterModalOpen,
-  } = useListStore((state) => state);
+  } = useListStore();
 
   return (
     <div className="flex items-center gap-2">

@@ -2,8 +2,8 @@
 
 import { Tabs, TabsList, TabsTrigger } from "@/app/_components/ui/tabs";
 import { SLOT_MAP } from "@/lib/constants";
+import { useListStore } from "@/stores";
 import Image from "next/image";
-import { useAvatarFilterStore } from "@/stores/list-store";
 
 export default function SlotSelector() {
   const {
@@ -11,12 +11,10 @@ export default function SlotSelector() {
     setSelectedSlot,
     selectedAvatarParts,
     deleteSelectedAvatarPart,
-  } = useAvatarFilterStore();
-
+  } = useListStore();
   const handleDoubleClickSlot = (slot: string) => {
     deleteSelectedAvatarPart(slot);
   };
-
   return (
     <Tabs value={selectedSlot} onValueChange={setSelectedSlot}>
       <div className="flex justify-center">
