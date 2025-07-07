@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { avatarPartApi, lookApi, noticeApi } from "@/lib/api";
-import { QUERY_KEYS } from "@/lib/query-client";
+import { QUERY_KEYS } from "@/lib/queryClient";
 import {
   GetAvatarPartsParams,
   CreateAvatarPartRequestDto,

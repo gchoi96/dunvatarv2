@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/app/_components/ui/dropdown-menu";
 
-export default function ItemSelectionSidebarToolBar() {
+export default function AvatarSelectToolBar() {
   const {
     setIsSidebarOpen,
     selectedSlot,

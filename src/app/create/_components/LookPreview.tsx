@@ -1,6 +1,6 @@
 "use client";
-import GifPlayer from "@/app/_components/gif-player";
-import usePreviewAnimation from "@/app/list/_hooks/use-preview-animation";
+import GifPlayer from "@/app/_components/GifPlayer";
+import usePreviewAnimation from "@/app/list/_hooks/usePreviewAnimation";
 
 export default function LookPreview() {
   const { url, selectedAnimation, setSelectedAnimation } =

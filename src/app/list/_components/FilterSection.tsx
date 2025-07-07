@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/app/_components/ui/select";
 import { JOB_MAP, LOOK_ORDER_TYPE_MAP } from "@/lib/constants";
-import { useListStore } from "@/stores/list-store";
+import { useListStore } from "@/stores/listStore";
 import { Filter } from "lucide-react";
 
 export default function FilterSection() {

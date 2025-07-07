@@ -1,12 +1,12 @@
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import InfiniteScroll from "react-infinite-scroll-component";
-import LoadingSpinner from "@/app/_components/loading-spinner";
-import useAvatarPartListQuery from "@/hooks/use-avatar-part-list-query";
+import LoadingSpinner from "@/app/_components/LoadingSpinner";
+import useAvatarPartListQuery from "@/hooks/useAvatarPartListQuery";
 import { useCreateStore } from "@/stores";
 import { cn } from "@/lib/utils";
 import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
 import { AvatarPart } from "@/types/api";
-export default function ItemSelectionSidebarList() {
+export default function AvatarPartList() {
   const {
     selectedJob,
     searchQuery,

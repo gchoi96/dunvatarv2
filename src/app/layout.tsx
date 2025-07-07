@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/app/_components/navigation";
-import { QueryProvider } from "@/app/_components/providers/query-provider";
-import { ThemeProvider } from "@/app/_components/providers/theme-provider";
-import Footer from "@/app/_components/footer";
+import Navigation from "@/app/_components/Navigation";
+import { QueryProvider } from "@/app/_components/providers/QueryProvider";
+import { ThemeProvider } from "@/app/_components/providers/ThemeProvider";
+import Footer from "@/app/_components/Footer";
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],

@@ -1,7 +1,7 @@
 import { Button } from "@/app/_components/ui/button";
 import { Plus } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
-import SlotInfo from "./slot-info";
+import SlotInfo from "./SlotInfo";
 import { useCreateStore } from "@/stores";
 import { useEffect } from "react";
 

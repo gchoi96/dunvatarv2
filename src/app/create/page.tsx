@@ -1,9 +1,9 @@
 "use client";
-import JobSelector from "./_components/job-selector";
-import ToolBar from "./_components/tool-bar";
-import LookPreview from "./_components/look-preview";
-import SelectedAvatarParts from "./_components/selected-avatar-parts";
-import { ItemSelectionSidebar } from "./_components/item-selection-sidebar";
+import JobSelector from "./_components/JobSelector";
+import ToolBar from "./_components/ToolBar";
+import LookPreview from "./_components/LookPreview";
+import SelectedAvatarParts from "./_components/SelectedAvatarPart";
+import { AvatarSelectSideBar } from "./_components/AvatarSelectSideBar";
 
 export default function CreatePage() {
   return (
@@ -19,7 +19,7 @@ export default function CreatePage() {
         <LookPreview />
         <SelectedAvatarParts />
       </div>
-      <ItemSelectionSidebar />
+      <AvatarSelectSideBar />
     </div>
   );
 }

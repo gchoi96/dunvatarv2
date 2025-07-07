@@ -1,16 +1,16 @@
 "use client";
 
 import { Button } from "@/app/_components/ui/button";
-import { useListStore } from "@/stores/list-store";
+import { useListStore } from "@/stores/listStore";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/app/_components/ui/dialog";
-import SlotSelector from "./slot-selector";
-import AvatarFilterSearch from "./avatar-filter-search";
-import AvatarFilterList from "./avatar-filter-list";
+import SlotSelector from "./SlotSelector";
+import AvatarFilterSearch from "./AvatarFilterSearch";
+import AvatarFilterList from "./AvatarFilterList";
 export default function AvatarFilterModal() {
   const { isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts } =
     useListStore();

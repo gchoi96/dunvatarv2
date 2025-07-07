@@ -1,9 +1,9 @@
 "use client";
 
 import { useListStore } from "@/stores";
-import useAvatarPartListQuery from "@/hooks/use-avatar-part-list-query";
+import useAvatarPartListQuery from "@/hooks/useAvatarPartListQuery";
 import InfiniteScroll from "react-infinite-scroll-component";
-import LoadingSpinner from "@/app/_components/loading-spinner";
+import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { AVATAR_PART_ORDER_TYPE } from "@/lib/enum";

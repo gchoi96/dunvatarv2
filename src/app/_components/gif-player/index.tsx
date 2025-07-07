@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { createCanvasFromFrame } from "@/lib/utils";
-import { AnimationControls } from "../animation-control";
+import { AnimationControls } from "../AnimationControls";
 import useContainerSize from "./_hooks/use-container-size";
 import useGifFrames from "./_hooks/use-gif-frames";
 import useGifAnimation from "./_hooks/use-gif-animation";

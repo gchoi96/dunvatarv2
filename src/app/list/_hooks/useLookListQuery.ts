@@ -1,5 +1,5 @@
 import { lookApi } from "@/lib/api";
-import { useListStore } from "@/stores/list-store";
+import { useListStore } from "@/stores/listStore";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 export default function useLookListQuery() {

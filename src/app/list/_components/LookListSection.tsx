@@ -1,9 +1,9 @@
 "use client";
 
 import InfiniteScroll from "react-infinite-scroll-component";
-import useLookListQuery from "../_hooks/use-look-list-query";
-import LoadingSpinner from "@/app/_components/loading-spinner";
-import LookCard from "@/app/_components/look-card";
+import useLookListQuery from "../_hooks/useLookListQuery";
+import LoadingSpinner from "@/app/_components/LoadingSpinner";
+import LookCard from "@/app/_components/LookCard";
 
 export default function LookListSection() {
   const { data, fetchNextPage, hasNextPage } = useLookListQuery();

@@ -1,4 +1,4 @@
-import { ColorPalette } from "@/app/create/_components/color-palette";
+import { ColorPalette } from "@/app/create/_components/ColorPalette";
 import { Button } from "@/app/_components/ui/button";
 import { Palette } from "lucide-react";
 

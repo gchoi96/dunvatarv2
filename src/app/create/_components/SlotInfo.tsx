@@ -1,6 +1,6 @@
 import { useCreateStore } from "@/stores";
-import DyeSelector from "./dye-selector";
-import SelectedAvatarCard from "./selected-avatar-card";
+import DyeSelector from "./DyeSelector";
+import SelectedAvatarCard from "./SelectedAvatarCard";
 import { SLOT } from "@/lib/enum";
 
 export default function SlotInfo({

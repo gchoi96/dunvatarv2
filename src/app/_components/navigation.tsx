@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, Search, X } from "lucide-react";
-import { ThemeToggle } from "@/app/_components/theme-toggle";
+import { ThemeToggle } from "@/app/_components/ThemeToggle";
 import { cn } from "@/lib/utils";
-import { CharacterSearchModal } from "@/app/_components/character-search-modal";
+import { CharacterSearchModal } from "@/app/_components/CharacterSearchModal";
 import { Button } from "./ui/button";
 
 const navItems = [

@@ -9,9 +9,9 @@ import {
   ChevronRight,
   Edit,
 } from "lucide-react";
-import { AnimationControls } from "@/app/_components/animation-control";
+import { AnimationControls } from "@/app/_components/AnimationControls";
 import { Look } from "@/types/api";
-import AvatarPartCard from "@/app/_components/avatar-part-card";
+import AvatarPartCard from "@/app/_components/AvatarPartCard";
 import { Button } from "@/app/_components/ui/button";
 
 const avatarDetail: Look = {

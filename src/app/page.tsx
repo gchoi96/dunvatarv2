@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/app/_components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { NoticeSection } from "@/app/_components/notice-section";
-import PreviewCarousel from "@/app/_components/preview-carousel";
+import { NoticeSection } from "@/app/_components/NoticeSection";
+import PreviewCarousel from "@/app/_components/PreviewCarousel";
 
 export default function Home() {
   return (
