@@ -1,0 +1,45 @@
+import { lookApi } from "@/lib/api";
+import { ANIMATION, JOB, SLOT } from "@/lib/enum";
+import { useCreateStore } from "@/stores";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+
+export default function usePreviewAnimation() {
+  const { selectedAvatarParts, selectedJob } = useCreateStore();
+  const [selectedAnimation, setSelectedAnimation] = useState(ANIMATION.IDLE);
+  const items = useMemo(
+    () =>
+      Object.values(selectedAvatarParts).map((part) => {
+        const item: { slot: SLOT; id: string; dye?: number } = {
+          slot: part.slot as SLOT,
+          id: part.avatarPart.id,
+        };
+        if (part.dyeColor) {
+          item.dye = part.dyeColor;
+        }
+        return item;
+      }),
+    [selectedAvatarParts]
+  );
+
+  const createPreviewImage = useMutation({
+    mutationFn: () =>
+      lookApi
+        .createPreviewAnimation({
+          job: selectedJob as JOB,
+          items,
+          motionType: selectedAnimation as ANIMATION,
+        })
+        .then((result) => result.data),
+  });
+
+  useEffect(() => {
+    createPreviewImage.mutate();
+  }, [selectedAvatarParts, selectedAnimation]);
+
+  return {
+    url: createPreviewImage.data?.dataUrl ?? "",
+    selectedAnimation,
+    setSelectedAnimation,
+  };
+}

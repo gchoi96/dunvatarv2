@@ -1,4 +1,4 @@
-import { JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
+import { ANIMATION, JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
 
 export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
   [JOB.SWORDMAN]: {
@@ -67,3 +67,11 @@ export const SLOT_MAP: Record<SLOT, { id: string; display: string }> = {
   [SLOT.SHOES]: { id: "SHOES", display: "신발" },
   [SLOT.WEAPON]: { id: "WEAPON", display: "무기" },
 };
+
+export const ANIMATION_MAP: Record<ANIMATION, { id: string; display: string }> =
+  {
+    [ANIMATION.IDLE]: { id: "IDLE", display: "대기" },
+    [ANIMATION.IDLE2]: { id: "IDLE2", display: "대기2" },
+    [ANIMATION.WALK]: { id: "WALK", display: "걷기" },
+    [ANIMATION.JUMP]: { id: "JUMP", display: "점프" },
+  };

@@ -1,30 +1,6 @@
 // 기본 타입 정의
 
-export type SLOT =
-  | "HAIR"
-  | "FACE"
-  | "JACKET"
-  | "PANTS"
-  | "SHOES"
-  | "WEAPON"
-  | "TITLE"
-  | "SKIN"
-  | "AVATAR_SUIT"
-  | "AVATAR_CAP"
-  | "AVATAR_FACE"
-  | "AVATAR_JACKET"
-  | "AVATAR_PANTS"
-  | "AVATAR_SHOES"
-  | "AVATAR_WEAPON"
-  | "AVATAR_AURA"
-  | "AVATAR_PET";
-
-export type AVATAR_PART_ORDER_TYPE =
-  | "LATEST"
-  | "PRICE_ASC"
-  | "PRICE_DESC"
-  | "NAME_ASC"
-  | "NAME_DESC";
+import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
 
 export type LOOK_ORDER_TYPE = "LATEST" | "VIEWS" | "LIKES";
 
@@ -131,21 +107,14 @@ export interface PostLookViewResponseDto {
   };
 }
 
-export interface PostLookPreviewResponseDto {
-  data: {
-    previewUrl: string;
-  };
+export interface PostPreviewAnimationResponseDto {
+  dataUrl: string;
 }
 
-export interface PostLookAnimationPreviewRequestDto {
-  lookId: number;
-  animationType: string;
-}
-
-export interface PostLookAnimationResponseDto {
-  data: {
-    animationUrl: string;
-  };
+export interface PostPreviewAnimationRequestDto {
+  job: JOB;
+  items: { slot: SLOT; id: string; dye?: number }[];
+  motionType: ANIMATION;
 }
 
 // 공지사항 관련 타입
@@ -180,6 +149,7 @@ export interface GetAvatarPartsParams {
   slot?: string;
   job?: string;
   query?: string;
+  orderBy?: AVATAR_PART_ORDER_TYPE;
 }
 
 export interface GetLookListParams {

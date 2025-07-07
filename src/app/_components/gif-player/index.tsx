@@ -1,0 +1,121 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { createCanvasFromFrame } from "@/lib/utils";
+import { AnimationControls } from "../animation-control";
+import useContainerSize from "./_hooks/use-container-size";
+import useGifFrames from "./_hooks/use-gif-frames";
+import useGifAnimation from "./_hooks/use-gif-animation";
+import { ANIMATION } from "@/lib/enum";
+
+interface GifPlayerProps {
+  src: string;
+  selectedAnimation: ANIMATION;
+  handleAnimationChange: (animation: ANIMATION) => void;
+}
+
+export default function GifPlayer({
+  src,
+  selectedAnimation,
+  handleAnimationChange,
+}: GifPlayerProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const containerSize = useContainerSize(containerRef);
+  const { frames, isLoading } = useGifFrames(src);
+  const {
+    isPlaying,
+    frameIndex,
+    togglePlay,
+    handleNextFrame,
+    handlePrevFrame,
+  } = useGifAnimation(frames);
+
+  const canvasProps = useMemo(() => {
+    if (containerSize.width === 0 || frames.length === 0) {
+      return {
+        canvasWidth: 0,
+        canvasHeight: 0,
+        gifWidth: 0,
+        gifHeight: 0,
+        dx: 0,
+        dy: 0,
+      };
+    }
+
+    const { width: canvasWidth, height: canvasHeight } = containerSize;
+    const originalWidth = frames[0].dims.width;
+    const originalHeight = frames[0].dims.height;
+    const scale = canvasHeight / originalHeight;
+    const gifHeight = canvasHeight;
+    const gifWidth = scale * originalWidth;
+    const dx = (canvasWidth - gifWidth) / 2;
+    const dy = 0;
+
+    return { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy };
+  }, [containerSize, frames]);
+
+  // 캔버스 렌더링
+  const draw = useCallback(
+    (index: number) => {
+      const canvas = canvasRef.current;
+      if (!canvas || frames.length === 0 || !containerRef.current) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const frame = frames[index];
+      if (!frame) return;
+
+      const tempCanvas = createCanvasFromFrame(frame);
+      if (!tempCanvas) return;
+
+      const { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy } =
+        canvasProps;
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(tempCanvas, dx, dy, gifWidth, gifHeight);
+    },
+    [frames, canvasProps]
+  );
+
+  useEffect(() => {
+    if (!isLoading) {
+      draw(frameIndex);
+    }
+  }, [frameIndex, draw, isLoading]);
+
+  useEffect(() => {
+    if (!isLoading && frames.length > 0) {
+      draw(0);
+    }
+  }, [frames, draw, isLoading]);
+
+  return (
+    <div className="twitter-card space-y-6">
+      <div className="relative overflow-hidden rounded-xl border bg-muted/30">
+        <div
+          className="flex aspect-[4/3] items-center justify-center"
+          ref={containerRef}
+        >
+          <canvas
+            ref={canvasRef}
+            width={canvasProps.canvasWidth}
+            height={canvasProps.canvasHeight}
+          />
+        </div>
+        <span className="sr-only">아바타 미리보기</span>
+      </div>
+      <div className="rounded-xl border bg-card p-4">
+        <AnimationControls
+          isPlaying={isPlaying}
+          togglePlay={togglePlay}
+          handlePrevFrame={handlePrevFrame}
+          handleNextFrame={handleNextFrame}
+          selectedAnimation={selectedAnimation}
+          handleAnimationChange={handleAnimationChange}
+        />
+      </div>
+    </div>
+  );
+}

@@ -20,6 +20,12 @@ export enum LOOK_ORDER_TYPE {
   LIKES = "LIKES",
 }
 
+export enum AVATAR_PART_ORDER_TYPE {
+  NAME = "NAME",
+  POPULARITY = "POPULARITY",
+  PRICE = "PRICE",
+}
+
 export enum SLOT {
   HAIR = "HAIR",
   HEADGEAR = "HEADGEAR",
@@ -31,4 +37,11 @@ export enum SLOT {
   PANTS = "PANTS",
   SHOES = "SHOES",
   WEAPON = "WEAPON",
+}
+
+export enum ANIMATION {
+  IDLE = "IDLE",
+  IDLE2 = "IDLE2",
+  WALK = "WALK",
+  JUMP = "JUMP",
 }

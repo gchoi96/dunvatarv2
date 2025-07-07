@@ -1,9 +1,18 @@
 import { Button } from "@/app/_components/ui/button";
 import { Plus } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
-import SlotInfo from "./avatar-slot";
+import SlotInfo from "./slot-info";
+import { useCreateStore } from "@/stores";
+import { useEffect } from "react";
 
-export default function SelectedAvatars() {
+export default function SelectedAvatarParts() {
+  const { setSelectedAvatarParts, setIsSidebarOpen, selectedJob } =
+    useCreateStore();
+
+  useEffect(() => {
+    setSelectedAvatarParts({});
+  }, [selectedJob, setSelectedAvatarParts]);
+
   return (
     <div className="rounded-xl border bg-card p-4">
       <div className="flex items-center justify-between mb-4">
@@ -12,6 +21,7 @@ export default function SelectedAvatars() {
           variant="outline"
           size="sm"
           className="rounded-full bg-transparent"
+          onClick={() => setIsSidebarOpen(true)}
         >
           <Plus className="mr-2 h-4 w-4" />
           아이템 선택
@@ -19,7 +29,7 @@ export default function SelectedAvatars() {
       </div>
       <div className="space-y-4">
         {Object.values(SLOT_MAP).map((slot) => (
-          <SlotInfo key={slot.id} />
+          <SlotInfo key={slot.id} slot={slot} />
         ))}
       </div>
     </div>

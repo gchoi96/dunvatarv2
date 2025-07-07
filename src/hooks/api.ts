@@ -1,6 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { avatarPartApi, lookApi, noticeApi } from '@/lib/api';
-import { QUERY_KEYS } from '@/lib/query-client';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { avatarPartApi, lookApi, noticeApi } from "@/lib/api";
+import { QUERY_KEYS } from "@/lib/query-client";
 import {
   GetAvatarPartsParams,
   CreateAvatarPartRequestDto,
@@ -10,7 +10,7 @@ import {
   PatchLookRequestDto,
   PostLookAnimationPreviewRequestDto,
   GetNoticeListParams,
-} from '@/types/api';
+} from "@/types/api";
 
 // 아바타 파츠 관련 훅들
 export const useAvatarParts = (params?: GetAvatarPartsParams) => {
@@ -31,24 +31,12 @@ export const useAvatarPart = (id: number) => {
 
 export const useCreateAvatarPart = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
-    mutationFn: (data: CreateAvatarPartRequestDto) => avatarPartApi.createAvatarPart(data),
+    mutationFn: (data: CreateAvatarPartRequestDto) =>
+      avatarPartApi.createAvatarPart(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.AVATAR_PARTS] });
-    },
-  });
-};
-
-export const useUpdateAvatarPartPrice = () => {
-  const queryClient = useQueryClient();
-  
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateAvatarPartPriceRequestDto }) =>
-      avatarPartApi.updateAvatarPartPrice(id, data),
-    onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.AVATAR_PARTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.AVATAR_PART, variables.id] });
     },
   });
 };
@@ -71,7 +59,7 @@ export const useLook = (id: number) => {
 
 export const useCreateLook = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (data: PostLookRequestDto) => lookApi.createLook(data),
     onSuccess: () => {
@@ -82,20 +70,22 @@ export const useCreateLook = () => {
 
 export const useUpdateLook = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: ({ id, data }: { id: number; data: PatchLookRequestDto }) =>
       lookApi.updateLook(id, data),
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_DETAIL, variables.id] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.LOOK_DETAIL, variables.id],
+      });
     },
   });
 };
 
 export const useIncrementLookViews = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (id: number) => lookApi.incrementLookViews(id),
     onSuccess: (data, id) => {
@@ -107,11 +97,13 @@ export const useIncrementLookViews = () => {
 
 export const useToggleLike = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (id: number) => lookApi.toggleLike(id),
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_DETAIL, data.data.lookId] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.LOOK_DETAIL, data.data.lookId],
+      });
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
     },
   });
@@ -125,11 +117,14 @@ export const useCreatePreview = () => {
 
 export const useCreateAnimationPreview = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
-    mutationFn: (data: PostLookAnimationPreviewRequestDto) => lookApi.createAnimationPreview(data),
+    mutationFn: (data: PostLookAnimationPreviewRequestDto) =>
+      lookApi.createAnimationPreview(data),
     onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_ANIMATIONS, variables.lookId] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.LOOK_ANIMATIONS, variables.lookId],
+      });
     },
   });
 };
@@ -156,4 +151,4 @@ export const useNotice = (id: number) => {
     queryFn: () => noticeApi.getNotice(id),
     enabled: !!id,
   });
-}; 
+};

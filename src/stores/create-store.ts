@@ -1,13 +1,44 @@
 import { JOB_MAP } from "@/lib/constants";
-import { JOB } from "@/lib/enum";
+import { AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
+import { LookAvatarPart } from "@/types/api";
 import { create } from "zustand";
 
 interface CreateStore {
   selectedJob: string;
   setSelectedJob: (job: string) => void;
+  selectedAvatarParts: { [key in SLOT]?: LookAvatarPart };
+  setSelectedAvatarParts: (parts: {
+    [key in SLOT]?: LookAvatarPart;
+  }) => void;
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: (isOpen: boolean) => void;
+  selectedSlot: SLOT;
+  setSelectedSlot: (slot: SLOT) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  setSelectedAvatarPart: (slot: SLOT, selectedItem: LookAvatarPart) => void;
+  orderType: AVATAR_PART_ORDER_TYPE;
+  setOrderType: (orderType: AVATAR_PART_ORDER_TYPE) => void;
 }
 
 export const useCreateStore = create<CreateStore>((set) => ({
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   setSelectedJob: (job: string) => set({ selectedJob: job }),
+  selectedAvatarParts: {},
+  setSelectedAvatarParts: (parts) => set({ selectedAvatarParts: parts }),
+  setSelectedAvatarPart: (slot, selectedItem) =>
+    set((state) => ({
+      selectedAvatarParts: {
+        ...state.selectedAvatarParts,
+        [slot]: selectedItem,
+      },
+    })),
+  isSidebarOpen: false,
+  setIsSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
+  selectedSlot: SLOT.HAIR,
+  setSelectedSlot: (slot) => set({ selectedSlot: slot }),
+  searchQuery: "",
+  setSearchQuery: (query) => set({ searchQuery: query }),
+  orderType: AVATAR_PART_ORDER_TYPE.NAME,
+  setOrderType: (orderType) => set({ orderType }),
 }));

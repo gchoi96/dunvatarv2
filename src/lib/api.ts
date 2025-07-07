@@ -11,13 +11,13 @@ import {
   PostLookLikeResponseDto,
   PatchLookRequestDto,
   PostLookViewResponseDto,
-  PostLookPreviewResponseDto,
-  PostLookAnimationPreviewRequestDto,
   PostLookAnimationResponseDto,
   GetNoticeListParams,
   GetNoticeListResponseDto,
   GetNoticeDetailResponseDto,
+  PostPreviewAnimationRequestDto,
 } from "@/types/api";
+import { ANIMATION, JOB, SLOT } from "./enum";
 
 // API 기본 URL 설정
 const API_BASE_URL =
@@ -146,9 +146,18 @@ export const lookApi = {
     return response.data;
   },
 
+  createAnimationByAvatarParts: async (data: {
+    job: JOB;
+    items: { slot: SLOT; id: string; dye?: number }[];
+    motionType: ANIMATION;
+  }): Promise<ResponseType<PostLookAnimationResponseDto>> => {
+    const response = await apiClient.post("/look/animations", data);
+    return response.data;
+  },
+
   // 룩 애니메이션 미리보기 생성
-  createAnimationPreview: async (
-    data: PostLookAnimationPreviewRequestDto
+  createPreviewAnimation: async (
+    data: PostPreviewAnimationRequestDto
   ): Promise<PostLookAnimationResponseDto> => {
     const response = await apiClient.post("/look/previews/animations", data);
     return response.data;

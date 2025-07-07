@@ -1,11 +1,12 @@
 "use client";
 
 import { useListStore } from "@/stores";
-import useAvatarPartListQuery from "../_hooks/use-avatar-part-list-query";
+import useAvatarPartListQuery from "@/hooks/use-avatar-part-list-query";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/loading-spinner";
 import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
+import { AVATAR_PART_ORDER_TYPE } from "@/lib/enum";
 
 export default function AvatarFilterList() {
   const {
@@ -13,9 +14,16 @@ export default function AvatarFilterList() {
     setSelectedAvatarParts,
     deleteSelectedAvatarPart,
     selectedSlot,
+    selectedJob,
+    searchQuery,
   } = useListStore();
 
-  const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery();
+  const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
+    selectedJob,
+    searchQuery,
+    selectedSlot,
+    orderType: AVATAR_PART_ORDER_TYPE.NAME,
+  });
 
   const handleSelectItem = (id: string) => {
     if (selectedAvatarParts[selectedSlot] === id) {
