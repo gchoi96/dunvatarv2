@@ -5,7 +5,10 @@ import { useCreateStore } from "@/stores";
 
 export default function LookPreview() {
   const selectedAnimation = useCreateStore((state) => state.selectedAnimation);
-  const { url, setSelectedAnimation, isPending } = usePreviewAnimation();
+  const setSelectedAnimation = useCreateStore(
+    (state) => state.setSelectedAnimation
+  );
+  const { url, isPending } = usePreviewAnimation();
   return (
     <GifPlayer
       src={url}

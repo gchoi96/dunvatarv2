@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container flex flex-col items-center justify-between gap-4 lg:h-16 lg:flex-row">
         <div className="flex items-center gap-4 flex-col sm:flex-row">
           <Link
-            href={process.env.NEXT_PUBLIC_BI_URL}
+            href={process.env.NEXT_PUBLIC_BI_URL ?? ""}
             className="flex items-center gap-1 "
           >
             <span className="text-md text-[#B0AFAF]">Powered by</span>

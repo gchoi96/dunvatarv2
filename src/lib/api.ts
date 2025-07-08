@@ -16,6 +16,7 @@ import {
   GetNoticeListResponseDto,
   GetNoticeDetailResponseDto,
   PostPreviewAnimationRequestDto,
+  GetLookAnimationResponseDto,
 } from "@/types/api";
 import { ANIMATION, JOB, SLOT } from "./enum";
 
@@ -81,7 +82,6 @@ export const avatarPartApi = {
 
 // 룩 API
 export const lookApi = {
-  // 룩 목록 조회
   getLookList: async (
     params?: GetLookListParams
   ): Promise<ResponseType<GetLookListResponseDto>> => {
@@ -89,8 +89,9 @@ export const lookApi = {
     return response.data;
   },
 
-  // 룩 상세 조회
-  getLook: async (id: number): Promise<GetLookDetailResponseDto> => {
+  getLookDetail: async (
+    id: string
+  ): Promise<ResponseType<GetLookDetailResponseDto>> => {
     const response = await apiClient.get(`/look/${id}`);
     return response.data;
   },
@@ -132,10 +133,13 @@ export const lookApi = {
   },
 
   // 룩 애니메이션 조회
-  getLookAnimations: async (
-    id: number
-  ): Promise<PostLookAnimationResponseDto[]> => {
-    const response = await apiClient.get(`/look/${id}/animations`);
+  getLookAnimation: async (
+    id: string,
+    motionType: ANIMATION
+  ): Promise<ResponseType<GetLookAnimationResponseDto>> => {
+    const response = await apiClient.get(
+      `/look/${id}/animations?motionType=${motionType}`
+    );
     return response.data;
   },
 };

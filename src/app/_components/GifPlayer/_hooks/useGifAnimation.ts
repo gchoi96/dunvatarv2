@@ -31,6 +31,7 @@ export default function useGifAnimation(frames: ParsedFrame[]) {
   const togglePlay = useCallback(() => {
     if (isPlaying) {
       stop();
+      setFrameIndex(0);
     } else {
       play();
     }

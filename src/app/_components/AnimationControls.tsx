@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
+import { Play, SkipBack, SkipForward, Square } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -71,7 +71,7 @@ export function AnimationControls({
           onClick={togglePlay}
         >
           {isPlaying ? (
-            <Pause className="h-4 w-4" />
+            <Square className="h-4 w-4" />
           ) : (
             <Play className="h-4 w-4" />
           )}

@@ -9,7 +9,7 @@ export default function AvatarPartCard({ item }: { item: LookAvatarPart }) {
     >
       <div className="relative h-6 w-6 overflow-hidden rounded-md bg-muted">
         <Image
-          src={`${process.env.NEXT_PUBLIC_IMG_API_URL}/${item.avatarPart.id}`}
+          src={`${process.env.NEXT_PUBLIC_THUMBNAIL_URL}/${item.avatarPart.id}`}
           alt={item.avatarPart.name}
           fill
           className="object-cover"

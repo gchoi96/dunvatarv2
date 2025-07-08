@@ -78,7 +78,14 @@ export interface PostLookResponseDto {
 }
 
 export interface GetLookDetailResponseDto {
-  data: Look;
+  id: string;
+  title: string;
+  job: string;
+  likeCount: number;
+  viewCount: number;
+  createdAt: string;
+  liked: boolean;
+  lookAvatarParts: LookAvatarPart[];
 }
 
 export interface PostLookLikeResponseDto {
@@ -155,4 +162,8 @@ export interface GetLookListParams {
 export interface GetNoticeListParams {
   page?: number;
   limit?: number;
+}
+
+export interface GetLookAnimationResponseDto {
+  dataUrl: string;
 }

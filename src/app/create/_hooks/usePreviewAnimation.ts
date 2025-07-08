@@ -5,8 +5,11 @@ import { useMutation } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 
 export default function usePreviewAnimation() {
-  const { selectedAvatarParts, selectedJob } = useCreateStore();
-  const { selectedAnimation, setSelectedAnimation } = useCreateStore();
+  const selectedAvatarParts = useCreateStore(
+    (state) => state.selectedAvatarParts
+  );
+  const selectedJob = useCreateStore((state) => state.selectedJob);
+  const selectedAnimation = useCreateStore((state) => state.selectedAnimation);
   const items = useMemo(
     () =>
       Object.values(selectedAvatarParts).map((part) => {
@@ -41,6 +44,5 @@ export default function usePreviewAnimation() {
   return {
     url: createPreviewAnimation.data?.dataUrl ?? "",
     isPending: createPreviewAnimation.isPending,
-    setSelectedAnimation,
   };
 }
