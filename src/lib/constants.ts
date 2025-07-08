@@ -1,4 +1,4 @@
-import { ANIMATION, JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
+import { ANIMATION, DYE_COLOR, JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
 
 export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
   [JOB.SWORDMAN]: {
@@ -75,3 +75,57 @@ export const ANIMATION_MAP: Record<ANIMATION, { id: string; display: string }> =
     [ANIMATION.WALK]: { id: "WALK", display: "걷기" },
     [ANIMATION.JUMP]: { id: "JUMP", display: "점프" },
   };
+
+export const DYE_COLOR_MAP: Record<
+  DYE_COLOR,
+  { code: string; display: string }
+> = {
+  [DYE_COLOR.기본]: { code: "", display: "기본" },
+  [DYE_COLOR.녹옥]: { code: "#84D6DC", display: "녹옥" },
+  [DYE_COLOR.은회색]: { code: "#9CA29C", display: "은회색" },
+  [DYE_COLOR.연다홍]: { code: "#FF7574", display: "연다홍" },
+  [DYE_COLOR.황토]: { code: "#E4A264", display: "황토" },
+  [DYE_COLOR.레몬]: { code: "#FFF169", display: "레몬" },
+  [DYE_COLOR.해록]: { code: "#74C29C", display: "해록" },
+  [DYE_COLOR.연하늘]: { code: "#66C4FF", display: "연하늘" },
+  [DYE_COLOR.하늘]: { code: "#549AEC", display: "하늘" },
+  [DYE_COLOR.회보라]: { code: "#8D8AD4", display: "회보라" },
+  [DYE_COLOR.분홍]: { code: "#DC9AC4", display: "분홍" },
+  [DYE_COLOR.엉겅퀴]: { code: "#AC82AC", display: "엉겅퀴" },
+  [DYE_COLOR.난초]: { code: "#BC63AC", display: "난초" },
+  [DYE_COLOR.사틴]: { code: "#9EE0FF", display: "사틴" },
+  [DYE_COLOR.연회색]: { code: "#CECCCB", display: "연회색" },
+  [DYE_COLOR.루비]: { code: "#F92418", display: "루비" },
+  [DYE_COLOR.토파즈]: { code: "#F9A018", display: "토파즈" },
+  [DYE_COLOR.금색]: { code: "#FCCE3C", display: "금색" },
+  [DYE_COLOR.황록]: { code: "#C4E645", display: "황록" },
+  [DYE_COLOR.청록]: { code: "#00EEFF", display: "청록" },
+  [DYE_COLOR.군청]: { code: "#3D84ED", display: "군청" },
+  [DYE_COLOR.진청]: { code: "#667DFF", display: "진청" },
+  [DYE_COLOR.산호]: { code: "#FC9FAC", display: "산호" },
+  [DYE_COLOR.선홍]: { code: "#E0607C", display: "선홍" },
+  [DYE_COLOR.핫핑크]: { code: "#FF55F9", display: "핫핑크" },
+  [DYE_COLOR.회록]: { code: "#8BA4B9", display: "회록" },
+  [DYE_COLOR.연황색]: { code: "#BC9C8D", display: "연황색" },
+  [DYE_COLOR.진홍]: { code: "#C0221D", display: "진홍" },
+  [DYE_COLOR.살구]: { code: "#EC6A2C", display: "살구" },
+  [DYE_COLOR.올리브]: { code: "#AEB04A", display: "올리브" },
+  [DYE_COLOR.연녹]: { code: "#47D85B", display: "연녹" },
+  [DYE_COLOR.진청록]: { code: "#0E9699", display: "진청록" },
+  [DYE_COLOR.밤하늘]: { code: "#2C66C0", display: "밤하늘" },
+  [DYE_COLOR.청자색]: { code: "#5B4EA4", display: "청자색" },
+  [DYE_COLOR.남보라]: { code: "#7C4FA4", display: "남보라" },
+  [DYE_COLOR.적토색]: { code: "#A04562", display: "적토색" },
+  [DYE_COLOR.자색]: { code: "#B433B0", display: "자색" },
+  [DYE_COLOR.강청]: { code: "#45669C", display: "강청" },
+  [DYE_COLOR.진회색]: { code: "#74776C", display: "진회색" },
+  [DYE_COLOR.진자색]: { code: "#9B1513", display: "진자색" },
+  [DYE_COLOR.갈색]: { code: "#955A22", display: "갈색" },
+  [DYE_COLOR.풀색]: { code: "#6C9E1C", display: "풀색" },
+  [DYE_COLOR.녹색]: { code: "#4C8E64", display: "녹색" },
+  [DYE_COLOR.흑록]: { code: "#3C6F74", display: "흑록" },
+  [DYE_COLOR.감색]: { code: "#3C4A74", display: "감색" },
+  [DYE_COLOR.검보라]: { code: "#4A3764", display: "검보라" },
+  [DYE_COLOR.진보라]: { code: "#844674", display: "진보라" },
+  [DYE_COLOR.밤색]: { code: "#9C4A4C", display: "밤색" },
+};

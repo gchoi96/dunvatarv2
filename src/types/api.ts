@@ -1,6 +1,6 @@
 // 기본 타입 정의
 
-import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
+import { AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
 
 export type LOOK_ORDER_TYPE = "LATEST" | "VIEWS" | "LIKES";
 
@@ -71,15 +71,9 @@ export interface GetLookListResponseDto {
   pagination: PaginationInfoDto;
 }
 
-export interface PostLookRequestDto {
-  title: string;
-  description?: string;
-  job: string;
-  avatarPartIds: number[];
-}
-
 export interface PostLookResponseDto {
-  data: Look;
+  lookId: string;
+  title: string;
   message: string;
 }
 
@@ -111,10 +105,9 @@ export interface PostPreviewAnimationResponseDto {
   dataUrl: string;
 }
 
-export interface PostPreviewAnimationRequestDto {
+export interface PostLookRequestDto {
   job: JOB;
   items: { slot: SLOT; id: string; dye?: number }[];
-  motionType: ANIMATION;
 }
 
 // 공지사항 관련 타입

@@ -77,20 +77,6 @@ export const avatarPartApi = {
     const response = await apiClient.get("/avatar-part", { params });
     return response.data;
   },
-
-  // 아바타 파츠 생성
-  createAvatarPart: async (
-    data: CreateAvatarPartRequestDto
-  ): Promise<GetAvatarPartResponseDto> => {
-    const response = await apiClient.post("/avatar-part", data);
-    return response.data;
-  },
-
-  // 아바타 파츠 상세 조회
-  getAvatarPart: async (id: number): Promise<GetAvatarPartResponseDto> => {
-    const response = await apiClient.get(`/avatar-part/${id}`);
-    return response.data;
-  },
 };
 
 // 룩 API
@@ -100,14 +86,6 @@ export const lookApi = {
     params?: GetLookListParams
   ): Promise<ResponseType<GetLookListResponseDto>> => {
     const response = await apiClient.get("/look", { params });
-    return response.data;
-  },
-
-  // 룩 생성
-  createLook: async (
-    data: PostLookRequestDto
-  ): Promise<PostLookResponseDto> => {
-    const response = await apiClient.post("/look", data);
     return response.data;
   },
 
@@ -138,28 +116,18 @@ export const lookApi = {
     return response.data;
   },
 
-  // 룩 미리보기 생성
-  createPreview: async (
-    lookId: number
-  ): Promise<PostLookPreviewResponseDto> => {
-    const response = await apiClient.post("/look/previews", { lookId });
-    return response.data;
-  },
-
-  createAnimationByAvatarParts: async (data: {
-    job: JOB;
-    items: { slot: SLOT; id: string; dye?: number }[];
-    motionType: ANIMATION;
-  }): Promise<ResponseType<PostLookAnimationResponseDto>> => {
-    const response = await apiClient.post("/look/animations", data);
-    return response.data;
-  },
-
   // 룩 애니메이션 미리보기 생성
   createPreviewAnimation: async (
-    data: PostPreviewAnimationRequestDto
-  ): Promise<PostLookAnimationResponseDto> => {
+    data: PostLookRequestDto & { motionType: ANIMATION }
+  ): Promise<ResponseType<PostLookAnimationResponseDto>> => {
     const response = await apiClient.post("/look/previews/animations", data);
+    return response.data;
+  },
+
+  createLook: async (
+    data: PostLookRequestDto
+  ): Promise<ResponseType<PostLookResponseDto>> => {
+    const response = await apiClient.post("/look", data);
     return response.data;
   },
 

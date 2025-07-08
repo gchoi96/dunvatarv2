@@ -7,7 +7,7 @@ export default function AvatarPartCard({ item }: { item: LookAvatarPart }) {
       key={item.slot}
       className="flex items-center gap-3 rounded-xl border p-3"
     >
-      <div className="relative h-12 w-12 overflow-hidden rounded-md bg-muted">
+      <div className="relative h-6 w-6 overflow-hidden rounded-md bg-muted">
         <Image
           src={`https://img-api.neople.co.kr/df/items/${item.avatarPart.id}`}
           alt={item.avatarPart.name}

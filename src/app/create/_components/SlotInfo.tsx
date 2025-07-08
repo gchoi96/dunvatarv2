@@ -11,8 +11,11 @@ export default function SlotInfo({
   const { selectedAvatarParts } = useCreateStore();
   return (
     <div key={slot.id}>
-      <div className="text-sm font-medium text-muted-foreground mb-2">
+      <div className="text-sm font-medium text-muted-foreground mb-2 flex items-center justify-between">
         {slot.display}
+        {selectedAvatarParts[slot.id as SLOT] && (
+          <DyeSelector slot={slot.id as SLOT} />
+        )}
       </div>
 
       <div className="space-y-3">
@@ -20,7 +23,6 @@ export default function SlotInfo({
           slot={slot}
           selectedItem={selectedAvatarParts[slot.id as SLOT]}
         />
-        {selectedAvatarParts[slot.id as SLOT] && <DyeSelector />}
       </div>
     </div>
   );

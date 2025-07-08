@@ -15,7 +15,7 @@ export default function CreatePage() {
         </div>
         <ToolBar />
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_350px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
         <LookPreview />
         <SelectedAvatarParts />
       </div>

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @layer base {
   :root {
     --background: 210 33% 98%;
@@ -117,7 +116,6 @@
     height: 0;
   }
 }
-
 
 @layer base {
   * {

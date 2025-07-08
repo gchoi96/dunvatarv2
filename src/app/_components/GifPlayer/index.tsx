@@ -92,7 +92,7 @@ export default function GifPlayer({
   }, [frames, draw, isLoading]);
 
   return (
-    <div className="twitter-card space-y-6">
+    <div className="twitter-card space-y-6 h-fit">
       <div className="relative overflow-hidden rounded-xl border bg-muted/30">
         <div
           className="flex aspect-[4/3] items-center justify-center"

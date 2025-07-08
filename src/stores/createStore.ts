@@ -19,6 +19,8 @@ interface CreateStore {
   setSelectedAvatarPart: (slot: SLOT, selectedItem: LookAvatarPart) => void;
   orderType: AVATAR_PART_ORDER_TYPE;
   setOrderType: (orderType: AVATAR_PART_ORDER_TYPE) => void;
+  updateDyeColor: (slot: SLOT, color: number) => void;
+  removeAvatarPart: (slot: SLOT) => void;
 }
 
 export const useCreateStore = create<CreateStore>((set) => ({
@@ -34,6 +36,14 @@ export const useCreateStore = create<CreateStore>((set) => ({
       },
     })),
   isSidebarOpen: false,
+  updateDyeColor: (slot: SLOT, color: number) =>
+    set((state) => {
+      const prev = { ...state.selectedAvatarParts };
+      if (prev[slot]) {
+        prev[slot] = { ...prev[slot], dyeColor: color };
+      }
+      return { selectedAvatarParts: prev };
+    }),
   setIsSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
   selectedSlot: SLOT.HAIR,
   setSelectedSlot: (slot) => set({ selectedSlot: slot }),
@@ -41,4 +51,10 @@ export const useCreateStore = create<CreateStore>((set) => ({
   setSearchQuery: (query) => set({ searchQuery: query }),
   orderType: AVATAR_PART_ORDER_TYPE.NAME,
   setOrderType: (orderType) => set({ orderType }),
+  removeAvatarPart: (slot: SLOT) =>
+    set((state) => {
+      const prev = { ...state.selectedAvatarParts };
+      delete prev[slot];
+      return { selectedAvatarParts: prev };
+    }),
 }));

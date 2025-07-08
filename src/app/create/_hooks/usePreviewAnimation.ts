@@ -10,6 +10,7 @@ export default function usePreviewAnimation() {
   const items = useMemo(
     () =>
       Object.values(selectedAvatarParts).map((part) => {
+        console.log(part);
         const item: { slot: SLOT; id: string; dye?: number } = {
           slot: part.slot as SLOT,
           id: part.avatarPart.id,
@@ -22,7 +23,7 @@ export default function usePreviewAnimation() {
     [selectedAvatarParts]
   );
 
-  const createPreviewImage = useMutation({
+  const createPreviewAnimation = useMutation({
     mutationFn: () =>
       lookApi
         .createPreviewAnimation({
@@ -34,11 +35,11 @@ export default function usePreviewAnimation() {
   });
 
   useEffect(() => {
-    createPreviewImage.mutate();
+    createPreviewAnimation.mutate();
   }, [selectedAvatarParts, selectedAnimation]);
 
   return {
-    url: createPreviewImage.data?.dataUrl ?? "",
+    url: createPreviewAnimation.data?.dataUrl ?? "",
     selectedAnimation,
     setSelectedAnimation,
   };
