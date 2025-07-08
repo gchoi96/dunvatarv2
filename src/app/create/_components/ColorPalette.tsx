@@ -17,22 +17,20 @@ export function ColorPalette({
     <div className="w-[80dvw] flex flex-wrap gap-1 md:w-[332px]">
       {Object.entries(DYE_COLOR_MAP).map(([key, color]) => (
         <Tooltip key={color.code}>
-          <TooltipTrigger>
-            <button
-              className={`w-6 h-6 rounded border-2 transition-all hover:scale-110 ${
-                selectedColor === color.code
-                  ? "border-primary shadow-md"
-                  : "border-gray-300"
-              }`}
-              style={{
-                backgroundColor: color.code,
-                backgroundImage: "none",
-                backgroundSize: "auto",
-                backgroundPosition: "auto",
-              }}
-              onClick={() => onColorSelect(Number(key))}
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            className={`w-6 h-6 rounded border-2 transition-all hover:scale-110 cursor-pointer ${
+              selectedColor === color.code
+                ? "border-primary shadow-md"
+                : "border-gray-300"
+            }`}
+            style={{
+              backgroundColor: color.code,
+              backgroundImage: "none",
+              backgroundSize: "auto",
+              backgroundPosition: "auto",
+            }}
+            onClick={() => onColorSelect(Number(key))}
+          ></TooltipTrigger>
           <TooltipContent>
             <p>{color.display}</p>
           </TooltipContent>

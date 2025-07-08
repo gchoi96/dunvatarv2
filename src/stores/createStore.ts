@@ -1,5 +1,5 @@
 import { JOB_MAP } from "@/lib/constants";
-import { AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
+import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
 import { LookAvatarPart } from "@/types/api";
 import { create } from "zustand";
 
@@ -21,9 +21,13 @@ interface CreateStore {
   setOrderType: (orderType: AVATAR_PART_ORDER_TYPE) => void;
   updateDyeColor: (slot: SLOT, color: number) => void;
   removeAvatarPart: (slot: SLOT) => void;
+  selectedAnimation: ANIMATION;
+  setSelectedAnimation: (animation: ANIMATION) => void;
 }
 
 export const useCreateStore = create<CreateStore>((set) => ({
+  selectedAnimation: ANIMATION.IDLE,
+  setSelectedAnimation: (animation) => set({ selectedAnimation: animation }),
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   setSelectedJob: (job: string) => set({ selectedJob: job }),
   selectedAvatarParts: {},

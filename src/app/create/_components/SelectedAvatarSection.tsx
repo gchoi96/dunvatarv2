@@ -1,13 +1,17 @@
 import { Button } from "@/app/_components/ui/button";
 import { Plus } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
-import SlotInfo from "./SlotInfo";
+import SlotInfo from "../../_components/SelectedAvatarSlot";
 import { useCreateStore } from "@/stores";
 import { useEffect } from "react";
 
-export default function SelectedAvatarParts() {
+export default function SelectedAvatarSection() {
   const { setSelectedAvatarParts, setIsSidebarOpen, selectedJob } =
     useCreateStore();
+
+  const handleSidebarOpen = () => {
+    setIsSidebarOpen(true);
+  };
 
   useEffect(() => {
     setSelectedAvatarParts({});
@@ -21,7 +25,7 @@ export default function SelectedAvatarParts() {
           variant="outline"
           size="sm"
           className="rounded-full bg-transparent"
-          onClick={() => setIsSidebarOpen(true)}
+          onClick={handleSidebarOpen}
         >
           <Plus className="mr-2 h-4 w-4" />
           아이템 선택

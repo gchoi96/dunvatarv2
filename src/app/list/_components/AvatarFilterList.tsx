@@ -4,9 +4,10 @@ import { useListStore } from "@/stores";
 import useAvatarPartListQuery from "@/hooks/useAvatarPartListQuery";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
-import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
+
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
-import { AVATAR_PART_ORDER_TYPE } from "@/lib/enum";
+import { AVATAR_PART_ORDER_TYPE, SLOT } from "@/lib/enum";
+import AvatarIcon from "@/app/_components/AvatarIcon";
 
 export default function AvatarFilterList() {
   const {
@@ -62,10 +63,10 @@ export default function AvatarFilterList() {
                 onClick={() => handleSelectItem(item.id)}
               >
                 <div className="relative h-8 w-8 overflow-hidden flex-shrink-0">
-                  <ImageWithFallback
-                    src={`https://img-api.neople.co.kr/df/items/${item.id}`}
+                  <AvatarIcon
+                    itemId={item.id}
+                    slot={selectedSlot as SLOT}
                     alt={item.name}
-                    fallbackSrc={`/clone/${selectedSlot}.png`}
                     width={32}
                     height={32}
                     className="object-cover"

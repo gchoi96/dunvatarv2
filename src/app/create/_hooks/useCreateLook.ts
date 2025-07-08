@@ -5,7 +5,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 export default function useCreateLook() {
-  const { selectedAvatarParts, selectedJob } = useCreateStore();
+  const selectedAvatarParts = useCreateStore(
+    (state) => state.selectedAvatarParts
+  );
+  const selectedJob = useCreateStore((state) => state.selectedJob);
 
   const items = useMemo(
     () =>

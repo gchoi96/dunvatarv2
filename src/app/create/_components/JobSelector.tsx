@@ -10,7 +10,9 @@ import { JOB_MAP } from "@/lib/constants";
 import { useCreateStore } from "@/stores";
 
 export default function JobSelector() {
-  const { selectedJob, setSelectedJob } = useCreateStore();
+  const selectedJob = useCreateStore((state) => state.selectedJob);
+  const setSelectedJob = useCreateStore((state) => state.setSelectedJob);
+
   return (
     <Select value={selectedJob} onValueChange={setSelectedJob}>
       <SelectTrigger className="w-[140px] rounded-full">

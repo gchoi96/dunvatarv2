@@ -12,16 +12,15 @@ import {
   DropdownMenuTrigger,
 } from "@/app/_components/ui/dropdown-menu";
 
-export default function ItemSelectionSidebarToolBar() {
-  const {
-    setIsSidebarOpen,
-    selectedSlot,
-    setSelectedSlot,
-    searchQuery,
-    setSearchQuery,
-    orderType,
-    setOrderType,
-  } = useCreateStore();
+export default function AvatarSelectToolBar() {
+  const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
+  const selectedSlot = useCreateStore((state) => state.selectedSlot);
+  const setSelectedSlot = useCreateStore((state) => state.setSelectedSlot);
+  const searchQuery = useCreateStore((state) => state.searchQuery);
+  const setSearchQuery = useCreateStore((state) => state.setSearchQuery);
+  const orderType = useCreateStore((state) => state.orderType);
+  const setOrderType = useCreateStore((state) => state.setOrderType);
+
   const handleOrderTypeChange = (orderType: string) => {
     setOrderType(orderType as AVATAR_PART_ORDER_TYPE);
   };

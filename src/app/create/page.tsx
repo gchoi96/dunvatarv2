@@ -2,7 +2,7 @@
 import JobSelector from "./_components/JobSelector";
 import ToolBar from "./_components/ToolBar";
 import LookPreview from "./_components/LookPreview";
-import SelectedAvatarParts from "./_components/SelectedAvatarPart";
+import SelectedAvatarSection from "./_components/SelectedAvatarSection";
 import { AvatarSelectSideBar } from "./_components/AvatarSelectSideBar";
 
 export default function CreatePage() {
@@ -17,7 +17,7 @@ export default function CreatePage() {
       </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
         <LookPreview />
-        <SelectedAvatarParts />
+        <SelectedAvatarSection />
       </div>
       <AvatarSelectSideBar />
     </div>

@@ -1,22 +1,18 @@
-import { Button } from "@/app/_components/ui/button";
-import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
+import AvatarIcon from "@/app/_components/AvatarIcon";
 import { DYE_COLOR_MAP } from "@/lib/constants";
 import { DYE_COLOR, SLOT } from "@/lib/enum";
-import { useCreateStore } from "@/stores";
 import { LookAvatarPart } from "@/types/api";
-import { X } from "lucide-react";
 
+interface SelectedAvatarCardProps {
+  slot: { id: string; display: string };
+  selectedItem?: Omit<LookAvatarPart, "slot">;
+  control?: React.ReactNode;
+}
 export default function SelectedAvatarCard({
   slot,
   selectedItem,
-}: {
-  slot: { id: string; display: string };
-  selectedItem?: Omit<LookAvatarPart, "slot">;
-}) {
-  const { removeAvatarPart } = useCreateStore();
-  const handleRemoveItem = () => {
-    removeAvatarPart(slot.id as SLOT);
-  };
+  control,
+}: SelectedAvatarCardProps) {
   if (!selectedItem) {
     return (
       <div className="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
@@ -27,11 +23,10 @@ export default function SelectedAvatarCard({
   return (
     <div className="flex items-center gap-3 rounded-xl border p-3 bg-card">
       <div className="relative h-10 w-10 overflow-hidden rounded-md bg-muted flex-shrink-0">
-        <ImageWithFallback
-          src={`https://img-api.neople.co.kr/df/items/${selectedItem?.avatarPart.id}`}
-          alt={selectedItem?.avatarPart.name || "placeholder"}
-          fallbackSrc={`/clone/${slot.id}.png`}
-          fill
+        <AvatarIcon
+          itemId={selectedItem.avatarPart.id}
+          slot={slot.id as SLOT}
+          alt={selectedItem.avatarPart.name}
           className="object-cover"
         />
       </div>
@@ -61,14 +56,7 @@ export default function SelectedAvatarCard({
           )}
         </div>
       </div>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8 rounded-full flex-shrink-0"
-        onClick={handleRemoveItem}
-      >
-        <X className="h-4 w-4" />
-      </Button>
+      {control && control}
     </div>
   );
 }

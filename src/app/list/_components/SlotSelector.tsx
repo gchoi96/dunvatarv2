@@ -28,7 +28,7 @@ export default function SlotSelector() {
               <div className="relative h-8 w-8 overflow-hidden bg-background rounded-sm cursor-pointer">
                 {selectedAvatarParts[slot.id] ? (
                   <Image
-                    src={`https://img-api.neople.co.kr/df/items/${selectedAvatarParts[slot.id]}`}
+                    src={`${process.env.NEXT_PUBLIC_IMG_API_URL}/${selectedAvatarParts[slot.id]}`}
                     alt={slot.display}
                     fill
                     className="object-cover scale-110"

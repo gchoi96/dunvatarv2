@@ -9,7 +9,13 @@ import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { Toaster, toast } from "sonner";
 
 export default function ToolBar() {
-  const { setSelectedAvatarParts, selectedAvatarParts } = useCreateStore();
+  const setSelectedAvatarParts = useCreateStore(
+    (state) => state.setSelectedAvatarParts
+  );
+  const selectedAvatarParts = useCreateStore(
+    (state) => state.selectedAvatarParts
+  );
+
   const { mutate, data, isPending } = useCreateLook();
   const router = useRouter();
 
@@ -19,7 +25,7 @@ export default function ToolBar() {
 
   const handleSave = () => {
     if (Object.keys(selectedAvatarParts).length === 0) {
-      toast.error("아바타 파츠를 선택해주세요.");
+      toast.error("아바타를 선택해주세요.");
       return;
     }
     mutate();

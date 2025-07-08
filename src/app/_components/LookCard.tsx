@@ -17,13 +17,13 @@ export default function LookCard({ data }: { data: LookSummary }) {
         <Link href={`/detail/${data.id}`} className="block">
           <div className="aspect-[3/4] relative overflow-hidden">
             <Image
-              src={`https://storage.googleapis.com/dfscouter-avatar/thumbnail/${data.id}.png`}
+              src={`${process.env.NEXT_PUBLIC_THUMBNAIL_URL}/${data.id}.png`}
               alt={`${data.id} thumbnail`}
               fill
               className="object-cover transition-transform hover:scale-105 group-hover:hidden"
             />
             <Image
-              src={`https://storage.googleapis.com/dfscouter-avatar/thumbnail/animation/2a41feb8-565f-4425-8102-d83c843c5c2a.gif`}
+              src={`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${data.id}.gif`}
               alt={`${data.id} animation`}
               fill
               className="object-cover transition-transform hover:scale-105 hidden group-hover:block"

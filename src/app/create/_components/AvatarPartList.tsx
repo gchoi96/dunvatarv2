@@ -4,23 +4,29 @@ import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import useAvatarPartListQuery from "@/hooks/useAvatarPartListQuery";
 import { useCreateStore } from "@/stores";
 import { cn } from "@/lib/utils";
-import ImageWithFallback from "@/app/_components/ui/image-with-fallback";
+
 import { AvatarPart } from "@/types/api";
+import AvatarIcon from "@/app/_components/AvatarIcon";
+import { SLOT } from "@/lib/enum";
 export default function AvatarPartList() {
-  const {
-    selectedJob,
-    searchQuery,
-    selectedSlot,
-    setSelectedAvatarPart,
-    selectedAvatarParts,
-    orderType,
-  } = useCreateStore();
+  const selectedJob = useCreateStore((state) => state.selectedJob);
+  const searchQuery = useCreateStore((state) => state.searchQuery);
+  const selectedSlot = useCreateStore((state) => state.selectedSlot);
+  const setSelectedAvatarPart = useCreateStore(
+    (state) => state.setSelectedAvatarPart
+  );
+  const selectedAvatarParts = useCreateStore(
+    (state) => state.selectedAvatarParts
+  );
+  const orderType = useCreateStore((state) => state.orderType);
+
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
     selectedJob,
     searchQuery,
     selectedSlot,
     orderType,
   });
+
   const handleSelectItem = (item: AvatarPart) => {
     setSelectedAvatarPart(selectedSlot, {
       slot: selectedSlot,
@@ -52,11 +58,10 @@ export default function AvatarPartList() {
               onClick={() => handleSelectItem(item)}
             >
               <div className="relative h-10 w-10 overflow-hidden rounded-md bg-muted flex-shrink-0">
-                <ImageWithFallback
-                  src={`https://img-api.neople.co.kr/df/items/${item.id}`}
+                <AvatarIcon
+                  itemId={item.id}
                   alt={item.name}
-                  fallbackSrc={`/clone/${selectedSlot}.png`}
-                  fill
+                  slot={selectedSlot as SLOT}
                   className="object-cover"
                 />
               </div>

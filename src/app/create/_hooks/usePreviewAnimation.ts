@@ -2,11 +2,11 @@ import { lookApi } from "@/lib/api";
 import { ANIMATION, JOB, SLOT } from "@/lib/enum";
 import { useCreateStore } from "@/stores";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 
 export default function usePreviewAnimation() {
   const { selectedAvatarParts, selectedJob } = useCreateStore();
-  const [selectedAnimation, setSelectedAnimation] = useState(ANIMATION.IDLE);
+  const { selectedAnimation, setSelectedAnimation } = useCreateStore();
   const items = useMemo(
     () =>
       Object.values(selectedAvatarParts).map((part) => {
@@ -40,7 +40,7 @@ export default function usePreviewAnimation() {
 
   return {
     url: createPreviewAnimation.data?.dataUrl ?? "",
-    selectedAnimation,
+    isPending: createPreviewAnimation.isPending,
     setSelectedAnimation,
   };
 }

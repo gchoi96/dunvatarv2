@@ -7,17 +7,20 @@ import useContainerSize from "./_hooks/useContainerSize";
 import useGifFrames from "./_hooks/useGifFrames";
 import useGifAnimation from "./_hooks/useGifAnimation";
 import { ANIMATION } from "@/lib/enum";
+import LoadingSpinner from "../LoadingSpinner";
 
 interface GifPlayerProps {
   src: string;
   selectedAnimation: ANIMATION;
   handleAnimationChange: (animation: ANIMATION) => void;
+  isPending?: boolean;
 }
 
 export default function GifPlayer({
   src,
   selectedAnimation,
   handleAnimationChange,
+  isPending = false,
 }: GifPlayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -55,18 +58,14 @@ export default function GifPlayer({
     return { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy };
   }, [containerSize, frames]);
 
-  // 캔버스 렌더링
   const draw = useCallback(
     (index: number) => {
       const canvas = canvasRef.current;
       if (!canvas || frames.length === 0 || !containerRef.current) return;
-
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-
       const frame = frames[index];
       if (!frame) return;
-
       const tempCanvas = createCanvasFromFrame(frame);
       if (!tempCanvas) return;
 
@@ -80,19 +79,19 @@ export default function GifPlayer({
   );
 
   useEffect(() => {
-    if (!isLoading) {
-      draw(frameIndex);
+    if (isLoading || !frames.length) {
+      return;
     }
-  }, [frameIndex, draw, isLoading]);
-
-  useEffect(() => {
-    if (!isLoading && frames.length > 0) {
-      draw(0);
-    }
-  }, [frames, draw, isLoading]);
+    draw(frameIndex);
+  }, [frameIndex, draw, isLoading, frames.length]);
 
   return (
-    <div className="twitter-card space-y-6 h-fit">
+    <div className="twitter-card space-y-6 h-fit relative">
+      {isPending && (
+        <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center z-50 bg-background/50">
+          <LoadingSpinner />
+        </div>
+      )}
       <div className="relative overflow-hidden rounded-xl border bg-muted/30">
         <div
           className="flex aspect-[4/3] items-center justify-center"

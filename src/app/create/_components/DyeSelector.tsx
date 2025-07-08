@@ -24,7 +24,10 @@ export default function DyeSelector({ slot }: { slot: SLOT }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="rounded-full h-8 w-8">
+        <Button
+          variant="outline"
+          className="rounded-full h-8 w-8 cursor-pointer"
+        >
           <Palette />
         </Button>
       </DialogTrigger>
