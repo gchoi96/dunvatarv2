@@ -3,16 +3,17 @@
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle } from "@/app/_components/ui/sheet";
 import { useCreateStore } from "@/stores";
-import AvatarSelectToolBar from "./AvatarSelectToolBar";
-import AvatarPartList from "./AvatarPartList";
+import ItemSelectionSidebarToolBar from "./AvatarSelectToolBar";
+import ItemSelectionSidebarList from "./AvatarPartList";
 
 export function AvatarSelectSideBar() {
-  const { isSidebarOpen, setIsSidebarOpen } = useCreateStore();
+  const isSidebarOpen = useCreateStore((state) => state.isSidebarOpen);
+  const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-background">
-      <AvatarSelectToolBar />
-      <AvatarPartList />
+      <ItemSelectionSidebarToolBar />
+      <ItemSelectionSidebarList />
     </div>
   );
 

@@ -32,6 +32,7 @@ export default function AvatarFilterList() {
       setSelectedAvatarParts({ [selectedSlot]: id.toString() });
     }
   };
+
   return (
     <ScrollArea className="h-[300px] pr-4" id="scroll-area">
       <InfiniteScroll

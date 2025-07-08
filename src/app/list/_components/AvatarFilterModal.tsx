@@ -11,6 +11,7 @@ import {
 import SlotSelector from "./SlotSelector";
 import AvatarFilterSearch from "./AvatarFilterSearch";
 import AvatarFilterList from "./AvatarFilterList";
+
 export default function AvatarFilterModal() {
   const { isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts } =
     useListStore();
