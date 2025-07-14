@@ -17,6 +17,7 @@ import {
   GetNoticeDetailResponseDto,
   PostPreviewAnimationRequestDto,
   GetLookAnimationResponseDto,
+  GetFeaturedItemsResponseDto,
 } from "@/types/api";
 import { ANIMATION, JOB, SLOT } from "./enum";
 
@@ -80,8 +81,22 @@ export const avatarPartApi = {
   },
 };
 
+export const getNotices = async (): Promise<
+  ResponseType<GetNoticeListResponseDto>
+> => {
+  const response = await apiClient.get("/notice");
+  return response.data;
+};
+
 // 룩 API
 export const lookApi = {
+  getFeaturedItems: async (): Promise<
+    ResponseType<GetFeaturedItemsResponseDto>
+  > => {
+    const response = await apiClient.get("/look/featured");
+    return response.data;
+  },
+
   getLookList: async (
     params?: GetLookListParams
   ): Promise<ResponseType<GetLookListResponseDto>> => {

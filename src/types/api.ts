@@ -66,6 +66,8 @@ export interface PaginationInfoDto {
   hasPrev: boolean;
 }
 
+export type GetFeaturedItemsResponseDto = { id: string }[];
+
 export interface GetLookListResponseDto {
   items: LookSummary[];
   pagination: PaginationInfoDto;
@@ -122,21 +124,18 @@ export interface PostLookRequestDto {
 export interface Notice {
   id: number;
   title: string;
-  content: string;
-  isImportant: boolean;
   createdAt: string;
-  updatedAt: string;
+  content: string;
 }
 
 export interface NoticeListPaginationDto {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
+  currentPage: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
 }
 
 export interface GetNoticeListResponseDto {
-  data: Notice[];
+  items: Notice[];
   pagination: NoticeListPaginationDto;
 }
 

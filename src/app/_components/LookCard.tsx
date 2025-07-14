@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Share2 } from "lucide-react";
+import { Heart } from "lucide-react";
 import { LookSummary } from "@/types/api";
-import { Button } from "./ui/button";
 import { formatDate } from "@/lib/utils";
 
 export default function LookCard({ data }: { data: LookSummary }) {
