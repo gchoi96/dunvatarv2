@@ -3,19 +3,13 @@ import { Plus } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
 import SlotInfo from "../../_components/SelectedAvatarSlot";
 import { useCreateStore } from "@/stores";
-import { useEffect } from "react";
 
 export default function SelectedAvatarSection() {
-  const { setSelectedAvatarParts, setIsSidebarOpen, selectedJob } =
-    useCreateStore();
+  const { setIsSidebarOpen } = useCreateStore();
 
   const handleSidebarOpen = () => {
     setIsSidebarOpen(true);
   };
-
-  useEffect(() => {
-    setSelectedAvatarParts({});
-  }, [selectedJob, setSelectedAvatarParts]);
 
   return (
     <div className="rounded-xl border bg-card p-4">

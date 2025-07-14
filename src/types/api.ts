@@ -90,9 +90,10 @@ export interface GetLookDetailResponseDto {
 
 export interface PostLookLikeResponseDto {
   data: {
-    lookId: number;
+    message: string;
+    isNewLike: boolean;
+    totalLikeCount: number;
     isLiked: boolean;
-    totalLikes: number;
   };
 }
 

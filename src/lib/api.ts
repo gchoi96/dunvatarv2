@@ -111,8 +111,7 @@ export const lookApi = {
     return response.data;
   },
 
-  // 룩 좋아요 토글
-  toggleLike: async (id: number): Promise<PostLookLikeResponseDto> => {
+  toggleLike: async (id: string): Promise<PostLookLikeResponseDto> => {
     const response = await apiClient.put(`/look/${id}/likes`);
     return response.data;
   },

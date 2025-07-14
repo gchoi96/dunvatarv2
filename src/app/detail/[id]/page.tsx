@@ -10,6 +10,9 @@ import useLookAnimation from "./_hooks/useLookAnimation";
 import SelectedAvatarCard from "@/app/_components/SelectedAvatarCard";
 import { SLOT_MAP } from "@/lib/constants";
 import { SLOT } from "@/lib/enum";
+import { formatDate } from "@/lib/utils";
+import useLookLike from "./_hooks/useLookLike";
+import { toast, Toaster } from "sonner";
 
 export default function DetailPage() {
   const { id } = useParams();
@@ -17,8 +20,20 @@ export default function DetailPage() {
   const { animation, setAnimation } = useDetailStore();
   const { url, isPending } = useLookAnimation(id as string);
   const router = useRouter();
+  const lookLike = useLookLike(id as string);
+
+  const handleLike = () => {
+    lookLike.mutate();
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(`${window.location.origin}/detail/${id}`);
+    toast.success("클립보드에 주소가 복사되었습니다.");
+  };
+
   return (
     <div className="space-y-6 py-4">
+      <Toaster position="top-center" />
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" asChild className="rounded-full">
           <Link href="/list">
@@ -32,6 +47,13 @@ export default function DetailPage() {
       <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
         <div className="twitter-card">
           <div className="space-y-4">
+            <div>
+              <h2 className="text-xl font-bold">{data?.title}</h2>
+              <div className="mt-1 text-sm text-muted-foreground">
+                {formatDate(data?.createdAt ?? new Date().toISOString())} • 조회{" "}
+                {data?.viewCount}회
+              </div>
+            </div>
             <GifPlayer
               src={url}
               selectedAnimation={animation}
@@ -41,21 +63,25 @@ export default function DetailPage() {
 
             <div className="flex items-center justify-between pt-2">
               <div className="flex items-center gap-6">
-                <button className="flex items-center gap-1 text-muted-foreground hover:text-primary">
-                  <Heart className="h-5 w-5" />
+                <button
+                  className={`flex items-center gap-1 text-muted-foreground hover:text-primary ${
+                    data?.liked ? "" : "cursor-pointer"
+                  }`}
+                >
+                  <Heart
+                    className={`h-5 w-5 ${data?.liked ? "fill-primary text-primary" : ""}`}
+                    onClick={handleLike}
+                  />
                   <span>{data?.likeCount || 0}</span>
                 </button>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <Share2 className="h-5 w-5" />
-                  <span className="sr-only">공유하기</span>
-                </Button>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <Download className="h-5 w-5" />
-                  <span className="sr-only">다운로드</span>
-                </Button>
-                <Button variant="ghost" size="icon" className="rounded-full">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full"
+                  onClick={handleCopy}
+                >
                   <Copy className="h-5 w-5" />
                   <span className="sr-only">복사하기</span>
                 </Button>

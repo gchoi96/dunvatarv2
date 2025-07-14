@@ -1,6 +1,12 @@
 import { clsx, type ClassValue } from "clsx";
 import { decompressFrames, ParsedFrame, parseGIF } from "gifuct-js";
 import { twMerge } from "tailwind-merge";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import "dayjs/locale/ko";
+
+dayjs.extend(relativeTime);
+dayjs.locale("ko");
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -29,4 +35,15 @@ export function createCanvasFromFrame(frame: ParsedFrame) {
   imageData.data.set(frame.patch);
   tempCtx.putImageData(imageData, 0, 0);
   return tempCanvas;
+}
+
+export function formatDate(date: string) {
+  const today = dayjs();
+  const dateObj = dayjs(date);
+
+  const diff = today.diff(date, "day");
+  if (diff < 1) {
+    return dateObj.fromNow();
+  }
+  return dateObj.format("YYYY-MM-DD");
 }

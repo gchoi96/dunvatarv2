@@ -1,16 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Share2 } from "lucide-react";
 import { LookSummary } from "@/types/api";
 import { Button } from "./ui/button";
+import { formatDate } from "@/lib/utils";
 
 export default function LookCard({ data }: { data: LookSummary }) {
-  const handleLike = (id: string) => {
-    console.log(id);
-  };
-
   return (
     <div key={data.id} className="space-y-6">
       <div className="overflow-hidden rounded-xl border bg-card shadow-sm hover:shadow-md transition-shadow group">
@@ -33,36 +28,13 @@ export default function LookCard({ data }: { data: LookSummary }) {
           <div className="p-4">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold line-clamp-1">{data.title}</h2>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 rounded-full"
-                onClick={() => handleLike(data.id)}
-              >
-                <Heart
-                  className={`h-4 w-4 ${data.liked ? "fill-primary text-primary" : ""}`}
-                />
-                <span className="sr-only">좋아요</span>
-              </Button>
+              <div className="flex items-center gap-1">
+                <Heart className="h-4 w-4 fill-primary text-primary" />
+                <span className="text-sm">{data.likeCount}</span>
+              </div>
             </div>
             <div className="mt-1 flex items-center text-xs text-muted-foreground">
-              <span>{data.createdAt}</span>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Heart className="h-3 w-3" />
-                <span>{data.likeCount}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 rounded-full"
-                >
-                  <Share2 className="h-3 w-3" />
-                  <span className="sr-only">공유하기</span>
-                </Button>
-              </div>
+              <span>{formatDate(data.createdAt)}</span>
             </div>
           </div>
         </Link>

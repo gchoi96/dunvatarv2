@@ -5,7 +5,11 @@ import LookPreview from "./_components/LookPreview";
 import SelectedAvatarSection from "./_components/SelectedAvatarSection";
 import { AvatarSelectSideBar } from "./_components/AvatarSelectSideBar";
 
+import useTemplateData from "../detail/[id]/_hooks/useTemplateDate";
+
 export default function CreatePage() {
+  useTemplateData();
+
   return (
     <div className="space-y-6 py-4">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
