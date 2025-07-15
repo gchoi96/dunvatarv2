@@ -1,16 +1,16 @@
 import { useListStore } from "@/stores";
 import { Input } from "@/app/_components/ui/input";
+import { debounce } from "lodash";
 
 export default function AvatarFilterSearch() {
-  const { searchQuery, setSearchQuery } = useListStore();
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const { setSearchQuery } = useListStore();
+  const handleChange = debounce((e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
-  };
+  }, 200);
   return (
     <div className="relative">
       <Input
         placeholder="아바타 검색"
-        value={searchQuery}
         onChange={handleChange}
         className="pr-16"
       />

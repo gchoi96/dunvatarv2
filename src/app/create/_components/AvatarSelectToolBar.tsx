@@ -11,12 +11,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/app/_components/ui/dropdown-menu";
+import { debounce } from "lodash";
 
 export default function AvatarSelectToolBar() {
   const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
   const selectedSlot = useCreateStore((state) => state.selectedSlot);
   const setSelectedSlot = useCreateStore((state) => state.setSelectedSlot);
-  const searchQuery = useCreateStore((state) => state.searchQuery);
   const setSearchQuery = useCreateStore((state) => state.setSearchQuery);
   const orderType = useCreateStore((state) => state.orderType);
   const setOrderType = useCreateStore((state) => state.setOrderType);
@@ -32,9 +32,12 @@ export default function AvatarSelectToolBar() {
     setSelectedSlot(slot);
   };
 
-  const handleSearchQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-  };
+  const handleSearchQueryChange = debounce(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchQuery(e.target.value);
+    },
+    200
+  );
 
   return (
     <>
@@ -67,7 +70,6 @@ export default function AvatarSelectToolBar() {
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="아이템 이름으로 검색"
-            value={searchQuery}
             onChange={handleSearchQueryChange}
             className="pl-10"
           />
