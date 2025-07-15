@@ -1,10 +1,7 @@
-// 기본 타입 정의
-
-import { AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
+import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
 
 export type LOOK_ORDER_TYPE = "LATEST" | "VIEWS" | "LIKES";
 
-// 아바타 파츠 관련 타입
 export interface AvatarPart {
   id: string;
   name: string;
@@ -120,7 +117,6 @@ export interface PostLookRequestDto {
   items: { slot: SLOT; id: string; dye?: number }[];
 }
 
-// 공지사항 관련 타입
 export interface Notice {
   id: number;
   title: string;
@@ -143,7 +139,6 @@ export interface GetNoticeDetailResponseDto {
   data: Notice;
 }
 
-// API 파라미터 타입
 export interface GetAvatarPartsParams {
   page?: number;
   slot?: string;
@@ -166,4 +161,10 @@ export interface GetNoticeListParams {
 
 export interface GetLookAnimationResponseDto {
   dataUrl: string;
+}
+
+export interface PostPreviewAnimationRequestDto {
+  job: JOB;
+  items: { slot: SLOT; id: string; dye?: number }[];
+  motionType: ANIMATION;
 }

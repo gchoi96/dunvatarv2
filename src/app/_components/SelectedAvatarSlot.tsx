@@ -1,6 +1,6 @@
 import { useCreateStore } from "@/stores";
-import DyeSelector from "../create/_components/DyeSelector";
-import SelectedAvatarCard from "./SelectedAvatarCard";
+import DyeSelector from "@/app/create/_components/DyeSelector";
+import SelectedAvatarCard from "@/app/_components/SelectedAvatarCard";
 import { SLOT } from "@/lib/enum";
 import { Button } from "@/app/_components/ui/button";
 import { X } from "lucide-react";

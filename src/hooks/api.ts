@@ -1,154 +1,249 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { avatarPartApi, lookApi, noticeApi } from "@/lib/api";
-import { QUERY_KEYS } from "@/lib/queryClient";
+import { avatarPartApi, getNotices, lookApi } from "@/lib/api";
+import { QUERY_KEYS } from "@/lib/constants";
+import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
+
 import {
-  GetAvatarPartsParams,
-  CreateAvatarPartRequestDto,
-  UpdateAvatarPartPriceRequestDto,
-  GetLookListParams,
-  PostLookRequestDto,
-  PatchLookRequestDto,
-  PostLookAnimationPreviewRequestDto,
-  GetNoticeListParams,
+  GetLookDetailResponseDto,
+  LookAvatarPart,
+  PostLookLikeResponseDto,
 } from "@/types/api";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
 
-// 아바타 파츠 관련 훅들
-export const useAvatarParts = (params?: GetAvatarPartsParams) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.AVATAR_PARTS, params],
-    queryFn: () => avatarPartApi.getAvatarParts(params),
-    enabled: true,
-  });
-};
-
-export const useAvatarPart = (id: number) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.AVATAR_PART, id],
-    queryFn: () => avatarPartApi.getAvatarPart(id),
-    enabled: !!id,
-  });
-};
-
-export const useCreateAvatarPart = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: CreateAvatarPartRequestDto) =>
-      avatarPartApi.createAvatarPart(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.AVATAR_PARTS] });
+export function useLookListQuery({
+  job,
+  order,
+  avatarPartIds,
+}: {
+  job: string;
+  order: string;
+  avatarPartIds: string[];
+}) {
+  return useInfiniteQuery({
+    queryKey: [QUERY_KEYS.LOOK_LIST, job, order, avatarPartIds],
+    initialPageParam: 1,
+    queryFn: async ({ pageParam = 1 }) => {
+      const response = await lookApi.getLookList({
+        job,
+        order,
+        avatarPartIds,
+        page: pageParam,
+      });
+      return response.data;
+    },
+    getNextPageParam: (lastPage, _, lastPageParam) => {
+      if (!lastPage.pagination.hasNext) {
+        return undefined;
+      }
+      return lastPageParam + 1;
     },
   });
-};
+}
 
-// 룩 관련 훅들
-export const useLookList = (params?: GetLookListParams) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.LOOK_LIST, params],
-    queryFn: () => lookApi.getLookList(params),
+export function useAvatarPartListQuery({
+  selectedJob,
+  searchQuery,
+  selectedSlot,
+  orderType = AVATAR_PART_ORDER_TYPE.NAME,
+}: {
+  selectedJob: string;
+  searchQuery: string;
+  selectedSlot: string;
+  orderType: AVATAR_PART_ORDER_TYPE;
+}) {
+  return useInfiniteQuery({
+    queryKey: [
+      QUERY_KEYS.LIST_AVATAR_PART,
+      searchQuery,
+      selectedJob,
+      selectedSlot,
+      orderType,
+    ],
+    initialPageParam: 1,
+    queryFn: async ({ pageParam = 1 }) => {
+      const response = await avatarPartApi.getAvatarParts({
+        page: pageParam,
+        query: searchQuery,
+        slot: selectedSlot,
+        job: selectedJob,
+        orderBy: orderType,
+      });
+      return response.data;
+    },
+    getNextPageParam: (lastPage, _, lastPageParam) => {
+      if (lastPage.isLastPage) {
+        return undefined;
+      }
+      return lastPageParam + 1;
+    },
   });
-};
+}
 
-export const useLook = (id: number) => {
+export function usePreviewAnimation({
+  selectedAvatarParts,
+  selectedJob,
+  selectedAnimation,
+}: {
+  selectedAvatarParts: { [key in SLOT]?: LookAvatarPart };
+  selectedJob: string;
+  selectedAnimation: string;
+}) {
+  const items = useMemo(
+    () =>
+      Object.values(selectedAvatarParts).map((part) => {
+        console.log(part);
+        const item: { slot: SLOT; id: string; dye?: number } = {
+          slot: part.slot as SLOT,
+          id: part.avatarPart.id,
+        };
+        if (part.dyeColor) {
+          item.dye = part.dyeColor;
+        }
+        return item;
+      }),
+    [selectedAvatarParts]
+  );
+
+  const createPreviewAnimation = useMutation({
+    mutationFn: () =>
+      lookApi
+        .createPreviewAnimation({
+          job: selectedJob as JOB,
+          items,
+          motionType: selectedAnimation as ANIMATION,
+        })
+        .then((result) => result.data),
+  });
+
+  useEffect(() => {
+    createPreviewAnimation.mutate();
+  }, [selectedAvatarParts, selectedAnimation]);
+
+  return {
+    url: createPreviewAnimation.data?.dataUrl ?? "",
+    isPending: createPreviewAnimation.isPending,
+  };
+}
+
+export function useCreateLook({
+  selectedAvatarParts,
+  selectedJob,
+}: {
+  selectedAvatarParts: { [key in SLOT]?: LookAvatarPart };
+  selectedJob: string;
+}) {
+  const items = useMemo(
+    () =>
+      Object.values(selectedAvatarParts).map((part) => {
+        const item: { slot: SLOT; id: string; dye?: number } = {
+          slot: part.slot as SLOT,
+          id: part.avatarPart.id,
+        };
+        if (part.dyeColor) {
+          item.dye = part.dyeColor;
+        }
+        return item;
+      }),
+    [selectedAvatarParts]
+  );
+
+  return useMutation({
+    mutationFn: () =>
+      lookApi
+        .createLook({
+          job: selectedJob as JOB,
+          items,
+        })
+        .then((result) => result.data),
+  });
+}
+
+export function useNotices() {
+  return useQuery({
+    queryKey: [QUERY_KEYS.NOTICE_LIST],
+    queryFn: async () => {
+      const response = await getNotices();
+      return response.data;
+    },
+  });
+}
+
+export function useFeaturedItems() {
+  return useQuery({
+    queryKey: [QUERY_KEYS.FEATURED_ITEMS],
+    queryFn: async () => {
+      const response = await lookApi.getFeaturedItems();
+      return response.data;
+    },
+  });
+}
+
+export function useLookAnimation(id: string, animation: ANIMATION) {
+  const [url, setUrl] = useState(
+    `${process.env.NEXT_PUBLIC_ANIMATION_URL}/${id}.gif`
+  );
+
+  const createLookAnimation = useMutation({
+    mutationKey: [QUERY_KEYS.LOOK_ANIMATION, id, animation],
+    mutationFn: () =>
+      lookApi.getLookAnimation(id, animation).then((result) => result.data),
+  });
+
+  useEffect(() => {
+    if (animation === ANIMATION.IDLE) {
+      setUrl(`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${id}.gif`);
+      return;
+    }
+    createLookAnimation.mutate();
+  }, [animation]);
+
+  useEffect(() => {
+    if (!createLookAnimation.data) {
+      return;
+    }
+    setUrl(createLookAnimation.data.dataUrl);
+  }, [createLookAnimation.data]);
+
+  return {
+    url,
+    isPending: createLookAnimation.isPending,
+  };
+}
+
+export function useLookDetail(id: string) {
   return useQuery({
     queryKey: [QUERY_KEYS.LOOK_DETAIL, id],
-    queryFn: () => lookApi.getLook(id),
-    enabled: !!id,
+    queryFn: async () => {
+      const response = await lookApi.getLookDetail(id as string);
+      return response.data;
+    },
   });
-};
+}
 
-export const useCreateLook = () => {
+export function useLookLike(id: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: PostLookRequestDto) => lookApi.createLook(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
+    mutationKey: [QUERY_KEYS.TOGGLE_LIKE, id],
+    mutationFn: () => {
+      return lookApi.toggleLike(id);
+    },
+    onSuccess: ({ data }: PostLookLikeResponseDto) => {
+      queryClient.setQueryData(
+        ["lookDetail", id],
+        (old: GetLookDetailResponseDto) => {
+          return {
+            ...old,
+            likeCount: data.totalLikeCount,
+            liked: data.isLiked, //
+          };
+        }
+      );
     },
   });
-};
-
-export const useUpdateLook = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: PatchLookRequestDto }) =>
-      lookApi.updateLook(id, data),
-    onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
-      queryClient.invalidateQueries({
-        queryKey: [QUERY_KEYS.LOOK_DETAIL, variables.id],
-      });
-    },
-  });
-};
-
-export const useIncrementLookViews = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => lookApi.incrementLookViews(id),
-    onSuccess: (data, id) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_DETAIL, id] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
-    },
-  });
-};
-
-export const useToggleLike = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => lookApi.toggleLike(id),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({
-        queryKey: [QUERY_KEYS.LOOK_DETAIL, data.data.lookId],
-      });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LOOK_LIST] });
-    },
-  });
-};
-
-export const useCreatePreview = () => {
-  return useMutation({
-    mutationFn: (lookId: number) => lookApi.createPreview(lookId),
-  });
-};
-
-export const useCreateAnimationPreview = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: PostLookAnimationPreviewRequestDto) =>
-      lookApi.createAnimationPreview(data),
-    onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: [QUERY_KEYS.LOOK_ANIMATIONS, variables.lookId],
-      });
-    },
-  });
-};
-
-export const useLookAnimations = (id: number) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.LOOK_ANIMATIONS, id],
-    queryFn: () => lookApi.getLookAnimations(id),
-    enabled: !!id,
-  });
-};
-
-// 공지사항 관련 훅들
-export const useNoticeList = (params?: GetNoticeListParams) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.NOTICE_LIST, params],
-    queryFn: () => noticeApi.getNoticeList(params),
-  });
-};
-
-export const useNotice = (id: number) => {
-  return useQuery({
-    queryKey: [QUERY_KEYS.NOTICE_DETAIL, id],
-    queryFn: () => noticeApi.getNotice(id),
-    enabled: !!id,
-  });
-};
+}

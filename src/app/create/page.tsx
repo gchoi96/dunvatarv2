@@ -1,14 +1,26 @@
 "use client";
-import JobSelector from "./_components/JobSelector";
-import ToolBar from "./_components/ToolBar";
-import LookPreview from "./_components/LookPreview";
-import SelectedAvatarSection from "./_components/SelectedAvatarSection";
-import { AvatarSelectSideBar } from "./_components/AvatarSelectSideBar";
+import JobSelector from "@/app/create/_components/JobSelector";
+import ToolBar from "@/app/create/_components/ToolBar";
+import LookPreview from "@/app/create/_components/LookPreview";
+import SelectedAvatarSection from "@/app/create/_components/SelectedAvatarSection";
+import { AvatarSelectSideBar } from "@/app/create/_components/AvatarSelectSideBar";
 
-import useTemplateData from "../detail/[id]/_hooks/useTemplateDate";
+import { useEffect } from "react";
+import { useCreateStore } from "@/stores";
+import useTemplateData from "@/app/create/_hooks/useTemplateData";
 
 export default function CreatePage() {
   useTemplateData();
+
+  const setSelectedAvatarParts = useCreateStore(
+    (state) => state.setSelectedAvatarParts
+  );
+
+  useEffect(() => {
+    return () => {
+      setSelectedAvatarParts({});
+    };
+  }, [setSelectedAvatarParts]);
 
   return (
     <div className="space-y-6 py-4">

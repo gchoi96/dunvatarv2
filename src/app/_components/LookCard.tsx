@@ -1,27 +1,31 @@
+import { Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart } from "lucide-react";
 import { LookSummary } from "@/types/api";
 import { formatDate } from "@/lib/utils";
+import useIsHovered from "@/hooks/useIsHovered";
 
 export default function LookCard({ data }: { data: LookSummary }) {
+  const { isHovered, handleMouseEnter, handleMouseLeave } = useIsHovered();
+
   return (
     <div key={data.id} className="space-y-6">
       <div className="overflow-hidden rounded-xl border bg-card shadow-sm hover:shadow-md transition-shadow group">
         <Link href={`/detail/${data.id}`} className="block">
-          <div className="aspect-[3/4] relative overflow-hidden">
+          <div
+            className="aspect-[3/4] relative overflow-hidden"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
             <Image
-              src={`${process.env.NEXT_PUBLIC_THUMBNAIL_URL}/${data.id}.png`}
+              src={
+                isHovered
+                  ? `${process.env.NEXT_PUBLIC_ANIMATION_URL}/${data.id}.gif`
+                  : `${process.env.NEXT_PUBLIC_THUMBNAIL_URL}/${data.id}.png`
+              }
               alt={`${data.id} thumbnail`}
               fill
-              className="object-cover transition-transform hover:scale-105 group-hover:hidden"
-            />
-            <Image
-              src={`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${data.id}.gif`}
-              alt={`${data.id} animation`}
-              fill
-              className="object-cover transition-transform hover:scale-105 hidden group-hover:block"
-              priority
+              className="object-cover transition-transform hover:scale-105 "
             />
           </div>
           <div className="p-4">

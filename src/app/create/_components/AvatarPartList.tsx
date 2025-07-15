@@ -1,13 +1,13 @@
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
-import useAvatarPartListQuery from "@/hooks/useAvatarPartListQuery";
 import { useCreateStore } from "@/stores";
 import { cn } from "@/lib/utils";
-
 import { AvatarPart } from "@/types/api";
 import AvatarIcon from "@/app/_components/AvatarIcon";
 import { SLOT } from "@/lib/enum";
+import { useAvatarPartListQuery } from "@/hooks/api";
+
 export default function AvatarPartList() {
   const selectedJob = useCreateStore((state) => state.selectedJob);
   const searchQuery = useCreateStore((state) => state.searchQuery);
@@ -27,7 +27,7 @@ export default function AvatarPartList() {
     orderType,
   });
 
-  const handleSelectItem = (item: AvatarPart) => {
+  const handleSelectItem = (item: AvatarPart) => () => {
     setSelectedAvatarPart(selectedSlot, {
       slot: selectedSlot,
       avatarPart: item,
@@ -55,7 +55,7 @@ export default function AvatarPartList() {
                 selectedAvatarParts[selectedSlot]?.avatarPart.id === item.id &&
                   "bg-secondary"
               )}
-              onClick={() => handleSelectItem(item)}
+              onClick={handleSelectItem(item)}
             >
               <div className="relative h-10 w-10 overflow-hidden rounded-md bg-muted flex-shrink-0">
                 <AvatarIcon

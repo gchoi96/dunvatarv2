@@ -6,7 +6,7 @@ import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/app/_components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { CharacterSearchModal } from "@/app/_components/CharacterSearchModal";
-import { Button } from "./ui/button";
+import { Button } from "@/app/_components/ui/button";
 
 const navItems = [
   {
@@ -17,10 +17,10 @@ const navItems = [
     href: "/create",
     label: "쇼룸",
   },
-  {
-    href: "/utils",
-    label: "유틸",
-  },
+  // {
+  //   href: "/utils",
+  //   label: "유틸",
+  // },
 ];
 
 export default function Navigation() {

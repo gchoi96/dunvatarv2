@@ -2,7 +2,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCreateStore } from "@/stores";
 import { GetLookDetailResponseDto, LookAvatarPart } from "@/types/api";
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { SLOT } from "@/lib/enum";
 
 // TODO: isDirty 체크 후 저장 가능하도록 수정

@@ -3,14 +3,15 @@
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle } from "@/app/_components/ui/sheet";
 import { useCreateStore } from "@/stores";
-import ItemSelectionSidebarToolBar from "./AvatarSelectToolBar";
-import ItemSelectionSidebarList from "./AvatarPartList";
-import useMobile from "../_hooks/useMobile";
+import ItemSelectionSidebarToolBar from "@/app/create/_components/AvatarSelectToolBar";
+import ItemSelectionSidebarList from "@/app/create/_components/AvatarPartList";
+import useMobile from "@/hooks/useMobile";
 
 export function AvatarSelectSideBar() {
   const isSidebarOpen = useCreateStore((state) => state.isSidebarOpen);
   const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
   const isMobile = useMobile();
+
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-background">
       <ItemSelectionSidebarToolBar />

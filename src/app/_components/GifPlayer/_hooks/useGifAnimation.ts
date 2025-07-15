@@ -54,14 +54,12 @@ export default function useGifAnimation(frames: ParsedFrame[]) {
     }
   }, [frames.length, stop]);
 
-  // 프레임이 변경되면 인덱스 초기화
   useEffect(() => {
     setFrameIndex(0);
     setIsPlaying(false);
     clearTimer();
   }, [frames, clearTimer]);
 
-  // 컴포넌트 언마운트 시 타이머 정리
   useEffect(() => {
     return () => clearTimer();
   }, [clearTimer]);
