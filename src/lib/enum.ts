@@ -96,3 +96,14 @@ export enum DYE_COLOR {
   진보라 = 47,
   밤색 = 48,
 }
+
+export enum SERVER {
+  ANTON = "anton",
+  BAKAL = "bakal",
+  CAIN = "cain",
+  CASILLAS = "casillas",
+  DIREGIE = "diregie",
+  HILDER = "hilder",
+  PREY = "prey",
+  SIROCO = "siroco",
+}

@@ -26,9 +26,6 @@ const navItems = [
 export default function Navigation() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const handleCharacterSearch = (server: string, nickname: string) => {
-    console.log("Searching for character:", server, nickname);
-  };
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-xs">
       <div className="container flex h-16 items-center justify-between px-4">
@@ -114,7 +111,6 @@ export default function Navigation() {
       <CharacterSearchModal
         open={isSearchModalOpen}
         onOpenChange={setIsSearchModalOpen}
-        onSearch={handleCharacterSearch}
       />
     </header>
   );

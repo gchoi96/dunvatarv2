@@ -1,4 +1,11 @@
-import { ANIMATION, DYE_COLOR, JOB, LOOK_ORDER_TYPE, SLOT } from "./enum";
+import {
+  ANIMATION,
+  DYE_COLOR,
+  JOB,
+  LOOK_ORDER_TYPE,
+  SERVER,
+  SLOT,
+} from "./enum";
 
 export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
   [JOB.SWORDMAN]: {
@@ -142,4 +149,17 @@ export const QUERY_KEYS = {
   FEATURED_ITEMS: "featuredItems",
   LOOK_ANIMATION: "lookAnimation",
   TOGGLE_LIKE: "toggleLike",
+  CHARACTER_SEARCH: "characterSearch",
 } as const;
+
+export const SERVER_MAP: { [key in SERVER]: { id: string; display: string } } =
+  {
+    [SERVER.ANTON]: { id: "anton", display: "안톤" },
+    [SERVER.BAKAL]: { id: "bakal", display: "바칼" },
+    [SERVER.CAIN]: { id: "cain", display: "카인" },
+    [SERVER.CASILLAS]: { id: "casillas", display: "카시야스" },
+    [SERVER.DIREGIE]: { id: "diregie", display: "디레지에" },
+    [SERVER.HILDER]: { id: "hilder", display: "힐더" },
+    [SERVER.PREY]: { id: "prey", display: "프레이" },
+    [SERVER.SIROCO]: { id: "siroco", display: "시로코" },
+  };

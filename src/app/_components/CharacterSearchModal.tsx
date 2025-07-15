@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -16,35 +16,47 @@ import {
 } from "@/app/_components/ui/select";
 import { Input } from "@/app/_components/ui/input";
 import { Button } from "@/app/_components/ui/button";
+import { SERVER_MAP } from "@/lib/constants";
+import { SERVER } from "@/lib/enum";
+import { toast } from "sonner";
+import { useCharacterSearch } from "@/hooks/api";
+import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 
 interface CharacterSearchModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSearch: (server: string, nickname: string) => void;
 }
-
-const servers = [
-  { value: "anton", label: "안톤" },
-  { value: "bakal", label: "바칼" },
-  { value: "cain", label: "카인" },
-  { value: "diregie", label: "디레지에" },
-  { value: "hilder", label: "힐더" },
-  { value: "prey", label: "프레이" },
-  { value: "siroco", label: "시로코" },
-];
 
 export function CharacterSearchModal({
   open,
   onOpenChange,
-  onSearch,
 }: CharacterSearchModalProps) {
-  const [server, setServer] = useState("anton");
+  const router = useRouter();
+  const [server, setServer] = useState(SERVER_MAP[SERVER.ANTON].id);
   const [nickname, setNickname] = useState("");
+  const { data, mutate, isError, isSuccess, isPending } = useCharacterSearch(
+    server,
+    nickname
+  );
 
   const handleSearch = () => {
-    onSearch(server, nickname);
-    onOpenChange(false);
+    mutate();
   };
+
+  useEffect(() => {
+    if (!isSuccess) return;
+    if (!data) return;
+
+    router.push(`/detail/${data.lookId}`);
+    onOpenChange(false);
+  }, [isSuccess, data, router, onOpenChange]);
+
+  useEffect(() => {
+    if (isError) {
+      toast.error("룩 가져오기 실패");
+    }
+  }, [isError]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -55,13 +67,13 @@ export function CharacterSearchModal({
         <div className="flex flex-col gap-4 py-4">
           <div className="flex flex-row gap-4">
             <Select value={server} onValueChange={setServer}>
-              <SelectTrigger className="w-28">
+              <SelectTrigger className="w-28" disabled={isPending}>
                 <SelectValue placeholder="서버" />
               </SelectTrigger>
               <SelectContent>
-                {servers.map((server) => (
-                  <SelectItem key={server.value} value={server.value}>
-                    {server.label}
+                {Object.values(SERVER_MAP).map((server) => (
+                  <SelectItem key={server.id} value={server.id}>
+                    {server.display}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -71,10 +83,17 @@ export function CharacterSearchModal({
               placeholder="닉네임"
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
+              disabled={isPending}
             />
           </div>
           <div className="flex justify-end">
-            <Button onClick={handleSearch}>가져오기</Button>
+            <Button
+              onClick={handleSearch}
+              disabled={isPending}
+              className="w-[80px] flex justify-center items-center"
+            >
+              {isPending ? <Loader2 className="animate-spin" /> : "가져오기"}
+            </Button>
           </div>
         </div>
       </DialogContent>

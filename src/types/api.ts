@@ -168,3 +168,9 @@ export interface PostPreviewAnimationRequestDto {
   items: { slot: SLOT; id: string; dye?: number }[];
   motionType: ANIMATION;
 }
+
+export interface GetCharacterSearchResponseDto {
+  lookId: string;
+  title: string;
+  message: string;
+}

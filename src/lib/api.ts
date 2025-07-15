@@ -15,6 +15,7 @@ import {
   GetNoticeDetailResponseDto,
   GetLookAnimationResponseDto,
   GetFeaturedItemsResponseDto,
+  GetCharacterSearchResponseDto,
 } from "@/types/api";
 import { ANIMATION } from "./enum";
 
@@ -78,6 +79,17 @@ export const getNotices = async (): Promise<
 };
 
 export const lookApi = {
+  getCharacterSearch: async (
+    server: string,
+    nickname: string
+  ): Promise<ResponseType<GetCharacterSearchResponseDto>> => {
+    const response = await apiClient.post(`/look/from-character`, {
+      server,
+      nickname,
+    });
+    return response.data;
+  },
+
   getFeaturedItems: async (): Promise<
     ResponseType<GetFeaturedItemsResponseDto>
   > => {

@@ -13,6 +13,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 export function useLookListQuery({
@@ -244,6 +245,16 @@ export function useLookLike(id: string) {
           };
         }
       );
+    },
+  });
+}
+
+export function useCharacterSearch(server: string, nickname: string) {
+  return useMutation({
+    mutationKey: [QUERY_KEYS.CHARACTER_SEARCH, server, nickname],
+    mutationFn: async () => {
+      const response = await lookApi.getCharacterSearch(server, nickname);
+      return response.data;
     },
   });
 }

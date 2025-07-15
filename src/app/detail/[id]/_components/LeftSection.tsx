@@ -3,13 +3,13 @@
 import GifPlayer from "@/app/_components/GifPlayer";
 import { Button } from "@/app/_components/ui/button";
 import { formatDate } from "@/lib/utils";
-import { Copy, Edit, Heart, Link } from "lucide-react";
+import { Copy, Edit, Heart } from "lucide-react";
 import { useDetailStore } from "@/stores";
-import { useRouter } from "next/navigation";
 
 import { Toaster, toast } from "sonner";
 import { GetLookDetailResponseDto } from "@/types/api";
 import { useLookAnimation, useLookLike } from "@/hooks/api";
+import Link from "next/link";
 
 interface LeftSectionProps {
   data: GetLookDetailResponseDto;
@@ -17,7 +17,7 @@ interface LeftSectionProps {
 export default function LeftSection({ data }: LeftSectionProps) {
   const { animation, setAnimation } = useDetailStore();
   const { url, isPending } = useLookAnimation(data.id, animation);
-  const router = useRouter();
+
   const lookLike = useLookLike(data.id);
 
   const handleLike = () => {
@@ -76,18 +76,16 @@ export default function LeftSection({ data }: LeftSectionProps) {
         </div>
 
         <div className="flex justify-between">
-          <Button
-            variant="outline"
-            className="twitter-button bg-transparent"
-            onClick={() => router.back()}
-          >
-            목록으로
-          </Button>
-          <Button asChild className="twitter-button">
-            <Link href={`/create?template=${data.id}`}>
+          <Link href="/list">
+            <Button variant="outline" className="twitter-button bg-transparent">
+              목록으로
+            </Button>
+          </Link>
+          <Link href={`/create?template=${data.id}`}>
+            <Button className="twitter-button">
               <Edit className="mr-2 h-4 w-4" />이 룩 수정하기
-            </Link>
-          </Button>
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
