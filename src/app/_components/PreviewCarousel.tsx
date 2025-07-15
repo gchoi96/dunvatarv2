@@ -6,9 +6,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "./ui/carousel";
-import { Card } from "./ui/card";
-import useFeaturedItems from "@/hooks/useFeaturedItems";
+} from "@/app/_components/ui/carousel";
+import { Card } from "@/app/_components/ui/card";
+import { useFeaturedItems } from "@/hooks/api";
 import Link from "next/link";
 
 export default function PreviewCarousel() {

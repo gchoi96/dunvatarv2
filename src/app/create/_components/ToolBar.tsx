@@ -2,11 +2,11 @@
 import { Button } from "@/app/_components/ui/button";
 import { useCreateStore } from "@/stores";
 import { RotateCcw, Save } from "lucide-react";
-import useCreateLook from "../_hooks/useCreateLook";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { Toaster, toast } from "sonner";
+import { useCreateLook } from "@/hooks/api";
 
 export default function ToolBar() {
   const setSelectedAvatarParts = useCreateStore(
@@ -15,8 +15,12 @@ export default function ToolBar() {
   const selectedAvatarParts = useCreateStore(
     (state) => state.selectedAvatarParts
   );
+  const selectedJob = useCreateStore((state) => state.selectedJob);
 
-  const { mutate, data, isPending } = useCreateLook();
+  const { mutate, data, isPending } = useCreateLook({
+    selectedAvatarParts,
+    selectedJob: selectedJob,
+  });
   const router = useRouter();
 
   const handleReset = () => {

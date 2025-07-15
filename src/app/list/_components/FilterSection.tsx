@@ -13,13 +13,17 @@ import { useListStore } from "@/stores/listStore";
 import { Filter } from "lucide-react";
 
 export default function FilterSection() {
-  const {
-    selectedJob,
-    setSelectedJob,
-    selectedOrder,
-    setSelectedOrder,
-    setIsFilterModalOpen,
-  } = useListStore();
+  const selectedJob = useListStore((state) => state.selectedJob);
+  const selectedOrder = useListStore((state) => state.selectedOrder);
+  const setSelectedJob = useListStore((state) => state.setSelectedJob);
+  const setSelectedOrder = useListStore((state) => state.setSelectedOrder);
+  const setIsFilterModalOpen = useListStore(
+    (state) => state.setIsFilterModalOpen
+  );
+
+  const handleModalOpen = () => {
+    setIsFilterModalOpen(true);
+  };
 
   return (
     <div className="flex items-center gap-2">
@@ -51,7 +55,7 @@ export default function FilterSection() {
         variant="outline"
         size="icon"
         className="rounded-full"
-        onClick={() => setIsFilterModalOpen(true)}
+        onClick={handleModalOpen}
       >
         <Filter className="h-4 w-4" />
         <span className="sr-only">필터</span>

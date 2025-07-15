@@ -7,8 +7,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
-import { Button } from "./ui/button";
+} from "@/app/_components/ui/select";
+import { Button } from "@/app/_components/ui/button";
 import { ANIMATION } from "@/lib/enum";
 import { ANIMATION_MAP } from "@/lib/constants";
 

@@ -129,3 +129,17 @@ export const DYE_COLOR_MAP: Record<
   [DYE_COLOR.진보라]: { code: "#844674", display: "진보라" },
   [DYE_COLOR.밤색]: { code: "#9C4A4C", display: "밤색" },
 };
+
+export const QUERY_KEYS = {
+  AVATAR_PARTS: "avatarParts",
+  AVATAR_PART: "avatarPart",
+  LOOK_LIST: "lookList",
+  LOOK_DETAIL: "lookDetail",
+  LOOK_ANIMATIONS: "lookAnimations",
+  NOTICE_LIST: "noticeList",
+  NOTICE_DETAIL: "noticeDetail",
+  LIST_AVATAR_PART: "listAvatarPart",
+  FEATURED_ITEMS: "featuredItems",
+  LOOK_ANIMATION: "lookAnimation",
+  TOGGLE_LIKE: "toggleLike",
+} as const;

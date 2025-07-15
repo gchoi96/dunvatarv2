@@ -1,11 +1,11 @@
 import { Button } from "@/app/_components/ui/button";
 import { Plus } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
-import SlotInfo from "../../_components/SelectedAvatarSlot";
+import SlotInfo from "@/app/_components/SelectedAvatarSlot";
 import { useCreateStore } from "@/stores";
 
 export default function SelectedAvatarSection() {
-  const { setIsSidebarOpen } = useCreateStore();
+  const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
 
   const handleSidebarOpen = () => {
     setIsSidebarOpen(true);

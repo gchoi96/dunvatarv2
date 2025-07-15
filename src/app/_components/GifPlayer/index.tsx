@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { createCanvasFromFrame } from "@/lib/utils";
-import { AnimationControls } from "../AnimationControls";
-import useContainerSize from "./_hooks/useContainerSize";
-import useGifFrames from "./_hooks/useGifFrames";
-import useGifAnimation from "./_hooks/useGifAnimation";
+import { AnimationControls } from "@/app/_components/AnimationControls";
+import useContainerSize from "@/app/_components/GifPlayer/_hooks/useContainerSize";
+import useGifFrames from "@/app/_components/GifPlayer/_hooks/useGifFrames";
+import useGifAnimation from "@/app/_components/GifPlayer/_hooks/useGifAnimation";
 import { ANIMATION } from "@/lib/enum";
-import LoadingSpinner from "../LoadingSpinner";
+import LoadingSpinner from "@/app/_components/LoadingSpinner";
 
 interface GifPlayerProps {
   src: string;

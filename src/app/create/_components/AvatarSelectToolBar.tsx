@@ -24,6 +24,18 @@ export default function AvatarSelectToolBar() {
   const handleOrderTypeChange = (orderType: string) => {
     setOrderType(orderType as AVATAR_PART_ORDER_TYPE);
   };
+  const handleCloseSidebar = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleSlotChange = (slot: SLOT) => () => {
+    setSelectedSlot(slot);
+  };
+
+  const handleSearchQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
+
   return (
     <>
       <div className="flex items-center justify-between p-4 border-b">
@@ -31,7 +43,7 @@ export default function AvatarSelectToolBar() {
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => setIsSidebarOpen(false)}
+          onClick={handleCloseSidebar}
           className="hidden md:block"
         >
           <X className="h-4 w-4" />
@@ -44,7 +56,7 @@ export default function AvatarSelectToolBar() {
             variant={selectedSlot === slot.id ? "default" : "outline"}
             size="sm"
             className="text-xs"
-            onClick={() => setSelectedSlot(slot.id as SLOT)}
+            onClick={handleSlotChange(slot.id as SLOT)}
           >
             {slot.display}
           </Button>
@@ -56,7 +68,7 @@ export default function AvatarSelectToolBar() {
           <Input
             placeholder="아이템 이름으로 검색"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={handleSearchQueryChange}
             className="pl-10"
           />
           <DropdownMenu>

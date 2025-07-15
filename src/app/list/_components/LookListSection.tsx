@@ -1,12 +1,20 @@
 "use client";
 
 import InfiniteScroll from "react-infinite-scroll-component";
-import useLookListQuery from "../_hooks/useLookListQuery";
+
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import LookCard from "@/app/_components/LookCard";
+import { useLookListQuery } from "@/hooks/api";
+import { useListStore } from "@/stores";
 
 export default function LookListSection() {
-  const { data, fetchNextPage, hasNextPage } = useLookListQuery();
+  const { selectedJob, selectedOrder, selectedAvatarParts } = useListStore();
+  const { data, fetchNextPage, hasNextPage } = useLookListQuery({
+    job: selectedJob,
+    order: selectedOrder,
+    avatarPartIds: Object.values(selectedAvatarParts),
+  });
+
   return (
     <InfiniteScroll
       dataLength={

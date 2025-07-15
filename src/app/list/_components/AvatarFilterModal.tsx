@@ -8,9 +8,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/app/_components/ui/dialog";
-import SlotSelector from "./SlotSelector";
-import AvatarFilterSearch from "./AvatarFilterSearch";
-import AvatarFilterList from "./AvatarFilterList";
+import SlotSelector from "@/app/list/_components/SlotSelector";
+import AvatarFilterSearch from "@/app/list/_components/AvatarFilterSearch";
+import AvatarFilterList from "@/app/list/_components/AvatarFilterList";
 
 export default function AvatarFilterModal() {
   const { isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts } =
@@ -22,6 +22,9 @@ export default function AvatarFilterModal() {
 
   const handleOpenChange = (open: boolean) => {
     setIsFilterModalOpen(open);
+  };
+  const handleClose = () => {
+    setIsFilterModalOpen(false);
   };
 
   return (
@@ -45,7 +48,7 @@ export default function AvatarFilterModal() {
             <Button
               className="cursor-pointer"
               variant={"secondary"}
-              onClick={() => handleOpenChange(false)}
+              onClick={handleClose}
             >
               닫기
             </Button>

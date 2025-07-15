@@ -1,18 +1,22 @@
 "use client";
 
+import AvatarIcon from "@/app/_components/AvatarIcon";
 import { Tabs, TabsList, TabsTrigger } from "@/app/_components/ui/tabs";
 import { SLOT_MAP } from "@/lib/constants";
+import { SLOT } from "@/lib/enum";
 import { useListStore } from "@/stores";
-import Image from "next/image";
 
 export default function SlotSelector() {
-  const {
-    selectedSlot,
-    setSelectedSlot,
-    selectedAvatarParts,
-    deleteSelectedAvatarPart,
-  } = useListStore();
-  const handleDoubleClickSlot = (slot: string) => {
+  const selectedSlot = useListStore((state) => state.selectedSlot);
+  const selectedAvatarParts = useListStore(
+    (state) => state.selectedAvatarParts
+  );
+  const deleteSelectedAvatarPart = useListStore(
+    (state) => state.deleteSelectedAvatarPart
+  );
+  const setSelectedSlot = useListStore((state) => state.setSelectedSlot);
+
+  const handleDoubleClickSlot = (slot: string) => () => {
     deleteSelectedAvatarPart(slot);
   };
   return (
@@ -27,12 +31,12 @@ export default function SlotSelector() {
             >
               <div className="relative h-8 w-8 overflow-hidden bg-background rounded-sm cursor-pointer">
                 {selectedAvatarParts[slot.id] ? (
-                  <Image
-                    src={`${process.env.NEXT_PUBLIC_IMG_API_URL}/${selectedAvatarParts[slot.id]}`}
-                    alt={slot.display}
-                    fill
+                  <AvatarIcon
+                    itemId={selectedAvatarParts[slot.id]}
+                    slot={slot.id as SLOT}
                     className="object-cover scale-110"
-                    onClick={() => handleDoubleClickSlot(slot.id)}
+                    onClick={handleDoubleClickSlot(slot.id)}
+                    alt={selectedAvatarParts[slot.id]}
                   />
                 ) : (
                   <span className="h-8 w-8 bg-background rounded-sm flex items-center justify-center text-xs">

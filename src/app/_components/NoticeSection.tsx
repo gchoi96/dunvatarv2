@@ -2,14 +2,19 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Bell } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/app/_components/ui/card";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "./ui/collapsible";
-import { Button } from "./ui/button";
-import useNotices from "@/hooks/useNotices";
+} from "@/app/_components/ui/collapsible";
+import { Button } from "@/app/_components/ui/button";
+import { useNotices } from "@/hooks/api";
 import { formatDate } from "@/lib/utils";
 
 export function NoticeSection() {

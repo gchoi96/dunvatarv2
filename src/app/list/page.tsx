@@ -1,6 +1,6 @@
-import AvatarFilterModal from "./_components/AvatarFilterModal";
-import FilterSection from "./_components/FilterSection";
-import LookListSection from "./_components/LookListSection";
+import AvatarFilterModal from "@/app/list/_components/AvatarFilterModal";
+import FilterSection from "@/app/list/_components/FilterSection";
+import LookListSection from "@/app/list/_components/LookListSection";
 
 export default function ListPage() {
   return (

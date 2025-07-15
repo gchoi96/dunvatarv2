@@ -1,6 +1,7 @@
+"use client";
 import { SLOT } from "@/lib/enum";
 import Image, { ImageProps } from "next/image";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 interface AvatarIconProps extends Omit<ImageProps, "src"> {
   itemId: string;
@@ -19,6 +20,10 @@ export default function AvatarIcon({
   const onError = useCallback(() => {
     setSrc(`/clone/${slot}.png`);
   }, [slot]);
+
+  useEffect(() => {
+    setSrc(`${process.env.NEXT_PUBLIC_ICON_URL}/${itemId}`);
+  }, [itemId]);
 
   return (
     <Image
