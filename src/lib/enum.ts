@@ -15,15 +15,14 @@ export enum JOB {
 }
 
 export enum LOOK_ORDER_TYPE {
-  LATEST = "LATEST",
-  VIEWS = "VIEWS",
-  LIKES = "LIKES",
+  DATE = "DATE",
+  LIKE = "LIKE",
+  RANDOM = "RANDOM",
 }
 
 export enum AVATAR_PART_ORDER_TYPE {
   NAME = "NAME",
   POPULARITY = "POPULARITY",
-  PRICE = "PRICE",
 }
 
 export enum SLOT {

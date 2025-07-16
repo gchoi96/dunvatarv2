@@ -35,8 +35,8 @@ export default function SelectedAvatarCard({
         <div className="flex items-center gap-3 mt-2 justify-between">
           <div className="text-xs text-muted-foreground">
             <span className="font-medium text-foreground">
-              {selectedItem?.avatarPart.recentPrice
-                ? `${selectedItem?.avatarPart.recentPrice} 골드`
+              {selectedItem?.avatarPart.price
+                ? `${selectedItem?.avatarPart.price.toLocaleString()} 골드`
                 : "가격 정보 없음"}
             </span>
           </div>

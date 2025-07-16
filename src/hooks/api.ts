@@ -30,7 +30,7 @@ export function useLookListQuery({
     queryFn: async ({ pageParam = 1 }) => {
       const response = await lookApi.getLookList({
         job,
-        order,
+        orderBy: order,
         avatarPartIds,
         page: pageParam,
       });
@@ -122,6 +122,7 @@ export function usePreviewAnimation({
 
   useEffect(() => {
     createPreviewAnimation.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedAvatarParts, selectedAnimation]);
 
   return {
@@ -200,6 +201,7 @@ export function useLookAnimation(id: string, animation: ANIMATION) {
       return;
     }
     createLookAnimation.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animation]);
 
   useEffect(() => {

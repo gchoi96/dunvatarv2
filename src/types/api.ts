@@ -7,9 +7,7 @@ export interface AvatarPart {
   name: string;
   job: string;
   slot: string;
-  recentPrice: number | null;
-  lowestPrice: number | null;
-  averagePrice: number | null;
+  price: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -150,7 +148,7 @@ export interface GetAvatarPartsParams {
 export interface GetLookListParams {
   page?: number;
   job?: string;
-  order?: string;
+  orderBy?: string;
   avatarPartIds?: string[];
 }
 

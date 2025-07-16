@@ -57,9 +57,9 @@ export const LOOK_ORDER_TYPE_MAP: Record<
   LOOK_ORDER_TYPE,
   { id: string; display: string }
 > = {
-  [LOOK_ORDER_TYPE.LATEST]: { id: "LATEST", display: "최신순" },
-  [LOOK_ORDER_TYPE.VIEWS]: { id: "VIEWS", display: "조회순" },
-  [LOOK_ORDER_TYPE.LIKES]: { id: "LIKES", display: "인기순" },
+  [LOOK_ORDER_TYPE.DATE]: { id: "DATE", display: "최신순" },
+  [LOOK_ORDER_TYPE.LIKE]: { id: "LIKE", display: "인기순" },
+  [LOOK_ORDER_TYPE.RANDOM]: { id: "RANDOM", display: "랜덤" },
 };
 
 export const SLOT_MAP: Record<SLOT, { id: string; display: string }> = {

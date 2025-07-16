@@ -23,7 +23,7 @@ interface ListFilterState {
 
 export const useListStore = create<ListFilterState>((set) => ({
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
-  selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.LATEST].id,
+  selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.DATE].id,
   isFilterModalOpen: false,
   setIsFilterModalOpen: (isOpen: boolean) =>
     set(() => ({ isFilterModalOpen: isOpen })),

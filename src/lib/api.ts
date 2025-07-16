@@ -97,10 +97,21 @@ export const lookApi = {
     return response.data;
   },
 
-  getLookList: async (
-    params?: GetLookListParams
-  ): Promise<ResponseType<GetLookListResponseDto>> => {
-    const response = await apiClient.get("/look", { params });
+  getLookList: async ({
+    avatarPartIds,
+    ...rest
+  }: GetLookListParams): Promise<ResponseType<GetLookListResponseDto>> => {
+    const queryString = [
+      ...Object.entries(rest),
+      ...(avatarPartIds
+        ? avatarPartIds?.map((avatarPartId) => ["avatarPartIds", avatarPartId])
+        : []),
+    ]
+      .map(([key, value]) => `${key}=${value}`)
+      .join("&");
+
+    console.log(queryString);
+    const response = await apiClient.get(`/look?${queryString}`);
     return response.data;
   },
 

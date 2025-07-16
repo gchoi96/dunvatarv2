@@ -67,7 +67,11 @@ export default function AvatarPartList() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{item.name}</p>
-                <p className="text-xs text-muted-foreground">정보 없음</p>
+                <p className="text-xs text-muted-foreground">
+                  {item.price
+                    ? `${item.price.toLocaleString()} 골드`
+                    : "가격 정보 없음"}
+                </p>
               </div>
             </div>
           ))
