@@ -26,7 +26,7 @@ interface CreateStore {
 }
 
 export const useCreateStore = create<CreateStore>((set) => ({
-  selectedAnimation: ANIMATION.IDLE,
+  selectedAnimation: ANIMATION.STAND1,
   setSelectedAnimation: (animation) => set({ selectedAnimation: animation }),
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   setSelectedJob: (job: string) => set({ selectedJob: job }),
@@ -48,7 +48,9 @@ export const useCreateStore = create<CreateStore>((set) => ({
       }
       return { selectedAvatarParts: prev };
     }),
-  setIsSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
+  setIsSidebarOpen: (isOpen) => {
+    set({ isSidebarOpen: isOpen, searchQuery: "" });
+  },
   selectedSlot: SLOT.HAIR,
   setSelectedSlot: (slot) => set({ selectedSlot: slot }),
   searchQuery: "",

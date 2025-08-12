@@ -110,7 +110,6 @@ export const lookApi = {
       .map(([key, value]) => `${key}=${value}`)
       .join("&");
 
-    console.log(queryString);
     const response = await apiClient.get(`/look?${queryString}`);
     return response.data;
   },

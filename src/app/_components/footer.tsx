@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MessageCircle } from "lucide-react";
+// import { Mail, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -14,20 +14,20 @@ export default function Footer() {
             <span className="text-md text-[#F7C219]">Neople</span>
             <span className="text-md text-[#474747]">OpenAPI</span>
           </Link>
-          <p className="text-sm text-muted-foreground">
+          {/* <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} dunvatar all rights reserved.
-          </p>
+          </p> */}
         </div>
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            {/* <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <MessageCircle className="h-4 w-4" />
               <span>카카오톡: @dunvatar</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Mail className="h-4 w-4" />
               <span>dunvatar@gmail.com</span>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

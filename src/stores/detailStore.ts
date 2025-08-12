@@ -7,6 +7,6 @@ interface DetailStore {
 }
 
 export const useDetailStore = create<DetailStore>((set) => ({
-  animation: ANIMATION.IDLE,
+  animation: ANIMATION.STAND1,
   setAnimation: (animation) => set({ animation }),
 }));

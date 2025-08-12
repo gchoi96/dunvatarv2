@@ -5,7 +5,7 @@ import { LookAvatarPart } from "@/types/api";
 
 interface SelectedAvatarCardProps {
   slot: { id: string; display: string };
-  selectedItem?: Omit<LookAvatarPart, "slot">;
+  selectedItem?: Omit<LookAvatarPart, "slot"> | undefined;
   control?: React.ReactNode;
 }
 export default function SelectedAvatarCard({

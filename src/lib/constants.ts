@@ -24,6 +24,11 @@ export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
     id: "ca0f0e0e9e1d55b5f9955b03d9dd213c",
     display: "격투가(남)",
   },
+  [JOB.GUNNER]: { display: "거너(남)", id: "afdf3b989339de478e85b614d274d1ef" },
+  [JOB.GUNNER_AT]: {
+    display: "거너(여)",
+    id: "944b9aab492c15a8474f96947ceeb9e4",
+  },
   [JOB.MAGE]: {
     id: "3909d0b188e9c95311399f776e331da5",
     display: "마법사(여)",
@@ -77,9 +82,11 @@ export const SLOT_MAP: Record<SLOT, { id: string; display: string }> = {
 
 export const ANIMATION_MAP: Record<ANIMATION, { id: string; display: string }> =
   {
-    [ANIMATION.IDLE]: { id: "IDLE", display: "대기" },
-    [ANIMATION.IDLE2]: { id: "IDLE2", display: "대기2" },
+    [ANIMATION.STAND1]: { id: "STAND1", display: "대기1" },
+    [ANIMATION.STAND2]: { id: "STAND2", display: "대기2" },
+    [ANIMATION.ATTACK]: { id: "ATTACK", display: "공격" },
     [ANIMATION.WALK]: { id: "WALK", display: "걷기" },
+    [ANIMATION.RUN]: { id: "RUN", display: "달리기" },
     [ANIMATION.JUMP]: { id: "JUMP", display: "점프" },
   };
 

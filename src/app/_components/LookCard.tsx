@@ -25,6 +25,7 @@ export default function LookCard({ data }: { data: LookSummary }) {
               }
               alt={`${data.id} thumbnail`}
               fill
+              sizes="(max-width: 768px) 100%, (max-width: 1200px) 100%, 100%"
               className="object-cover transition-transform hover:scale-105 "
             />
           </div>

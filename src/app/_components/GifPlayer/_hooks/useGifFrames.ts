@@ -16,8 +16,7 @@ export default function useGifFrames(src: string) {
         if (!isCancelled) {
           setFrames(loadedFrames);
         }
-      } catch (error) {
-        console.error("Failed to load GIF frames:", error);
+      } catch {
         if (!isCancelled) {
           setFrames([]);
         }

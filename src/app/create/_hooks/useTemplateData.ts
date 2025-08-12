@@ -27,7 +27,7 @@ export default function useTemplateData() {
       router.replace("/create");
       return;
     }
-    console.log("templateData", templateData);
+
     setSelectedJob(templateData.job);
     setSelectedAvatarParts(
       templateData.lookAvatarParts.reduce(

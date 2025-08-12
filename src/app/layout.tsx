@@ -5,6 +5,7 @@ import Navigation from "@/app/_components/Navigation";
 import { QueryProvider } from "@/app/_components/providers/QueryProvider";
 import { ThemeProvider } from "@/app/_components/providers/ThemeProvider";
 import Footer from "@/app/_components/Footer";
+import { Suspense } from "react";
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
@@ -34,7 +35,7 @@ export default function RootLayout({
           >
             <Navigation />
             <main className="flex-1 container mx-auto px-4 py-4">
-              {children}
+              <Suspense>{children}</Suspense>
             </main>
             <Footer />
           </ThemeProvider>

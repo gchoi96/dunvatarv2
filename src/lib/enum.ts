@@ -11,6 +11,8 @@ export enum JOB {
   KNIGHT = "KNIGHT",
   DEMONICLANCER = "DEMONICLANCER",
   GUNBLADER = "GUNBLADER",
+  GUNNER = "GUNNER",
+  GUNNER_AT = "GUNNER_AT",
   ARCHER = "ARCHER",
 }
 
@@ -39,9 +41,11 @@ export enum SLOT {
 }
 
 export enum ANIMATION {
-  IDLE = "IDLE",
-  IDLE2 = "IDLE2",
+  STAND1 = "STAND1",
+  STAND2 = "STAND2",
+  ATTACK = "ATTACK",
   WALK = "WALK",
+  RUN = "RUN",
   JUMP = "JUMP",
 }
 

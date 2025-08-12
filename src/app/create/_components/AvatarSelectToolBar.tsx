@@ -96,9 +96,6 @@ export default function AvatarSelectToolBar() {
                 >
                   인기순
                 </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value={AVATAR_PART_ORDER_TYPE.NAME}>
-                  가격순
-                </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>

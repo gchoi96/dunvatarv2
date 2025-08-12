@@ -96,7 +96,6 @@ export function usePreviewAnimation({
   const items = useMemo(
     () =>
       Object.values(selectedAvatarParts).map((part) => {
-        console.log(part);
         const item: { slot: SLOT; id: string; dye?: number } = {
           slot: part.slot as SLOT,
           id: part.avatarPart.id,
@@ -196,7 +195,7 @@ export function useLookAnimation(id: string, animation: ANIMATION) {
   });
 
   useEffect(() => {
-    if (animation === ANIMATION.IDLE) {
+    if (animation === ANIMATION.STAND1) {
       setUrl(`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${id}.gif`);
       return;
     }

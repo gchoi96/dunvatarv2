@@ -9,19 +9,26 @@ interface SelectedAvatarPartListProps {
 export default function SelectedAvatarPartList({
   data,
 }: SelectedAvatarPartListProps) {
+  const filedData = Object.values(SLOT).reduce<
+    { slot: SLOT; avatarPart: (typeof data.lookAvatarParts)[0] | undefined }[]
+  >((acc, cur) => {
+    const selectedPart = data.lookAvatarParts.find((el) => el.slot === cur);
+    acc.push({ slot: cur, avatarPart: selectedPart || undefined });
+    return acc;
+  }, []);
   return (
     <div className="twitter-card">
       <div className="w-full">
         <div className="space-y-3">
-          {data?.lookAvatarParts.map((item) => (
+          {filedData.map((item) => (
             <div key={item.slot}>
               <div className="text-sm font-medium text-muted-foreground mb-2 flex items-center justify-between">
                 {SLOT_MAP[item.slot as SLOT].display}
               </div>
               <SelectedAvatarCard
-                key={item.avatarPart.id}
+                key={item.slot}
                 slot={SLOT_MAP[item.slot as SLOT]}
-                selectedItem={item}
+                selectedItem={item.avatarPart}
               />
             </div>
           ))}

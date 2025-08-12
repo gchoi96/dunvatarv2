@@ -26,8 +26,12 @@ export const useListStore = create<ListFilterState>((set) => ({
   selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.DATE].id,
   isFilterModalOpen: false,
   setIsFilterModalOpen: (isOpen: boolean) =>
-    set(() => ({ isFilterModalOpen: isOpen })),
-  setSelectedJob: (jobId: string) => set(() => ({ selectedJob: jobId })),
+    set(() => ({ isFilterModalOpen: isOpen, searchQuery: "" })),
+  setSelectedJob: (jobId: string) =>
+    set(() => ({
+      selectedJob: jobId,
+      selectedAvatarParts: {},
+    })),
   setSelectedOrder: (orderId: string) =>
     set(() => ({ selectedOrder: orderId })),
   searchQuery: "",
