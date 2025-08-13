@@ -21,7 +21,6 @@ export async function getFramesFromGif(src: string) {
 }
 
 export function createCanvasFromFrame(frame: HTMLImageElement) {
-  // const img = new Image();
   const tempCanvas = document.createElement("canvas");
   tempCanvas.width = 200;
   tempCanvas.height = 230;

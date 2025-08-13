@@ -60,7 +60,9 @@ export function NoticeSection() {
                 </CollapsibleTrigger>
                 <CollapsibleContent className="px-4 pb-4">
                   <div className="rounded-lg bg-muted/30 p-4 text-sm leading-relaxed whitespace-pre-line">
-                    {notice.content}
+                    {notice.content.split("\\n").map((line, idx) => (
+                      <p key={`${notice.id}_${idx}`}>{line}</p>
+                    ))}
                   </div>
                 </CollapsibleContent>
               </Collapsible>

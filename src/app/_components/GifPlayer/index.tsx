@@ -4,12 +4,10 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { createCanvasFromFrame } from "@/lib/utils";
 import { AnimationControls } from "@/app/_components/AnimationControls";
 import useContainerSize from "@/app/_components/GifPlayer/_hooks/useContainerSize";
-// import useGifFrames from "@/app/_components/GifPlayer/_hooks/useGifFrames";
 import useGifAnimation from "@/app/_components/GifPlayer/_hooks/useGifAnimation";
 import { ANIMATION } from "@/lib/enum";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import useGifFrames from "./_hooks/useGifFrames";
-// import useGifFrames from "./_hooks/useGifFrames";
 
 interface GifPlayerProps {
   urls: string[];

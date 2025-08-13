@@ -184,9 +184,7 @@ export function useFeaturedItems() {
 }
 
 export function useLookAnimation(id: string, animation: ANIMATION) {
-  const [url, setUrl] = useState(
-    `${process.env.NEXT_PUBLIC_ANIMATION_URL}/${id}.gif`
-  );
+  const [urls, setUrls] = useState<string[]>([]);
 
   const createLookAnimation = useMutation({
     mutationKey: [QUERY_KEYS.LOOK_ANIMATION, id, animation],
@@ -195,10 +193,6 @@ export function useLookAnimation(id: string, animation: ANIMATION) {
   });
 
   useEffect(() => {
-    if (animation === ANIMATION.STAND1) {
-      setUrl(`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${id}.gif`);
-      return;
-    }
     createLookAnimation.mutate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animation]);
@@ -207,11 +201,11 @@ export function useLookAnimation(id: string, animation: ANIMATION) {
     if (!createLookAnimation.data) {
       return;
     }
-    setUrl(createLookAnimation.data.dataUrl);
+    setUrls(createLookAnimation.data.dataUrls);
   }, [createLookAnimation.data]);
 
   return {
-    url,
+    urls,
     isPending: createLookAnimation.isPending,
   };
 }

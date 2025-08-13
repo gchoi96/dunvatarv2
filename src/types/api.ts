@@ -158,7 +158,7 @@ export interface GetNoticeListParams {
 }
 
 export interface GetLookAnimationResponseDto {
-  dataUrl: string;
+  dataUrls: string[];
 }
 
 export interface PostPreviewAnimationRequestDto {

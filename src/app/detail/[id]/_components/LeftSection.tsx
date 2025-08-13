@@ -16,7 +16,7 @@ interface LeftSectionProps {
 }
 export default function LeftSection({ data }: LeftSectionProps) {
   const { animation, setAnimation } = useDetailStore();
-  const { url, isPending } = useLookAnimation(data.id, animation);
+  const { urls, isPending } = useLookAnimation(data.id, animation);
 
   const lookLike = useLookLike(data.id);
 
@@ -42,7 +42,7 @@ export default function LeftSection({ data }: LeftSectionProps) {
           </div>
         </div>
         <GifPlayer
-          urls={url}
+          urls={urls}
           selectedAnimation={animation}
           handleAnimationChange={setAnimation}
           isPending={isPending}
