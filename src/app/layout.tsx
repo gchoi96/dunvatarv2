@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className={`${notoSansKr.variable} font-sans antialiased`}>
+      <body className={`${notoSansKr.variable} antialiased`}>
         <QueryProvider>
           <ThemeProvider
             attribute="class"
