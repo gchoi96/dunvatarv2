@@ -1,5 +1,5 @@
 import { clsx, type ClassValue } from "clsx";
-import { decompressFrames, ParsedFrame, parseGIF } from "gifuct-js";
+import { decompressFrames, parseGIF } from "gifuct-js";
 import { twMerge } from "tailwind-merge";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -20,20 +20,20 @@ export async function getFramesFromGif(src: string) {
   return frames;
 }
 
-export function createCanvasFromFrame(frame: ParsedFrame) {
+export function createCanvasFromFrame(frame: HTMLImageElement) {
+  // const img = new Image();
   const tempCanvas = document.createElement("canvas");
-  tempCanvas.width = frame.dims.width;
-  tempCanvas.height = frame.dims.height;
+  tempCanvas.width = 200;
+  tempCanvas.height = 230;
 
   const tempCtx = tempCanvas.getContext("2d");
   if (!tempCtx) return;
 
-  const imageData = tempCtx.createImageData(
-    frame.dims.width,
-    frame.dims.height
-  );
-  imageData.data.set(frame.patch);
-  tempCtx.putImageData(imageData, 0, 0);
+  tempCanvas.width = frame.width;
+  tempCanvas.height = frame.height;
+
+  tempCtx.drawImage(frame, 0, 0);
+
   return tempCanvas;
 }
 

@@ -4,20 +4,22 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { createCanvasFromFrame } from "@/lib/utils";
 import { AnimationControls } from "@/app/_components/AnimationControls";
 import useContainerSize from "@/app/_components/GifPlayer/_hooks/useContainerSize";
-import useGifFrames from "@/app/_components/GifPlayer/_hooks/useGifFrames";
+// import useGifFrames from "@/app/_components/GifPlayer/_hooks/useGifFrames";
 import useGifAnimation from "@/app/_components/GifPlayer/_hooks/useGifAnimation";
 import { ANIMATION } from "@/lib/enum";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
+import useGifFrames from "./_hooks/useGifFrames";
+// import useGifFrames from "./_hooks/useGifFrames";
 
 interface GifPlayerProps {
-  src: string;
+  urls: string[];
   selectedAnimation: ANIMATION;
   handleAnimationChange: (animation: ANIMATION) => void;
   isPending?: boolean;
 }
 
 export default function GifPlayer({
-  src,
+  urls,
   selectedAnimation,
   handleAnimationChange,
   isPending = false,
@@ -25,7 +27,7 @@ export default function GifPlayer({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const containerSize = useContainerSize(containerRef);
-  const { frames, isLoading } = useGifFrames(src);
+  const { frames, isLoading } = useGifFrames(urls);
   const {
     isPlaying,
     frameIndex,
@@ -47,8 +49,8 @@ export default function GifPlayer({
     }
 
     const { width: canvasWidth, height: canvasHeight } = containerSize;
-    const originalWidth = frames[0].dims.width;
-    const originalHeight = frames[0].dims.height;
+    const originalWidth = 200;
+    const originalHeight = 230;
     const scale = canvasHeight / originalHeight;
     const gifHeight = canvasHeight;
     const gifWidth = scale * originalWidth;
@@ -59,14 +61,14 @@ export default function GifPlayer({
   }, [containerSize, frames]);
 
   const draw = useCallback(
-    (index: number) => {
+    async (index: number) => {
       const canvas = canvasRef.current;
       if (!canvas || frames.length === 0 || !containerRef.current) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       const frame = frames[index];
       if (!frame) return;
-      const tempCanvas = createCanvasFromFrame(frame);
+      const tempCanvas = await createCanvasFromFrame(frame);
       if (!tempCanvas) return;
 
       const { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy } =

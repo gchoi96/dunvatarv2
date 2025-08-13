@@ -1,38 +1,34 @@
-import { getFramesFromGif } from "@/lib/utils";
-import { ParsedFrame } from "gifuct-js";
 import { useEffect, useState } from "react";
 
-export default function useGifFrames(src: string) {
-  const [frames, setFrames] = useState<ParsedFrame[]>([]);
+export default function useGifFrames(urls: string[]) {
+  const [frames, setFrames] = useState<HTMLImageElement[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    let isCancelled = false;
-
     const loadFrames = async () => {
       try {
         setIsLoading(true);
-        const loadedFrames = await getFramesFromGif(src);
-        if (!isCancelled) {
-          setFrames(loadedFrames);
-        }
+        const frames = await Promise.all(
+          urls.map(
+            (url) =>
+              new Promise<HTMLImageElement>((resolve) => {
+                const frame = new Image();
+                frame.onload = () => resolve(frame);
+                frame.src = url;
+              })
+          )
+        );
+
+        setFrames(frames);
       } catch {
-        if (!isCancelled) {
-          setFrames([]);
-        }
+        setFrames([]);
       } finally {
-        if (!isCancelled) {
-          setIsLoading(false);
-        }
+        setIsLoading(false);
       }
     };
 
     loadFrames();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [src]);
+  }, [urls]);
 
   return { frames, isLoading };
 }

@@ -42,7 +42,7 @@ export default function LeftSection({ data }: LeftSectionProps) {
           </div>
         </div>
         <GifPlayer
-          src={url}
+          urls={url}
           selectedAnimation={animation}
           handleAnimationChange={setAnimation}
           isPending={isPending}

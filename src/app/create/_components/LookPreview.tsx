@@ -14,7 +14,7 @@ export default function LookPreview() {
   );
   const selectedJob = useCreateStore((state) => state.selectedJob);
 
-  const { url, isPending } = usePreviewAnimation({
+  const { frames, isPending } = usePreviewAnimation({
     selectedAvatarParts,
     selectedJob,
     selectedAnimation,
@@ -22,7 +22,7 @@ export default function LookPreview() {
 
   return (
     <GifPlayer
-      src={url}
+      urls={frames}
       selectedAnimation={selectedAnimation}
       handleAnimationChange={setSelectedAnimation}
       isPending={isPending}

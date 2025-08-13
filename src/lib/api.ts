@@ -141,7 +141,7 @@ export const lookApi = {
 
   createPreviewAnimation: async (
     data: PostLookRequestDto & { motionType: ANIMATION }
-  ): Promise<ResponseType<{ dataUrl: string }>> => {
+  ): Promise<ResponseType<{ dataUrls: string[] }>> => {
     const response = await apiClient.post("/look/previews/animations", data);
     return response.data;
   },

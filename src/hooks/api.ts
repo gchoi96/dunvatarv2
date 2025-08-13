@@ -125,7 +125,7 @@ export function usePreviewAnimation({
   }, [selectedAvatarParts, selectedAnimation]);
 
   return {
-    url: createPreviewAnimation.data?.dataUrl ?? "",
+    frames: createPreviewAnimation.data?.dataUrls ?? [],
     isPending: createPreviewAnimation.isPending,
   };
 }
