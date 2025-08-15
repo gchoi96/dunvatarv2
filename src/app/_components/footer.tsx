@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 // import { Mail, MessageCircle } from "lucide-react";
 
@@ -20,11 +21,22 @@ export default function Footer() {
         </div>
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-4">
-            {/* <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MessageCircle className="h-4 w-4" />
-              <span>카카오톡: @dunvatar</span>
-            </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Link
+                target="_blank"
+                href="http://pf.kakao.com/_pnxivn/chat
+"
+              >
+                <Image
+                  src="/kakao_bi.png"
+                  alt="kakao"
+                  width={24}
+                  height={24}
+                  className="rounded-xs"
+                />
+              </Link>
+            </div>
+            {/*<div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Mail className="h-4 w-4" />
               <span>dunvatar@gmail.com</span>
             </div> */}

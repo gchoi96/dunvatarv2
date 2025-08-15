@@ -18,7 +18,7 @@ import { Input } from "@/app/_components/ui/input";
 import { Button } from "@/app/_components/ui/button";
 import { SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 import { useCharacterSearch } from "@/hooks/api";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
