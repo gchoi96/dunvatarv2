@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="border-t py-6 md:py-0">
-      <div className="container flex flex-col items-center justify-between gap-4 lg:h-16 lg:flex-row">
+      <div className="container flex flex-col items-center justify-between gap-4 lg:h-16 lg:flex-row px-6">
         <div className="flex items-center gap-4 flex-col sm:flex-row">
           <Link
             href={process.env.NEXT_PUBLIC_BI_URL ?? ""}
