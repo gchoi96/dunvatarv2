@@ -6,7 +6,7 @@ import { QueryProvider } from "@/app/_components/providers/QueryProvider";
 import { ThemeProvider } from "@/app/_components/providers/ThemeProvider";
 import Footer from "@/app/_components/Footer";
 import { Suspense } from "react";
-
+import { Toaster } from "sonner";
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
   weight: ["100", "300", "400", "500", "700", "900"],
@@ -26,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={`${notoSansKr.variable} antialiased`}>
+        <Toaster position="top-center" />
         <QueryProvider>
           <ThemeProvider
             attribute="class"

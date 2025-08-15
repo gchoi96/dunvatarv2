@@ -250,5 +250,6 @@ export function useCharacterSearch(server: string, nickname: string) {
       const response = await lookApi.getCharacterSearch(server, nickname);
       return response.data;
     },
+    retry: 0,
   });
 }

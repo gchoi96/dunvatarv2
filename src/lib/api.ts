@@ -83,10 +83,14 @@ export const lookApi = {
     server: string,
     nickname: string
   ): Promise<ResponseType<GetCharacterSearchResponseDto>> => {
-    const response = await apiClient.post(`/look/from-character`, {
-      server,
-      nickname,
-    });
+    const response = await apiClient.post(
+      `/look/from-character`,
+      {
+        server,
+        nickname,
+      },
+      { timeout: 1000 * 30 }
+    );
     return response.data;
   },
 

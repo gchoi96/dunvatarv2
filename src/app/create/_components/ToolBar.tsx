@@ -5,7 +5,7 @@ import { RotateCcw, Save } from "lucide-react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 import { useCreateLook } from "@/hooks/api";
 
 export default function ToolBar() {
@@ -47,7 +47,6 @@ export default function ToolBar() {
           <LoadingSpinner />
         </div>
       )}
-      <Toaster position="top-center" />
       <Button
         variant="outline"
         size="sm"

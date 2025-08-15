@@ -18,10 +18,11 @@ import { Input } from "@/app/_components/ui/input";
 import { Button } from "@/app/_components/ui/button";
 import { SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 import { useCharacterSearch } from "@/hooks/api";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { AxiosError } from "axios";
 
 interface CharacterSearchModalProps {
   open: boolean;
@@ -35,10 +36,8 @@ export function CharacterSearchModal({
   const router = useRouter();
   const [server, setServer] = useState(SERVER_MAP[SERVER.ANTON].id);
   const [nickname, setNickname] = useState("");
-  const { data, mutate, isError, isSuccess, isPending } = useCharacterSearch(
-    server,
-    nickname
-  );
+  const { data, mutate, isError, isSuccess, isPending, error } =
+    useCharacterSearch(server, nickname);
 
   const handleSearch = () => {
     mutate();
@@ -54,9 +53,17 @@ export function CharacterSearchModal({
 
   useEffect(() => {
     if (isError) {
-      toast.error("룩 가져오기 실패");
+      console.log();
+      const errorObject = (error as AxiosError<{ message: string | string[] }>)
+        .response?.data;
+      const errorMessage = errorObject?.message
+        ? Array.isArray(errorObject.message)
+          ? errorObject.message[0]
+          : errorObject?.message
+        : "룩 가져오기 실패";
+      toast.error(errorMessage);
     }
-  }, [isError]);
+  }, [isError, error]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

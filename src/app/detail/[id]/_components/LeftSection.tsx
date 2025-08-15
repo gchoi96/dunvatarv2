@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/utils";
 import { Copy, Edit, Heart } from "lucide-react";
 import { useDetailStore } from "@/stores";
 
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 import { GetLookDetailResponseDto } from "@/types/api";
 import { useLookAnimation, useLookLike } from "@/hooks/api";
 import Link from "next/link";
@@ -32,7 +32,6 @@ export default function LeftSection({ data }: LeftSectionProps) {
   };
   return (
     <div className="twitter-card">
-      <Toaster position="top-center" />
       <div className="space-y-4">
         <div>
           <h2 className="text-xl font-bold">{data?.title}</h2>
