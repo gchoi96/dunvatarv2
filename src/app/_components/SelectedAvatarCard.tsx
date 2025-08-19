@@ -2,6 +2,7 @@ import AvatarIcon from "@/app/_components/AvatarIcon";
 import { DYE_COLOR_MAP } from "@/lib/constants";
 import { DYE_COLOR, SLOT } from "@/lib/enum";
 import { LookAvatarPart } from "@/types/api";
+import AvatarPartPrice from "./AvatarPartPrice";
 
 interface SelectedAvatarCardProps {
   slot: { id: string; display: string };
@@ -35,9 +36,9 @@ export default function SelectedAvatarCard({
         <div className="flex items-center gap-3 mt-2 justify-between">
           <div className="text-xs text-muted-foreground">
             <span className="font-medium text-foreground">
-              {selectedItem?.avatarPart.price
-                ? `${selectedItem?.avatarPart.price.toLocaleString()} 골드`
-                : "가격 정보 없음"}
+              {selectedItem?.avatarPart && (
+                <AvatarPartPrice avatarPart={selectedItem.avatarPart} />
+              )}
             </span>
           </div>
           {selectedItem?.dyeColor && (

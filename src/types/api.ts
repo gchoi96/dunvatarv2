@@ -7,7 +7,8 @@ export interface AvatarPart {
   name: string;
   job: string;
   slot: string;
-  price: number;
+  latestPrice: number | undefined;
+  averagePrice: number | undefined;
   createdAt: string;
   updatedAt: string;
 }
