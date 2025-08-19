@@ -15,8 +15,22 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "던바타",
-  description: "던전앤파이터 아바타 조합 시뮬레이터",
+  title: "던바타 - DNF 룩 시뮬레이터",
+  description: "던바타 - 던전앤파이터 룩 시뮬레이터",
+  applicationName: "던바타",
+  keywords: [
+    "던전앤파이터",
+    "DNF",
+    "룩",
+    "시뮬레이터",
+    "아바타",
+    "커스터마이징",
+    "쇼룸",
+    "커마",
+  ],
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
