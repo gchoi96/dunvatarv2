@@ -170,3 +170,150 @@ export const SERVER_MAP: { [key in SERVER]: { id: string; display: string } } =
     [SERVER.PREY]: { id: "prey", display: "프레이" },
     [SERVER.SIROCO]: { id: "siroco", display: "시로코" },
   };
+
+export const safetyTargetSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+export const reinforceCost = {
+  default: 258_720,
+  weapon: 739_200,
+  cubePerStep: 1000,
+};
+
+export const reinforceSuccessRate: {
+  [key: number]: {
+    defaultRate: number;
+    correction: number;
+    safetyRate: number;
+    safetyCost?: {
+      gold: number;
+      crystal: number;
+      weapon: { gold: number; crystal: number };
+    };
+  };
+} = {
+  1: {
+    defaultRate: 100,
+    safetyRate: 100,
+    correction: 0,
+    safetyCost: {
+      gold: 189_860,
+      crystal: 16,
+      weapon: { gold: 430_100, crystal: 36 },
+    },
+  },
+  2: {
+    defaultRate: 100,
+    safetyRate: 100,
+    correction: 0,
+    safetyCost: {
+      gold: 250_360,
+      crystal: 21,
+      weapon: { gold: 490_600, crystal: 41 },
+    },
+  },
+  3: {
+    defaultRate: 100,
+    safetyRate: 100,
+    correction: 0,
+    safetyCost: {
+      gold: 310_860,
+      crystal: 26,
+      weapon: { gold: 551_100, crystal: 46 },
+    },
+  },
+  4: {
+    defaultRate: 100,
+    safetyRate: 100,
+    correction: 0,
+    safetyCost: {
+      gold: 371_360,
+      crystal: 31,
+      weapon: { gold: 611_600, crystal: 51 },
+    },
+  },
+  5: {
+    defaultRate: 80,
+    safetyRate: 70,
+    correction: 10,
+    safetyCost: {
+      gold: 490_750,
+      crystal: 46,
+      weapon: { gold: 876_652, crystal: 55 },
+    },
+  },
+  6: {
+    defaultRate: 70,
+    safetyRate: 60,
+    correction: 10,
+    safetyCost: {
+      gold: 615_450,
+      crystal: 58,
+      weapon: { gold: 1_072_098, crystal: 67 },
+    },
+  },
+  7: {
+    defaultRate: 60,
+    safetyRate: 50,
+    correction: 10,
+    safetyCost: {
+      gold: 1_043_132,
+      crystal: 98,
+      weapon: { gold: 1_730_400, crystal: 109 },
+    },
+  },
+  8: {
+    defaultRate: 70,
+    safetyRate: 50,
+    correction: 5,
+    safetyCost: {
+      gold: 1_157_283,
+      crystal: 109,
+      weapon: { gold: 1_932_679, crystal: 122 },
+    },
+  },
+  9: {
+    defaultRate: 60,
+    safetyRate: 40,
+    correction: 5,
+    safetyCost: {
+      gold: 2_246_200,
+      crystal: 212,
+      weapon: { gold: 3_656_400, crystal: 230 },
+    },
+  },
+  10: {
+    defaultRate: 50,
+    safetyRate: 30,
+    correction: 5,
+    safetyCost: {
+      gold: 2_937_440,
+      crystal: 277,
+      weapon: { gold: 5_084_870, crystal: 320 },
+    },
+  },
+  11: {
+    defaultRate: 40,
+    safetyRate: 0,
+    correction: 0,
+  },
+  12: {
+    defaultRate: 30,
+    safetyRate: 0,
+    correction: 0,
+  },
+  13: {
+    defaultRate: 20,
+    safetyRate: 0,
+    correction: 0,
+  },
+  14: {
+    defaultRate: 20,
+    safetyRate: 0,
+    correction: 0,
+  },
+  15: {
+    defaultRate: 20,
+    safetyRate: 0,
+    correction: 0,
+  },
+};

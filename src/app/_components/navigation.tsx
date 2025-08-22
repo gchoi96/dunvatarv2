@@ -17,10 +17,10 @@ const navItems = [
     href: "/create",
     label: "쇼룸",
   },
-  // {
-  //   href: "/utils",
-  //   label: "유틸",
-  // },
+  {
+    href: "/util",
+    label: "유틸",
+  },
 ];
 
 export default function Navigation() {

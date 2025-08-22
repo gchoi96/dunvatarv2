@@ -50,3 +50,11 @@ export function formatDate(date: string) {
 export function formatUpdatedDate(date: string) {
   return dayjs(date).format("YYYY-MM-DD HH:mm");
 }
+export const formatNumberWithUnits = (n: number) => {
+  if (n < 1e3) return n + "";
+  if (n >= 1e3 && n < 1e4) return +(n / 1e3).toFixed(1) + "천";
+  if (n >= 1e4 && n < 1e8) return +(n / 1e4).toFixed(1) + "만";
+  if (n >= 1e8 && n < 1e12) return +(n / 1e8).toFixed(1) + "억";
+  if (n >= 1e12) return +(n / 1e12).toFixed(1) + "조";
+  return n + "";
+};
