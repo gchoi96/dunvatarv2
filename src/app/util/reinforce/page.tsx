@@ -108,7 +108,7 @@ export default function ReinforcePage() {
             <div className="flex items-center gap-2">
               <Input
                 type="number"
-                className="w-[100px] bg-white dark:bg-black"
+                className="w-[100px]"
                 placeholder="시행 횟수"
                 defaultValue={runCount}
                 min={1_000}
