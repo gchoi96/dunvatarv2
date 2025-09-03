@@ -19,12 +19,16 @@ type ReinforceMaterialState = [
   (state: ReinforceMaterialInfo) => void,
 ];
 export default function ReinforceMaterials() {
-  const protector = useReinforceStore((state) => state.protector);
-  const setProtector = useReinforceStore((state) => state.setProtector);
-  const cube = useReinforceStore((state) => state.cube);
-  const setCube = useReinforceStore((state) => state.setCube);
-  const crystal = useReinforceStore((state) => state.crystal);
-  const setCrystal = useReinforceStore((state) => state.setCrystal);
+  const [protector, setProtector, cube, setCube, crystal, setCrystal] =
+    useReinforceStore((state) => [
+      state.protector,
+      state.setProtector,
+      state.cube,
+      state.setCube,
+      state.crystal,
+      state.setCrystal,
+    ]);
+
   const protectorState: ReinforceMaterialState = [protector, setProtector];
   const cubeState: ReinforceMaterialState = [cube, setCube];
   const crystalState: ReinforceMaterialState = [crystal, setCrystal];

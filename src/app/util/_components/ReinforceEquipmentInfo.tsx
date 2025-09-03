@@ -19,13 +19,13 @@ import { Input } from "@/app/_components/ui/input";
 import { useReinforceStore } from "@/stores/reinforceStore";
 
 export default function ReinforceEquipmentInfo() {
-  const currentReinforce = useReinforceStore((state) => state.currentReinforce);
-  const setCurrentReinforce = useReinforceStore(
-    (state) => state.setCurrentReinforce
-  );
-
-  const isWeapon = useReinforceStore((state) => state.isWeapon);
-  const setIsWeapon = useReinforceStore((state) => state.setIsWeapon);
+  const [currentReinforce, setCurrentReinforce, isWeapon, setIsWeapon] =
+    useReinforceStore((state) => [
+      state.currentReinforce,
+      state.setCurrentReinforce,
+      state.isWeapon,
+      state.setIsWeapon,
+    ]);
 
   const onChangeCurrentReinforce = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {

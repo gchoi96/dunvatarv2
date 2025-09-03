@@ -6,8 +6,9 @@ import SelectedAvatarSection from "@/app/create/_components/SelectedAvatarSectio
 import { AvatarSelectSideBar } from "@/app/create/_components/AvatarSelectSideBar";
 
 import { useEffect } from "react";
-import { useCreateStore } from "@/stores";
+
 import useTemplateData from "@/app/create/_hooks/useTemplateData";
+import { useCreateStore } from "@/stores/createStore";
 
 export default function CreatePage() {
   useTemplateData();

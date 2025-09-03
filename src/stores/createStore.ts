@@ -2,8 +2,9 @@ import { JOB_MAP } from "@/lib/constants";
 import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
 import { LookAvatarPart } from "@/types/LookAvatarPart";
 import { create } from "zustand";
+import { useShallow } from "zustand/shallow";
 
-interface CreateStore {
+interface ICreateStore {
   selectedJob: string;
   setSelectedJob: (job: string) => void;
   selectedAvatarParts: { [key in SLOT]?: LookAvatarPart };
@@ -25,7 +26,7 @@ interface CreateStore {
   setSelectedAnimation: (animation: ANIMATION) => void;
 }
 
-export const useCreateStore = create<CreateStore>((set) => ({
+export const createStore = create<ICreateStore>((set) => ({
   selectedAnimation: ANIMATION.STAND1,
   setSelectedAnimation: (animation) => set({ selectedAnimation: animation }),
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
@@ -64,3 +65,7 @@ export const useCreateStore = create<CreateStore>((set) => ({
       return { selectedAvatarParts: prev };
     }),
 }));
+
+export const useCreateStore = <T>(selector: (state: ICreateStore) => T) => {
+  return createStore(useShallow(selector));
+};

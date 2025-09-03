@@ -1,26 +1,29 @@
 "use client";
 
-import { useListStore } from "@/stores";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { AVATAR_PART_ORDER_TYPE, SLOT } from "@/lib/enum";
 import AvatarIcon from "@/app/_components/AvatarIcon";
 import { useAvatarPartListQuery } from "../hooks/useAvatarPartListQuery";
+import { useListStore } from "@/stores/listStore";
 
 export default function AvatarFilterList() {
-  const selectedJob = useListStore((state) => state.selectedJob);
-  const searchQuery = useListStore((state) => state.searchQuery);
-  const selectedSlot = useListStore((state) => state.selectedSlot);
-  const selectedAvatarParts = useListStore(
-    (state) => state.selectedAvatarParts
-  );
-  const setSelectedAvatarParts = useListStore(
-    (state) => state.setSelectedAvatarParts
-  );
-  const deleteSelectedAvatarPart = useListStore(
-    (state) => state.deleteSelectedAvatarPart
-  );
+  const [
+    selectedJob,
+    searchQuery,
+    selectedSlot,
+    selectedAvatarParts,
+    setSelectedAvatarParts,
+    deleteSelectedAvatarPart,
+  ] = useListStore((state) => [
+    state.selectedJob,
+    state.searchQuery,
+    state.selectedSlot,
+    state.selectedAvatarParts,
+    state.setSelectedAvatarParts,
+    state.deleteSelectedAvatarPart,
+  ]);
 
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
     selectedJob,

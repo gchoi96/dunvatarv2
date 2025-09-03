@@ -7,14 +7,17 @@ import {
   SelectValue,
 } from "@/app/_components/ui/select";
 import { JOB_MAP } from "@/lib/constants";
-import { useCreateStore } from "@/stores";
+import { useCreateStore } from "@/stores/createStore";
 
 export default function JobSelector() {
-  const selectedJob = useCreateStore((state) => state.selectedJob);
-  const setSelectedJob = useCreateStore((state) => state.setSelectedJob);
-  const setSelectedAvatarParts = useCreateStore(
-    (state) => state.setSelectedAvatarParts
+  const [selectedJob, setSelectedJob, setSelectedAvatarParts] = useCreateStore(
+    (state) => [
+      state.selectedJob,
+      state.setSelectedJob,
+      state.setSelectedAvatarParts,
+    ]
   );
+
   const handleJobChange = (job: string) => {
     setSelectedAvatarParts({});
     setSelectedJob(job);

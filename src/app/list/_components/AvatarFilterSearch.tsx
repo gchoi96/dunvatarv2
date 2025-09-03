@@ -1,9 +1,9 @@
-import { useListStore } from "@/stores";
 import { Input } from "@/app/_components/ui/input";
+import { useListStore } from "@/stores/listStore";
 import { debounce } from "lodash";
 
 export default function AvatarFilterSearch() {
-  const { setSearchQuery } = useListStore();
+  const setSearchQuery = useListStore((state) => state.setSearchQuery);
   const handleChange = debounce((e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
   }, 200);

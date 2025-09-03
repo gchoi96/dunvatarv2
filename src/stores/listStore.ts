@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import { JOB_MAP, LOOK_ORDER_TYPE_MAP, SLOT_MAP } from "@/lib/constants";
 import { JOB, LOOK_ORDER_TYPE, SLOT } from "@/lib/enum";
+import { useShallow } from "zustand/shallow";
 
-interface ListFilterState {
+interface IListStore {
   selectedJob: string;
   selectedOrder: string;
   setSelectedJob: (jobId: string) => void;
@@ -21,7 +22,7 @@ interface ListFilterState {
   clearSelectedAvatarParts: () => void;
 }
 
-export const useListStore = create<ListFilterState>((set) => ({
+export const listStore = create<IListStore>((set) => ({
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.DATE].id,
   isFilterModalOpen: false,
@@ -54,3 +55,7 @@ export const useListStore = create<ListFilterState>((set) => ({
     }),
   clearSelectedAvatarParts: () => set(() => ({ selectedAvatarParts: {} })),
 }));
+
+export const useListStore = <T>(selector: (state: IListStore) => T) => {
+  return listStore(useShallow(selector));
+};

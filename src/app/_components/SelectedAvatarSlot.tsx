@@ -1,4 +1,4 @@
-import { useCreateStore } from "@/stores";
+import { useCreateStore } from "@/stores/createStore";
 import DyeSelector from "@/app/create/_components/DyeSelector";
 import SelectedAvatarCard from "@/app/_components/SelectedAvatarCard";
 import { SLOT } from "@/lib/enum";
@@ -10,8 +10,11 @@ export default function SelectedAvatarSlot({
 }: {
   slot: { id: string; display: string };
 }) {
-  const { selectedAvatarParts } = useCreateStore();
-  const removeAvatarPart = useCreateStore((state) => state.removeAvatarPart);
+  const [selectedAvatarParts, removeAvatarPart] = useCreateStore((state) => [
+    state.selectedAvatarParts,
+    state.removeAvatarPart,
+  ]);
+
   const handleRemoveItem = () => {
     removeAvatarPart(slot.id as SLOT);
   };

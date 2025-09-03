@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { useShallow } from "zustand/shallow";
 
 export interface ReinforceSimulateResult {
   gold: number;
@@ -14,7 +15,7 @@ export interface ReinforceMaterialInfo {
   price: number;
   quantity: number;
 }
-interface ReinforceStore {
+interface IReinforceStore {
   currentReinforce: number;
   setCurrentReinforce: (currentReinforce: number) => void;
   goal: number;
@@ -35,7 +36,7 @@ interface ReinforceStore {
   setCrystal: (setCrystal: ReinforceMaterialInfo) => void;
 }
 
-export const useReinforceStore = create<ReinforceStore>((set) => ({
+export const reinforceStore = create<IReinforceStore>((set) => ({
   currentReinforce: 0,
   setCurrentReinforce: (currentReinforce: number) => set({ currentReinforce }),
   goal: 11,
@@ -71,3 +72,9 @@ export const useReinforceStore = create<ReinforceStore>((set) => ({
   },
   setCrystal: (crystal) => set({ crystal }),
 }));
+
+export const useReinforceStore = <T>(
+  selector: (state: IReinforceStore) => T
+) => {
+  return reinforceStore(useShallow(selector));
+};

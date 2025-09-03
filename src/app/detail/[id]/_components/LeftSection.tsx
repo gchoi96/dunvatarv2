@@ -4,18 +4,22 @@ import GifPlayer from "@/app/_components/GifPlayer";
 import { Button } from "@/app/_components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { Copy, Edit, Heart } from "lucide-react";
-import { useDetailStore } from "@/stores";
+
 import { toast } from "sonner";
 import Link from "next/link";
 import { useLookAnimation } from "../hooks/useLookAnimation";
 import { LookResponse } from "@/types/model/Look";
 import { useLookLike } from "../hooks/useLookLike";
+import { useDetailStore } from "@/stores/detailStore";
 
 interface LeftSectionProps {
   data: LookResponse;
 }
 export default function LeftSection({ data }: LeftSectionProps) {
-  const { animation, setAnimation } = useDetailStore();
+  const [animation, setAnimation] = useDetailStore((state) => [
+    state.animation,
+    state.setAnimation,
+  ]);
   const { urls, isPending } = useLookAnimation(data.id, animation);
 
   const lookLike = useLookLike(data.id);

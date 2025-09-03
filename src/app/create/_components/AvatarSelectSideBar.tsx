@@ -2,14 +2,18 @@
 
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle } from "@/app/_components/ui/sheet";
-import { useCreateStore } from "@/stores";
+
 import ItemSelectionSidebarToolBar from "@/app/create/_components/AvatarSelectToolBar";
 import ItemSelectionSidebarList from "@/app/create/_components/AvatarPartList";
 import useMobile from "@/hooks/useMobile";
+import { useCreateStore } from "@/stores/createStore";
 
 export function AvatarSelectSideBar() {
-  const isSidebarOpen = useCreateStore((state) => state.isSidebarOpen);
-  const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
+  const [isSidebarOpen, setIsSidebarOpen] = useCreateStore((state) => [
+    state.isSidebarOpen,
+    state.setIsSidebarOpen,
+  ]);
+
   const isMobile = useMobile();
 
   const SidebarContent = () => (

@@ -1,7 +1,7 @@
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
-import { useCreateStore } from "@/stores";
+import { useCreateStore } from "@/stores/createStore";
 import { cn } from "@/lib/utils";
 
 import AvatarIcon from "@/app/_components/AvatarIcon";
@@ -10,19 +10,21 @@ import { useAvatarPartListQuery } from "@/app/list/hooks/useAvatarPartListQuery"
 import { AvatarPart } from "@/types/AvatarPart";
 
 export default function AvatarPartList() {
-  const selectedJob = useCreateStore((state) => state.selectedJob);
-  const searchQuery = useCreateStore((state) => state.searchQuery);
-  const selectedSlot = useCreateStore((state) => state.selectedSlot);
-
-  const setSelectedAvatarPart = useCreateStore(
-    (state) => state.setSelectedAvatarPart
-  );
-
-  const selectedAvatarParts = useCreateStore(
-    (state) => state.selectedAvatarParts
-  );
-
-  const orderType = useCreateStore((state) => state.orderType);
+  const [
+    selectedJob,
+    searchQuery,
+    selectedSlot,
+    setSelectedAvatarPart,
+    selectedAvatarParts,
+    orderType,
+  ] = useCreateStore((state) => [
+    state.selectedJob,
+    state.searchQuery,
+    state.selectedSlot,
+    state.setSelectedAvatarPart,
+    state.selectedAvatarParts,
+    state.orderType,
+  ]);
 
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
     selectedJob,

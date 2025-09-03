@@ -13,8 +13,12 @@ import AvatarFilterSearch from "@/app/list/_components/AvatarFilterSearch";
 import AvatarFilterList from "@/app/list/_components/AvatarFilterList";
 
 export default function AvatarFilterModal() {
-  const { isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts } =
-    useListStore();
+  const [isFilterModalOpen, setIsFilterModalOpen, clearSelectedAvatarParts] =
+    useListStore((state) => [
+      state.isFilterModalOpen,
+      state.setIsFilterModalOpen,
+      state.clearSelectedAvatarParts,
+    ]);
 
   const handleReset = () => {
     clearSelectedAvatarParts();

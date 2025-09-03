@@ -4,17 +4,20 @@ import AvatarIcon from "@/app/_components/AvatarIcon";
 import { Tabs, TabsList, TabsTrigger } from "@/app/_components/ui/tabs";
 import { SLOT_MAP } from "@/lib/constants";
 import { SLOT } from "@/lib/enum";
-import { useListStore } from "@/stores";
+import { useListStore } from "@/stores/listStore";
 
 export default function SlotSelector() {
-  const selectedSlot = useListStore((state) => state.selectedSlot);
-  const selectedAvatarParts = useListStore(
-    (state) => state.selectedAvatarParts
-  );
-  const deleteSelectedAvatarPart = useListStore(
-    (state) => state.deleteSelectedAvatarPart
-  );
-  const setSelectedSlot = useListStore((state) => state.setSelectedSlot);
+  const [
+    selectedSlot,
+    selectedAvatarParts,
+    deleteSelectedAvatarPart,
+    setSelectedSlot,
+  ] = useListStore((state) => [
+    state.selectedSlot,
+    state.selectedAvatarParts,
+    state.deleteSelectedAvatarPart,
+    state.setSelectedSlot,
+  ]);
 
   const handleDoubleClickSlot = (slot: string) => () => {
     deleteSelectedAvatarPart(slot);

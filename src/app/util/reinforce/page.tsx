@@ -16,18 +16,28 @@ import {
 import ReinforceMaterials from "../_components/ReinforceMaterials";
 
 export default function ReinforcePage() {
-  const currentReinforce = useReinforceStore((state) => state.currentReinforce);
+  const [
+    currentReinforce,
+    goal,
+    safetyStepList,
+    isWeapon,
+    protector,
+    cube,
+    crystal,
+    setResults,
+    isEvent,
+  ] = useReinforceStore((state) => [
+    state.currentReinforce,
+    state.goal,
+    state.safetyStepList,
+    state.isWeapon,
+    state.protector,
+    state.cube,
+    state.crystal,
+    state.setSimulateResults,
+    state.isEvent,
+  ]);
 
-  const goal = useReinforceStore((state) => state.goal);
-  const safetyStepList = useReinforceStore((state) => state.safetyStepList);
-
-  const isWeapon = useReinforceStore((state) => state.isWeapon);
-
-  const protector = useReinforceStore((state) => state.protector);
-  const cube = useReinforceStore((state) => state.cube);
-  const crystal = useReinforceStore((state) => state.crystal);
-  const setResults = useReinforceStore((state) => state.setSimulateResults);
-  const isEvent = useReinforceStore((state) => state.isEvent);
   const workerRef = useRef<Worker>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [progress, setProgress] = useState(0);

@@ -22,21 +22,36 @@ import {
 } from "@/stores/reinforceStore";
 
 export default function ReinforceSetting() {
-  const goal = useReinforceStore((state) => state.goal);
-  const setGoal = useReinforceStore((state) => state.setGoal);
-  const currentReinforce = useReinforceStore((state) => state.currentReinforce);
-  const safetyStepList = useReinforceStore((state) => state.safetyStepList);
-  const setSafetyStepList = useReinforceStore(
-    (state) => state.setSafetyStepList
-  );
-  const protector = useReinforceStore((state) => state.protector);
-  const setProtector = useReinforceStore((state) => state.setProtector);
-  const cube = useReinforceStore((state) => state.cube);
-  const setCube = useReinforceStore((state) => state.setCube);
-  const crystal = useReinforceStore((state) => state.crystal);
-  const setCrystal = useReinforceStore((state) => state.setCrystal);
-  const isEvent = useReinforceStore((state) => state.isEvent);
-  const setIsEvent = useReinforceStore((state) => state.setIsEvent);
+  const [
+    goal,
+    setGoal,
+    currentReinforce,
+    safetyStepList,
+    setSafetyStepList,
+    protector,
+    setProtector,
+    cube,
+    setCube,
+    crystal,
+    setCrystal,
+    isEvent,
+    setIsEvent,
+  ] = useReinforceStore((state) => [
+    state.goal,
+    state.setGoal,
+    state.currentReinforce,
+    state.safetyStepList,
+    state.setSafetyStepList,
+    state.protector,
+    state.setProtector,
+    state.cube,
+    state.setCube,
+    state.crystal,
+    state.setCrystal,
+    state.isEvent,
+    state.setIsEvent,
+  ]);
+
   const onSelectGoal = (e: string) => {
     setGoal(Number(e));
   };

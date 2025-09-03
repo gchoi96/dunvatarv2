@@ -2,7 +2,7 @@ import { Button } from "@/app/_components/ui/button";
 import { Input } from "@/app/_components/ui/input";
 import { Filter, Search, X } from "lucide-react";
 import { SLOT_MAP } from "@/lib/constants";
-import { useCreateStore } from "@/stores";
+
 import { AVATAR_PART_ORDER_TYPE, SLOT } from "@/lib/enum";
 import {
   DropdownMenu,
@@ -12,14 +12,24 @@ import {
   DropdownMenuTrigger,
 } from "@/app/_components/ui/dropdown-menu";
 import { debounce } from "lodash";
+import { useCreateStore } from "@/stores/createStore";
 
 export default function AvatarSelectToolBar() {
-  const setIsSidebarOpen = useCreateStore((state) => state.setIsSidebarOpen);
-  const selectedSlot = useCreateStore((state) => state.selectedSlot);
-  const setSelectedSlot = useCreateStore((state) => state.setSelectedSlot);
-  const setSearchQuery = useCreateStore((state) => state.setSearchQuery);
-  const orderType = useCreateStore((state) => state.orderType);
-  const setOrderType = useCreateStore((state) => state.setOrderType);
+  const [
+    setIsSidebarOpen,
+    selectedSlot,
+    setSelectedSlot,
+    setSearchQuery,
+    orderType,
+    setOrderType,
+  ] = useCreateStore((state) => [
+    state.setIsSidebarOpen,
+    state.selectedSlot,
+    state.setSelectedSlot,
+    state.setSearchQuery,
+    state.orderType,
+    state.setOrderType,
+  ]);
 
   const handleOrderTypeChange = (orderType: string) => {
     setOrderType(orderType as AVATAR_PART_ORDER_TYPE);

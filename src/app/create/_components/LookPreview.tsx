@@ -1,18 +1,21 @@
 "use client";
 import GifPlayer from "@/app/_components/GifPlayer";
 
-import { useCreateStore } from "@/stores";
 import { usePreviewAnimation } from "../_hooks/usePreviewAnimation";
+import { useCreateStore } from "@/stores/createStore";
 
 export default function LookPreview() {
-  const selectedAnimation = useCreateStore((state) => state.selectedAnimation);
-  const setSelectedAnimation = useCreateStore(
-    (state) => state.setSelectedAnimation
-  );
-  const selectedAvatarParts = useCreateStore(
-    (state) => state.selectedAvatarParts
-  );
-  const selectedJob = useCreateStore((state) => state.selectedJob);
+  const [
+    selectedAnimation,
+    setSelectedAnimation,
+    selectedAvatarParts,
+    selectedJob,
+  ] = useCreateStore((state) => [
+    state.selectedAnimation,
+    state.setSelectedAnimation,
+    state.selectedAvatarParts,
+    state.selectedJob,
+  ]);
 
   const { frames, isPending } = usePreviewAnimation({
     selectedAvatarParts,

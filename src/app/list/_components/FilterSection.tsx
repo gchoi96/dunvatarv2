@@ -14,13 +14,15 @@ import { Filter } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function FilterSection() {
-  const selectedJob = useListStore((state) => state.selectedJob);
-  const selectedOrder = useListStore((state) => state.selectedOrder);
-  const setSelectedOrder = useListStore((state) => state.setSelectedOrder);
+  const [selectedJob, selectedOrder, setSelectedOrder, setIsFilterModalOpen] =
+    useListStore((state) => [
+      state.selectedJob,
+      state.selectedOrder,
+      state.setSelectedOrder,
+      state.setIsFilterModalOpen,
+    ]);
+
   const router = useRouter();
-  const setIsFilterModalOpen = useListStore(
-    (state) => state.setIsFilterModalOpen
-  );
 
   const handleModalOpen = () => {
     setIsFilterModalOpen(true);

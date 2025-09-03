@@ -9,12 +9,13 @@ import {
   DialogTrigger,
 } from "@/app/_components/ui/dialog";
 import { useState } from "react";
-import { useCreateStore } from "@/stores";
+
 import { SLOT } from "@/lib/enum";
+import { useCreateStore } from "@/stores/createStore";
 
 export default function DyeSelector({ slot }: { slot: SLOT }) {
   const [open, setOpen] = useState(false);
-  const { updateDyeColor } = useCreateStore();
+  const updateDyeColor = useCreateStore((state) => state.updateDyeColor);
 
   const handleColorSelect = (color: number) => {
     updateDyeColor(slot, color);
