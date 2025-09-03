@@ -3,21 +3,25 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { useCreateStore } from "@/stores";
 import { cn } from "@/lib/utils";
-import { AvatarPart } from "@/types/api";
+
 import AvatarIcon from "@/app/_components/AvatarIcon";
 import { SLOT } from "@/lib/enum";
-import { useAvatarPartListQuery } from "@/hooks/api";
+import { useAvatarPartListQuery } from "@/app/list/hooks/useAvatarPartListQuery";
+import { AvatarPart } from "@/types/AvatarPart";
 
 export default function AvatarPartList() {
   const selectedJob = useCreateStore((state) => state.selectedJob);
   const searchQuery = useCreateStore((state) => state.searchQuery);
   const selectedSlot = useCreateStore((state) => state.selectedSlot);
+
   const setSelectedAvatarPart = useCreateStore(
     (state) => state.setSelectedAvatarPart
   );
+
   const selectedAvatarParts = useCreateStore(
     (state) => state.selectedAvatarParts
   );
+
   const orderType = useCreateStore((state) => state.orderType);
 
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
@@ -34,6 +38,7 @@ export default function AvatarPartList() {
       dyeColor: null,
     });
   };
+
   return (
     <ScrollArea className="flex-1 p-4 overflow-y-auto" id="scroll-area">
       <InfiniteScroll

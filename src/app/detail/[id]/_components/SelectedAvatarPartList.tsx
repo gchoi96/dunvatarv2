@@ -1,10 +1,10 @@
 import SelectedAvatarCard from "@/app/_components/SelectedAvatarCard";
 import { SLOT_MAP } from "@/lib/constants";
 import { SLOT } from "@/lib/enum";
+import { LookResponse } from "@/types/model/Look";
 
-import { GetLookDetailResponseDto } from "@/types/api";
 interface SelectedAvatarPartListProps {
-  data: GetLookDetailResponseDto;
+  data: LookResponse;
 }
 export default function SelectedAvatarPartList({
   data,

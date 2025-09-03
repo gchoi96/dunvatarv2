@@ -1,185 +1,163 @@
-import axios from "axios";
 import {
-  GetAvatarPartsParams,
-  GetAvatarPartsResponseDto,
-  GetLookListParams,
-  GetLookListResponseDto,
-  PostLookRequestDto,
-  PostLookResponseDto,
-  GetLookDetailResponseDto,
-  PostLookLikeResponseDto,
-  PatchLookRequestDto,
-  PostLookViewResponseDto,
-  GetNoticeListParams,
-  GetNoticeListResponseDto,
-  GetNoticeDetailResponseDto,
-  GetLookAnimationResponseDto,
-  GetFeaturedItemsResponseDto,
-  GetCharacterSearchResponseDto,
-} from "@/types/api";
+  CreateLookRequest,
+  CreateLookResponse,
+  LookResponse,
+} from "@/types/model/Look";
 import { ANIMATION } from "./enum";
+import { LookAnimationResponse } from "@/types/model/LookAnimation";
+import { QUERY_KEYS } from "./constants";
+import LookLikeResponse from "@/types/model/LookLike";
+import RecommendedResponse from "@/types/model/Recommended";
+import { NoticeListResponse } from "@/types/model/NoticeList";
+import { createQueryString } from "./utils";
+import {
+  AvatarPartListRequest,
+  AvatarPartListResponse,
+} from "@/types/model/AvatarPartList";
+import { LookListRequest, LookListResponse } from "@/types/model/LookList";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000";
-
-const apiClient = axios.create({
-  baseURL: API_BASE_URL,
-  timeout: 10000,
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
-
-type ResponseType<T> = {
-  data: T;
+interface ApiResponse<T> {
   statusCode: number;
-  message?: string;
-};
+  data: T;
+}
+export class ApiError extends Error {
+  statusCode: number;
 
-// apiClient.interceptors.request.use(
-//   (config) => {
-//     const token = localStorage.getItem("token");
-//     if (token) {
-//       config.headers.Authorization = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => {
-//     return Promise.reject(error);
-//   }
-// );
-
-apiClient.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-      window.location.href = "/login";
-    }
-    return Promise.reject(error);
+  constructor(message: string, statusCode: number) {
+    super(message);
+    this.name = "ApiError";
+    this.statusCode = statusCode;
   }
-);
+}
 
-export const avatarPartApi = {
-  getAvatarParts: async (
-    params?: GetAvatarPartsParams
-  ): Promise<ResponseType<GetAvatarPartsResponseDto>> => {
-    const response = await apiClient.get("/avatar-part", { params });
-    return response.data;
-  },
+export enum FETCH_METHOD {
+  POST = "POST",
+  GET = "GET",
+  PUT = "PUT",
+  PATCH = "PATCH",
+}
+
+interface FetchOptions extends Omit<RequestInit, "body"> {
+  next?: { revalidate?: number; tags?: string[] };
+  method?: FETCH_METHOD;
+  body?: object;
+}
+
+export const apiFetch = async <T>(
+  input: string,
+  { method = FETCH_METHOD.GET, body, ...options }: FetchOptions = {}
+): Promise<T> => {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000";
+  const url = new URL(input, baseUrl);
+  const res = await fetch(url.toString(), {
+    headers: {
+      "Content-Type": "application/json",
+    },
+    method,
+    body: body ? JSON.stringify(body) : null,
+    ...options,
+  });
+  const json = await res.json();
+  if (!res.ok) {
+    const message = json.message as string;
+    const statusCode = json.statusCode as number;
+    throw new ApiError(message, statusCode);
+  }
+
+  return (json as ApiResponse<T>).data;
 };
 
-export const getNotices = async (): Promise<
-  ResponseType<GetNoticeListResponseDto>
-> => {
-  const response = await apiClient.get("/notice");
-  return response.data;
+export const createPreviewAnimation = async (
+  data: CreateLookRequest & { motionType: ANIMATION }
+) => {
+  const response = await apiFetch<{ dataUrls: string[] }>(
+    `look/previews/animations`,
+    {
+      method: FETCH_METHOD.POST,
+      body: data,
+    }
+  );
+  return response;
 };
 
-export const lookApi = {
-  getCharacterSearch: async (
-    server: string,
-    nickname: string
-  ): Promise<ResponseType<GetCharacterSearchResponseDto>> => {
-    const response = await apiClient.post(
-      `/look/from-character`,
-      {
-        server,
-        nickname,
+export const createLook = async (data: CreateLookRequest) => {
+  const response = await apiFetch<CreateLookResponse>(`look`, {
+    method: FETCH_METHOD.POST,
+    body: data,
+  });
+  return response;
+};
+
+export const getLookDetail = async (id: string) => {
+  const res = await apiFetch<LookResponse>(`look/${id}`, {
+    next: { tags: [QUERY_KEYS.LOOK_DETAIL, id] },
+    cache: "force-cache",
+  });
+  return res;
+};
+
+export const getLookAnimation = async (id: string, motionType: ANIMATION) => {
+  const res = await apiFetch<LookAnimationResponse>(
+    `look/${id}/animations?motionType=${motionType}`,
+    {
+      next: {
+        tags: [QUERY_KEYS.LOOK_ANIMATION, id, motionType],
+        revalidate: 60 * 5,
       },
-      { timeout: 1000 * 30 }
-    );
-    return response.data;
-  },
-
-  getFeaturedItems: async (): Promise<
-    ResponseType<GetFeaturedItemsResponseDto>
-  > => {
-    const response = await apiClient.get("/look/featured");
-    return response.data;
-  },
-
-  getLookList: async ({
-    avatarPartIds,
-    ...rest
-  }: GetLookListParams): Promise<ResponseType<GetLookListResponseDto>> => {
-    const queryString = [
-      ...Object.entries(rest),
-      ...(avatarPartIds
-        ? avatarPartIds?.map((avatarPartId) => ["avatarPartIds", avatarPartId])
-        : []),
-    ]
-      .map(([key, value]) => `${key}=${value}`)
-      .join("&");
-
-    const response = await apiClient.get(`/look?${queryString}`);
-    return response.data;
-  },
-
-  getLookDetail: async (
-    id: string
-  ): Promise<ResponseType<GetLookDetailResponseDto>> => {
-    const response = await apiClient.get(`/look/${id}`);
-    return response.data;
-  },
-
-  updateLook: async (
-    id: number,
-    data: PatchLookRequestDto
-  ): Promise<GetLookDetailResponseDto> => {
-    const response = await apiClient.patch(`/look/${id}`, data);
-    return response.data;
-  },
-
-  incrementLookViews: async (id: number): Promise<PostLookViewResponseDto> => {
-    const response = await apiClient.patch(`/look/${id}`);
-    return response.data;
-  },
-
-  toggleLike: async (id: string): Promise<PostLookLikeResponseDto> => {
-    const response = await apiClient.put(`/look/${id}/likes`);
-    return response.data;
-  },
-
-  createPreviewAnimation: async (
-    data: PostLookRequestDto & { motionType: ANIMATION }
-  ): Promise<ResponseType<{ dataUrls: string[] }>> => {
-    const response = await apiClient.post("/look/previews/animations", data);
-    return response.data;
-  },
-
-  createLook: async (
-    data: PostLookRequestDto
-  ): Promise<ResponseType<PostLookResponseDto>> => {
-    const response = await apiClient.post("/look", data);
-    return response.data;
-  },
-
-  getLookAnimation: async (
-    id: string,
-    motionType: ANIMATION
-  ): Promise<ResponseType<GetLookAnimationResponseDto>> => {
-    const response = await apiClient.get(
-      `/look/${id}/animations?motionType=${motionType}`
-    );
-    return response.data;
-  },
+    }
+  );
+  return res;
 };
 
-export const noticeApi = {
-  getNoticeList: async (
-    params?: GetNoticeListParams
-  ): Promise<GetNoticeListResponseDto> => {
-    const response = await apiClient.get("/notice", { params });
-    return response.data;
-  },
-
-  getNotice: async (id: number): Promise<GetNoticeDetailResponseDto> => {
-    const response = await apiClient.get(`/notice/${id}`);
-    return response.data;
-  },
+export const toggleLookLike = async (id: string) => {
+  const response = await apiFetch<LookLikeResponse>(`look/${id}/likes`, {
+    method: FETCH_METHOD.PUT,
+  });
+  return response;
 };
 
-export default apiClient;
+export const getFeaturedLookList = async () => {
+  const res = await apiFetch<RecommendedResponse>(`look/featured`, {
+    next: { tags: [QUERY_KEYS.FEATURED_ITEMS], revalidate: 60 * 60 },
+  });
+  return await res;
+};
+
+export const getNoticeList = async () => {
+  const res = await apiFetch<NoticeListResponse>(`notice`, {
+    next: { tags: [QUERY_KEYS.NOTICE_LIST], revalidate: 60 * 60 },
+  });
+  return await res;
+};
+
+export const getLookList = async ({
+  avatarPartIds,
+  ...rest
+}: LookListRequest) => {
+  const queryString = [
+    ...Object.entries(rest),
+    ...(avatarPartIds
+      ? avatarPartIds?.map((avatarPartId) => ["avatarPartIds", avatarPartId])
+      : []),
+  ]
+    .map(([key, value]) => `${key}=${value}`)
+    .join("&");
+  const response = await apiFetch<LookListResponse>(`look?${queryString}`);
+
+  return response;
+};
+
+export const getAvatarPartList = async (params: AvatarPartListRequest) => {
+  const queryString = createQueryString(params);
+  const response = await apiFetch<AvatarPartListResponse>(
+    `avatar-part?${queryString.toString()}`,
+    {
+      next: {
+        tags: [QUERY_KEYS.AVATAR_PART_LIST, queryString.toString()],
+        revalidate: 60 * 60,
+      },
+    }
+  );
+  return response;
+};

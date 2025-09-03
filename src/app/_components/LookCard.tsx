@@ -1,9 +1,10 @@
 import { Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { LookSummary } from "@/types/api";
+
 import { formatDate } from "@/lib/utils";
 import useIsHovered from "@/hooks/useIsHovered";
+import { LookSummary } from "@/types/LookSummary";
 
 export default function LookCard({ data }: { data: LookSummary }) {
   const { isHovered, handleMouseEnter, handleMouseLeave } = useIsHovered();

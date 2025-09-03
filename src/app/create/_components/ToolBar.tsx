@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { toast } from "sonner";
-import { useCreateLook } from "@/hooks/api";
+import { useCreateLook } from "../_hooks/useCreateLook";
 
 export default function ToolBar() {
   const setSelectedAvatarParts = useCreateStore(

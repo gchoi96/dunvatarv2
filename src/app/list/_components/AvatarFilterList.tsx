@@ -6,7 +6,7 @@ import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { AVATAR_PART_ORDER_TYPE, SLOT } from "@/lib/enum";
 import AvatarIcon from "@/app/_components/AvatarIcon";
-import { useAvatarPartListQuery } from "@/hooks/api";
+import { useAvatarPartListQuery } from "../hooks/useAvatarPartListQuery";
 
 export default function AvatarFilterList() {
   const selectedJob = useListStore((state) => state.selectedJob);

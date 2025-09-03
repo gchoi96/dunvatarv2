@@ -1,8 +1,8 @@
 import AvatarIcon from "@/app/_components/AvatarIcon";
 import { DYE_COLOR_MAP } from "@/lib/constants";
 import { DYE_COLOR, SLOT } from "@/lib/enum";
-import { LookAvatarPart } from "@/types/api";
 import AvatarPartPrice from "./AvatarPartPrice";
+import { LookAvatarPart } from "@/types/LookAvatarPart";
 
 interface SelectedAvatarCardProps {
   slot: { id: string; display: string };

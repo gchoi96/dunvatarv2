@@ -1,5 +1,5 @@
+import { LookAvatarPart } from "@/types/LookAvatarPart";
 import Image from "next/image";
-import { LookAvatarPart } from "@/types/api";
 
 export default function AvatarPartCard({ item }: { item: LookAvatarPart }) {
   return (

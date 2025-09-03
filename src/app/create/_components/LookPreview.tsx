@@ -1,8 +1,8 @@
 "use client";
 import GifPlayer from "@/app/_components/GifPlayer";
-import { usePreviewAnimation } from "@/hooks/api";
 
 import { useCreateStore } from "@/stores";
+import { usePreviewAnimation } from "../_hooks/usePreviewAnimation";
 
 export default function LookPreview() {
   const selectedAnimation = useCreateStore((state) => state.selectedAnimation);

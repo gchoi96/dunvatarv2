@@ -14,12 +14,22 @@ import {
   CollapsibleTrigger,
 } from "@/app/_components/ui/collapsible";
 import { Button } from "@/app/_components/ui/button";
-import { useNotices } from "@/hooks/api";
 import { formatDate } from "@/lib/utils";
+import { QUERY_KEYS } from "@/lib/constants";
+import { useQuery } from "@tanstack/react-query";
+import { getNoticeList } from "@/lib/api";
 
 export function NoticeSection() {
   const [openItems, setOpenItems] = useState<number[]>([]);
-  const { data } = useNotices();
+
+  const { data } = useQuery({
+    queryKey: [QUERY_KEYS.NOTICE_LIST],
+    queryFn: async () => {
+      const response = await getNoticeList();
+      return response;
+    },
+  });
+
   const toggleItem = (id: number) => {
     setOpenItems((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]

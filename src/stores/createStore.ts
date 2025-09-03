@@ -1,6 +1,6 @@
 import { JOB_MAP } from "@/lib/constants";
 import { ANIMATION, AVATAR_PART_ORDER_TYPE, JOB, SLOT } from "@/lib/enum";
-import { LookAvatarPart } from "@/types/api";
+import { LookAvatarPart } from "@/types/LookAvatarPart";
 import { create } from "zustand";
 
 interface CreateStore {

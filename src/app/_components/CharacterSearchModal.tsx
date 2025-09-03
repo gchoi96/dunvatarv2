@@ -19,10 +19,10 @@ import { Button } from "@/app/_components/ui/button";
 import { SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
 import { toast } from "sonner";
-import { useCharacterSearch } from "@/hooks/api";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { AxiosError } from "axios";
+import { useCharacterSearch } from "../detail/[id]/hooks/useCharacterSearch";
 
 interface CharacterSearchModalProps {
   open: boolean;
@@ -53,7 +53,6 @@ export function CharacterSearchModal({
 
   useEffect(() => {
     if (isError) {
-      console.log();
       const errorObject = (error as AxiosError<{ message: string | string[] }>)
         .response?.data;
       const errorMessage = errorObject?.message

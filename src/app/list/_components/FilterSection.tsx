@@ -11,12 +11,13 @@ import {
 import { JOB_MAP, LOOK_ORDER_TYPE_MAP } from "@/lib/constants";
 import { useListStore } from "@/stores/listStore";
 import { Filter } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function FilterSection() {
   const selectedJob = useListStore((state) => state.selectedJob);
   const selectedOrder = useListStore((state) => state.selectedOrder);
-  const setSelectedJob = useListStore((state) => state.setSelectedJob);
   const setSelectedOrder = useListStore((state) => state.setSelectedOrder);
+  const router = useRouter();
   const setIsFilterModalOpen = useListStore(
     (state) => state.setIsFilterModalOpen
   );
@@ -25,9 +26,15 @@ export default function FilterSection() {
     setIsFilterModalOpen(true);
   };
 
+  const handleJobChange = (job: string) => {
+    const params = new URLSearchParams();
+    params.set("job", job);
+    router.push(`?${params.toString()}`);
+  };
+
   return (
     <div className="flex items-center gap-2">
-      <Select value={selectedJob} onValueChange={setSelectedJob}>
+      <Select value={selectedJob} onValueChange={handleJobChange}>
         <SelectTrigger className="w-[140px] rounded-full">
           <SelectValue placeholder="직업 선택" />
         </SelectTrigger>

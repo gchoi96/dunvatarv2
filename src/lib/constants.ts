@@ -146,6 +146,7 @@ export const DYE_COLOR_MAP: Record<
 
 export const QUERY_KEYS = {
   AVATAR_PARTS: "avatarParts",
+  AVATAR_PART_LIST: "avatarPartList",
   AVATAR_PART: "avatarPart",
   LOOK_LIST: "lookList",
   LOOK_DETAIL: "lookDetail",
@@ -157,6 +158,10 @@ export const QUERY_KEYS = {
   LOOK_ANIMATION: "lookAnimation",
   TOGGLE_LIKE: "toggleLike",
   CHARACTER_SEARCH: "characterSearch",
+} as const;
+
+export const MUTATION_KEYS = {
+  CREATE_PREVIEW_ANIMATION: "createPreviewAnimation",
 } as const;
 
 export const SERVER_MAP: { [key in SERVER]: { id: string; display: string } } =

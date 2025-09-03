@@ -5,14 +5,14 @@ import { Button } from "@/app/_components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { Copy, Edit, Heart } from "lucide-react";
 import { useDetailStore } from "@/stores";
-
 import { toast } from "sonner";
-import { GetLookDetailResponseDto } from "@/types/api";
-import { useLookAnimation, useLookLike } from "@/hooks/api";
 import Link from "next/link";
+import { useLookAnimation } from "../hooks/useLookAnimation";
+import { LookResponse } from "@/types/model/Look";
+import { useLookLike } from "../hooks/useLookLike";
 
 interface LeftSectionProps {
-  data: GetLookDetailResponseDto;
+  data: LookResponse;
 }
 export default function LeftSection({ data }: LeftSectionProps) {
   const { animation, setAnimation } = useDetailStore();

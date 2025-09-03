@@ -58,3 +58,20 @@ export const formatNumberWithUnits = (n: number) => {
   if (n >= 1e12) return +(n / 1e12).toFixed(1) + "조";
   return n + "";
 };
+
+export const createQueryString = (params: object) => {
+  const searchParams = new URLSearchParams(
+    Object.entries(params).reduce<Record<string, string>>(
+      (acc, [key, value]) => {
+        if (Array.isArray(value)) {
+          acc[key] = value.join(",");
+        } else {
+          acc[key] = String(value);
+        }
+        return acc;
+      },
+      {}
+    )
+  );
+  return searchParams.toString();
+};

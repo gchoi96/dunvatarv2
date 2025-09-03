@@ -1,7 +1,8 @@
 "use client";
 
 import { cn, formatUpdatedDate } from "@/lib/utils";
-import { AvatarPart } from "@/types/api";
+import { AvatarPart } from "@/types/AvatarPart";
+
 import {
   HoverCard,
   HoverCardContent,

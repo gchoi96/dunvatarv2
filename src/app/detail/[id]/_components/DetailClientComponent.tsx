@@ -4,13 +4,22 @@ import { Button } from "@/app/_components/ui/button";
 import { useRouter } from "next/navigation";
 import SelectedAvatarPartList from "@/app/detail/[id]/_components/SelectedAvatarPartList";
 import LeftSection from "@/app/detail/[id]/_components/LeftSection";
-import { useLookDetail } from "@/hooks/api";
+
+import { QUERY_KEYS } from "@/lib/constants";
+import { useQuery } from "@tanstack/react-query";
+import { getLookDetail } from "@/lib/api";
 
 interface Props {
   id: string;
 }
 export default function DetailClientComponent({ id }: Props) {
-  const { data } = useLookDetail(id as string);
+  const { data } = useQuery({
+    queryKey: [QUERY_KEYS.LOOK_DETAIL, id],
+    queryFn: async () => {
+      const response = await getLookDetail(id);
+      return response;
+    },
+  });
   const router = useRouter();
   const handleClickBack = () => {
     router.back();
