@@ -34,6 +34,12 @@ export default function GifPlayer({
     handlePrevFrame,
   } = useGifAnimation(frames);
 
+  useEffect(() => {
+    return () => {
+      handleAnimationChange(ANIMATION.STAND1);
+    };
+  }, [handleAnimationChange]);
+
   const canvasProps = useMemo(() => {
     if (containerSize.width === 0 || frames.length === 0) {
       return {

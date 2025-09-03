@@ -4,16 +4,34 @@ import InfiniteScroll from "react-infinite-scroll-component";
 
 import LoadingSpinner from "@/app/_components/LoadingSpinner";
 import LookCard from "@/app/_components/LookCard";
-import { useLookListQuery } from "@/hooks/api";
 import { useListStore } from "@/stores";
+import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { useLookListQuery } from "../hooks/useLookListQuery";
 
 export default function LookListSection() {
-  const { selectedJob, selectedOrder, selectedAvatarParts } = useListStore();
+  const selectedJob = useListStore((state) => {
+    return state.selectedJob;
+  });
+  const selectedOrder = useListStore((state) => state.selectedOrder);
+  const selectedAvatarParts = useListStore(
+    (state) => state.selectedAvatarParts
+  );
+  const setSelectedJob = useListStore((state) => state.setSelectedJob);
+  const job = useSearchParams().get("job");
+
   const { data, fetchNextPage, hasNextPage } = useLookListQuery({
     job: selectedJob,
     order: selectedOrder,
     avatarPartIds: Object.values(selectedAvatarParts),
   });
+
+  useEffect(() => {
+    if (!job) {
+      return;
+    }
+    setSelectedJob(job);
+  }, [job, setSelectedJob]);
 
   return (
     <InfiniteScroll
