@@ -2,41 +2,25 @@
 
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle } from "@/app/_components/ui/sheet";
-import Image from "next/image";
 import ItemSelectionSidebarToolBar from "@/app/create/_components/AvatarSelectToolBar";
 import ItemSelectionSidebarList from "@/app/create/_components/AvatarPartList";
 import useMobile from "@/hooks/useMobile";
 import { useCreateStore } from "@/stores/createStore";
 import { Button } from "@/app/_components/ui/button";
 import { X } from "lucide-react";
-import LoadingSpinner from "@/app/_components/LoadingSpinner";
+import AvatarSelectPreview from "./AvatarSelectPreview";
 
 export function AvatarSelectSideBar() {
-  const [isSidebarOpen, setIsSidebarOpen, previewImage] = useCreateStore(
-    (state) => [state.isSidebarOpen, state.setIsSidebarOpen, state.previewImage]
-  );
+  const [isSidebarOpen, setIsSidebarOpen] = useCreateStore((state) => [
+    state.isSidebarOpen,
+    state.setIsSidebarOpen,
+  ]);
 
   const isMobile = useMobile();
 
   const SidebarContent = ({ isMobile = false }) => (
     <div className="flex flex-col flex-1 h-full bg-background">
-      {isMobile && (
-        <div className="w-full h-[30vh] p-[5px]">
-          <div className="twitter-card w-full h-full relative">
-            {previewImage ? (
-              <Image
-                src={previewImage}
-                alt={`createLookPreview`}
-                fill
-                sizes="(max-width: 768px) 100%, (max-width: 1200px) 100%, 100%"
-                className="object-contain"
-              />
-            ) : (
-              <LoadingSpinner className="w-full h-full" />
-            )}
-          </div>
-        </div>
-      )}
+      {isMobile && <AvatarSelectPreview />}
       <ItemSelectionSidebarToolBar isMobile={isMobile} />
       <ItemSelectionSidebarList />
     </div>
