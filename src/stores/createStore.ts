@@ -24,6 +24,8 @@ interface ICreateStore {
   removeAvatarPart: (slot: SLOT) => void;
   selectedAnimation: ANIMATION;
   setSelectedAnimation: (animation: ANIMATION) => void;
+  previewImage: string | undefined;
+  setPreviewImage: (src: string) => void;
 }
 
 export const createStore = create<ICreateStore>((set) => ({
@@ -64,6 +66,8 @@ export const createStore = create<ICreateStore>((set) => ({
       delete prev[slot];
       return { selectedAvatarParts: prev };
     }),
+  previewImage: undefined,
+  setPreviewImage: (src: string) => set({ previewImage: src }),
 }));
 
 export const useCreateStore = <T>(selector: (state: ICreateStore) => T) => {
