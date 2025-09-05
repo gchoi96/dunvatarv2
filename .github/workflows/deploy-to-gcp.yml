@@ -39,15 +39,31 @@ jobs:
           username: ${{ secrets.GCP_USERNAME }}
           key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
           port: ${{ secrets.GCP_PORT || 22 }}
-          script: |
-            echo "Starting deployment process..."
+                     script: |
+             echo "Starting deployment process..."
 
-            # Navigate to project directory
-            cd ${{ secrets.GCP_PROJECT_PATH || '/home/${{ secrets.GCP_USERNAME }}/dunvatar_v2_client' }}
+             # Navigate to project directory
+             cd ${{ secrets.GCP_PROJECT_PATH || '/home/${{ secrets.GCP_USERNAME }}/dunvatar_v2_client' }}
 
-            # Pull latest changes
-            echo "Pulling latest changes from main branch..."
-            git pull origin main
+             # Configure git credentials using Personal Access Token
+             echo "Configuring git credentials..."
+             git config --global user.name "${{ secrets.GITHUB_USERNAME }}"
+             git config --global user.email "${{ secrets.GITHUB_EMAIL }}"
+             
+             # Set up credential helper with token
+             git config --global credential.helper 'cache --timeout=300'
+             echo "protocol=https
+host=github.com
+username=${{ secrets.GIT_USERNAME }}
+password=${{ secrets.GIT_TOKEN }}" | git credential approve
+
+             # Pull latest changes
+             echo "Pulling latest changes from main branch..."
+             git pull origin main
+             
+             # Clean up credentials for security
+             git credential reject <<< "protocol=https
+host=github.com"
 
             # Install dependencies
             echo "Installing dependencies..."
