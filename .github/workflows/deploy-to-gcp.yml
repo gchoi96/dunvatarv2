@@ -40,57 +40,53 @@ jobs:
           key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
           port: ${{ secrets.GCP_PORT || 22 }}
           script: |
-             echo "Starting deployment process..."
+            echo "Starting deployment process..."
 
-             # Navigate to project directory
-             cd ${{ secrets.GCP_PROJECT_PATH || '/home/${{ secrets.GCP_USERNAME }}/dunvatar_v2_client' }}
+            # Navigate to project directory
+            cd ${{ secrets.GCP_PROJECT_PATH || '/home/${{ secrets.GCP_USERNAME }}/dunvatar_v2_client' }}
 
-             # Configure git credentials using Personal Access Token
-             echo "Configuring git credentials..."
-             git config --global user.name "${{ secrets.GITHUB_USERNAME }}"
-             git config --global user.email "${{ secrets.GITHUB_EMAIL }}"
-             
-             # Set up credential helper with token
-             git config --global credential.helper 'cache --timeout=300'
-             echo "protocol=https
-host=github.com
-username=${{ secrets.GIT_USERNAME }}
-password=${{ secrets.GIT_TOKEN }}" | git credential approve
+            # Configure git credentials using Personal Access Token
+            echo "Configuring git credentials..."
+            git config --global user.name "${{ secrets.GITHUB_USERNAME }}"
+            git config --global user.email "${{ secrets.GITHUB_EMAIL }}"
 
-             # Pull latest changes
-             echo "Pulling latest changes from main branch..."
-             git pull origin main
-             
-             # Clean up credentials for security
-             git credential reject <<< "protocol=https
-host=github.com"
+            # Set up credential helper with token
+            git config --global credential.helper 'cache --timeout=300'
+            echo -e "protocol=https\nhost=github.com\nusername=${{ secrets.GIT_USERNAME }}\npassword=${{ secrets.GIT_TOKEN }}" | git credential approve
 
-             # Install dependencies
-             echo "Installing dependencies..."
-             npm install
+            # Pull latest changes
+            echo "Pulling latest changes from main branch..."
+            git pull origin main
 
-             # Build the application
-             echo "Building application..."
-             npm run build
+            # Clean up credentials for security
+            echo -e "protocol=https\nhost=github.com" | git credential reject
 
-             # Create logs directory if it doesn't exist
-             mkdir -p logs
+            # Install dependencies
+            echo "Installing dependencies..."
+            npm install
 
-             # Stop existing PM2 process if running
-             echo "Stopping existing PM2 process..."
-             pm2 stop pm2.config.js || true
+            # Build the application
+            echo "Building application..."
+            npm run build
 
-             # Start the application with PM2
-             echo "Starting application with PM2..."
-             pm2 start pm2.config.js
+            # Create logs directory if it doesn't exist
+            mkdir -p logs
 
-             # Save PM2 configuration
-             pm2 save
+            # Stop existing PM2 process if running
+            echo "Stopping existing PM2 process..."
+            pm2 stop pm2.config.js || true
 
-             echo "Deployment completed successfully!"
+            # Start the application with PM2
+            echo "Starting application with PM2..."
+            pm2 start pm2.config.js
 
-             # Show PM2 status
-             pm2 status
+            # Save PM2 configuration
+            pm2 save
+
+            echo "Deployment completed successfully!"
+
+            # Show PM2 status
+            pm2 status
 
       - name: Deployment failure notification
         if: failure()
