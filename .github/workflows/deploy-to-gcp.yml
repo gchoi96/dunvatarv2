@@ -26,6 +26,8 @@ jobs:
 
       - name: Build application
         run: npm run build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ secrets.API_BASE_URL }}
 
       - name: Build success notification
         if: success()
@@ -65,7 +67,7 @@ jobs:
             echo "Installing dependencies..."
             npm install
 
-            # Build the application
+            # Build the application (using server's .env file)
             echo "Building application..."
             npm run build
 
