@@ -39,7 +39,7 @@ jobs:
           username: ${{ secrets.GCP_USERNAME }}
           key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
           port: ${{ secrets.GCP_PORT || 22 }}
-                     script: |
+          script: |
              echo "Starting deployment process..."
 
              # Navigate to project directory
@@ -65,32 +65,32 @@ password=${{ secrets.GIT_TOKEN }}" | git credential approve
              git credential reject <<< "protocol=https
 host=github.com"
 
-            # Install dependencies
-            echo "Installing dependencies..."
-            npm install
+             # Install dependencies
+             echo "Installing dependencies..."
+             npm install
 
-            # Build the application
-            echo "Building application..."
-            npm run build
+             # Build the application
+             echo "Building application..."
+             npm run build
 
-            # Create logs directory if it doesn't exist
-            mkdir -p logs
+             # Create logs directory if it doesn't exist
+             mkdir -p logs
 
-            # Stop existing PM2 process if running
-            echo "Stopping existing PM2 process..."
-            pm2 stop pm2.config.js || true
+             # Stop existing PM2 process if running
+             echo "Stopping existing PM2 process..."
+             pm2 stop pm2.config.js || true
 
-            # Start the application with PM2
-            echo "Starting application with PM2..."
-            pm2 start pm2.config.js
+             # Start the application with PM2
+             echo "Starting application with PM2..."
+             pm2 start pm2.config.js
 
-            # Save PM2 configuration
-            pm2 save
+             # Save PM2 configuration
+             pm2 save
 
-            echo "Deployment completed successfully!"
+             echo "Deployment completed successfully!"
 
-            # Show PM2 status
-            pm2 status
+             # Show PM2 status
+             pm2 status
 
       - name: Deployment failure notification
         if: failure()
