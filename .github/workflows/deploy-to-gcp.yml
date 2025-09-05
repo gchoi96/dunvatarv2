@@ -1,0 +1,81 @@
+name: Deploy to GCP Compute Engine
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build application
+        run: npm run build
+
+      - name: Build success notification
+        if: success()
+        run: echo "Build completed successfully"
+
+      - name: Deploy to GCP Compute Engine
+        if: success()
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USERNAME }}
+          key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.GCP_PORT || 22 }}
+          script: |
+            echo "Starting deployment process..."
+
+            # Navigate to project directory
+            cd ${{ secrets.GCP_PROJECT_PATH || '/home/${{ secrets.GCP_USERNAME }}/dunvatar_v2_client' }}
+
+            # Pull latest changes
+            echo "Pulling latest changes from main branch..."
+            git pull origin main
+
+            # Install dependencies
+            echo "Installing dependencies..."
+            npm install
+
+            # Build the application
+            echo "Building application..."
+            npm run build
+
+            # Create logs directory if it doesn't exist
+            mkdir -p logs
+
+            # Stop existing PM2 process if running
+            echo "Stopping existing PM2 process..."
+            pm2 stop pm2.config.js || true
+
+            # Start the application with PM2
+            echo "Starting application with PM2..."
+            pm2 start pm2.config.js
+
+            # Save PM2 configuration
+            pm2 save
+
+            echo "Deployment completed successfully!"
+
+            # Show PM2 status
+            pm2 status
+
+      - name: Deployment failure notification
+        if: failure()
+        run: echo "Deployment failed"
