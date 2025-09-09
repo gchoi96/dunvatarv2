@@ -53,7 +53,7 @@ export default function ReinforceMaterials() {
                   type="number"
                   min={0}
                   disabled={!state.enabled}
-                  defaultValue={state.price}
+                  value={state.price}
                   onChange={onChangeMaterialInfo(
                     setStateAction,
                     state,
