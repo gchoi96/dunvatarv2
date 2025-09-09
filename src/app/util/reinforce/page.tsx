@@ -21,21 +21,21 @@ export default function ReinforcePage() {
     goal,
     safetyStepList,
     isWeapon,
+    setResults,
+    isEvent,
     protector,
     cube,
     crystal,
-    setResults,
-    isEvent,
   ] = useReinforceStore((state) => [
     state.currentReinforce,
     state.goal,
     state.safetyStepList,
     state.isWeapon,
+    state.setSimulateResults,
+    state.isEvent,
     state.protector,
     state.cube,
     state.crystal,
-    state.setSimulateResults,
-    state.isEvent,
   ]);
 
   const workerRef = useRef<Worker>(null);
@@ -52,7 +52,6 @@ export default function ReinforcePage() {
     setIsRunning(false);
     workerRef.current?.terminate();
   };
-
   useEffect(() => {
     if (!isRunning) return;
     workerRef.current = new Worker(new URL("./worker.ts", import.meta.url));
@@ -68,15 +67,11 @@ export default function ReinforcePage() {
         )
           .map((el) => {
             let totalGold = el.gold;
-            totalGold += !crystal.enabled
-              ? 0
-              : (el.crystal - crystal.quantity) * crystal.price;
-            totalGold += !cube.enabled
-              ? 0
-              : (el.cube - cube.quantity) * cube.price;
+            totalGold += !crystal.enabled ? 0 : el.crystal * crystal.price;
+            totalGold += !cube.enabled ? 0 : el.cube * cube.price;
             totalGold += !protector.enabled
               ? 0
-              : (el.destroyCount - protector.quantity) * protector.price;
+              : el.destroyCount * protector.price;
             return { ...el, totalGold };
           })
           .filter((_, idx) => idx < runCount * 0.99);

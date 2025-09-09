@@ -3,9 +3,28 @@ import {
   DYE_COLOR,
   JOB,
   LOOK_ORDER_TYPE,
+  REINFORCE_MATERIAL,
   SERVER,
   SLOT,
 } from "./enum";
+
+export const REINFORCE_MATERIAL_MAP: Record<
+  REINFORCE_MATERIAL,
+  { id: string; display: string }
+> = {
+  [REINFORCE_MATERIAL.증폭보호권]: {
+    id: "55be75a1c024aac3ef84ed3bed5b8db9",
+    display: "증폭보호권",
+  },
+  [REINFORCE_MATERIAL.무색큐브조각]: {
+    id: "785e56a0ed4e3efd573da1f56a45217d",
+    display: "무색큐브조각",
+  },
+  [REINFORCE_MATERIAL.조화의결정체]: {
+    id: "1f575027600618cabf8a3516601dfd29",
+    display: "조화의 결정체",
+  },
+};
 
 export const JOB_MAP: Record<JOB, { id: string; display: string }> = {
   [JOB.SWORDMAN]: {
@@ -158,6 +177,8 @@ export const QUERY_KEYS = {
   LOOK_ANIMATION: "lookAnimation",
   TOGGLE_LIKE: "toggleLike",
   CHARACTER_SEARCH: "characterSearch",
+  AUCTION_INFO: "auctionInfo",
+  REINFORCE_MATERIAL_INFO: "reinforceMaterialInfo",
 } as const;
 
 export const MUTATION_KEYS = {

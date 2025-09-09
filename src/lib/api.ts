@@ -3,9 +3,9 @@ import {
   CreateLookResponse,
   LookResponse,
 } from "@/types/model/Look";
-import { ANIMATION } from "./enum";
+import { ANIMATION, REINFORCE_MATERIAL } from "./enum";
 import { LookAnimationResponse } from "@/types/model/LookAnimation";
-import { QUERY_KEYS } from "./constants";
+import { QUERY_KEYS, REINFORCE_MATERIAL_MAP } from "./constants";
 import LookLikeResponse from "@/types/model/LookLike";
 import RecommendedResponse from "@/types/model/Recommended";
 import { NoticeListResponse } from "@/types/model/NoticeList";
@@ -15,6 +15,7 @@ import {
   AvatarPartListResponse,
 } from "@/types/model/AvatarPartList";
 import { LookListRequest, LookListResponse } from "@/types/model/LookList";
+import { AuctionInfo } from "@/types/model/AuctionInfo";
 
 interface ApiResponse<T> {
   statusCode: number;
@@ -95,6 +96,34 @@ export const getLookDetail = async (id: string) => {
     cache: "force-cache",
   });
   return res;
+};
+
+export const getAuctionInfo = async (id: string) => {
+  const res = await apiFetch<AuctionInfo>(`auction?itemId=${id}`, {
+    next: { tags: [QUERY_KEYS.AUCTION_INFO, id], revalidate: 60 * 5 },
+  });
+  return res;
+};
+
+export const getReinforceMaterialsInfo = async () => {
+  const responses: [REINFORCE_MATERIAL, number][] = await Promise.all(
+    Object.entries(REINFORCE_MATERIAL_MAP).map(async ([key, { id }]) => {
+      const price = (await getAuctionInfo(id)).price;
+      return [key as REINFORCE_MATERIAL, price];
+    })
+  );
+
+  return responses.reduce<{ [key in REINFORCE_MATERIAL]: number }>(
+    (acc, [key, price]) => {
+      acc[key] = price;
+      return acc;
+    },
+    {
+      [REINFORCE_MATERIAL.무색큐브조각]: 0,
+      [REINFORCE_MATERIAL.조화의결정체]: 0,
+      [REINFORCE_MATERIAL.증폭보호권]: 0,
+    }
+  );
 };
 
 export const getLookAnimation = async (id: string, motionType: ANIMATION) => {
