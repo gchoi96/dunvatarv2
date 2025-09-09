@@ -16,6 +16,12 @@ export enum JOB {
   ARCHER = "ARCHER",
 }
 
+export enum REINFORCE_MATERIAL {
+  증폭보호권 = "증폭 보호권",
+  무색큐브조각 = "무색 큐브 조각",
+  조화의결정체 = "조화의 결정체",
+}
+
 export enum LOOK_ORDER_TYPE {
   DATE = "DATE",
   LIKE = "LIKE",

@@ -9,26 +9,16 @@ import {
 } from "@/app/_components/ui/card";
 import { Input } from "@/app/_components/ui/input";
 import { Label } from "@/app/_components/ui/label";
-import {
-  ReinforceMaterialInfo,
-  useReinforceStore,
-} from "@/stores/reinforceStore";
+import { ReinforceMaterialInfo } from "@/stores/reinforceStore";
 import { ChangeEvent, useCallback } from "react";
+import useReinforceMaterials from "../reinforce/hooks/useReinforceMaterials";
 type ReinforceMaterialState = [
   ReinforceMaterialInfo,
   (state: ReinforceMaterialInfo) => void,
 ];
 export default function ReinforceMaterials() {
-  const [protector, setProtector, cube, setCube, crystal, setCrystal] =
-    useReinforceStore((state) => [
-      state.protector,
-      state.setProtector,
-      state.cube,
-      state.setCube,
-      state.crystal,
-      state.setCrystal,
-    ]);
-
+  const { protector, cube, crystal, setProtector, setCube, setCrystal } =
+    useReinforceMaterials();
   const protectorState: ReinforceMaterialState = [protector, setProtector];
   const cubeState: ReinforceMaterialState = [cube, setCube];
   const crystalState: ReinforceMaterialState = [crystal, setCrystal];
@@ -58,21 +48,7 @@ export default function ReinforceMaterials() {
             <div className="flex items-end gap-2" key={state.itemId}>
               <ItemIcon itemId={state.itemId} className="h-8 w-8" />
               <div className="grid w-full max-w-sm items-center gap-1.5">
-                <Label>보유 수량</Label>
-                <Input
-                  type="number"
-                  min={0}
-                  disabled={!state.enabled}
-                  defaultValue={state.quantity}
-                  onChange={onChangeMaterialInfo(
-                    setStateAction,
-                    state,
-                    "quantity"
-                  )}
-                />
-              </div>
-              <div className="grid w-full max-w-sm items-center gap-1.5">
-                <Label>가격</Label>
+                <Label className="ml-3">가격</Label>
                 <Input
                   type="number"
                   min={0}

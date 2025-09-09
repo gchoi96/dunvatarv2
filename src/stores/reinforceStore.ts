@@ -1,3 +1,5 @@
+import { REINFORCE_MATERIAL_MAP } from "@/lib/constants";
+import { REINFORCE_MATERIAL } from "@/lib/enum";
 import { create } from "zustand";
 import { useShallow } from "zustand/shallow";
 
@@ -13,7 +15,6 @@ export interface ReinforceMaterialInfo {
   enabled: boolean;
   itemId: string;
   price: number;
-  quantity: number;
 }
 interface IReinforceStore {
   currentReinforce: number;
@@ -34,6 +35,9 @@ interface IReinforceStore {
   setCube: (setCube: ReinforceMaterialInfo) => void;
   crystal: ReinforceMaterialInfo;
   setCrystal: (setCrystal: ReinforceMaterialInfo) => void;
+  setMaterialPrices: (priceInfo: {
+    [key in REINFORCE_MATERIAL]: number;
+  }) => void;
 }
 
 export const reinforceStore = create<IReinforceStore>((set) => ({
@@ -52,25 +56,38 @@ export const reinforceStore = create<IReinforceStore>((set) => ({
   setIsEvent: (isEvent: boolean) => set({ isEvent }),
   protector: {
     enabled: false,
-    itemId: "55be75a1c024aac3ef84ed3bed5b8db9",
+    itemId: REINFORCE_MATERIAL_MAP[REINFORCE_MATERIAL.증폭보호권].id,
     price: 0,
-    quantity: 0,
   },
   setProtector: (protector) => set({ protector }),
   cube: {
     enabled: false,
-    itemId: "785e56a0ed4e3efd573da1f56a45217d",
+    itemId: REINFORCE_MATERIAL_MAP[REINFORCE_MATERIAL.무색큐브조각].id,
     price: 0,
-    quantity: 0,
   },
   setCube: (cube) => set({ cube }),
   crystal: {
     enabled: false,
-    itemId: "1f575027600618cabf8a3516601dfd29",
+    itemId: REINFORCE_MATERIAL_MAP[REINFORCE_MATERIAL.조화의결정체].id,
     price: 0,
-    quantity: 0,
   },
   setCrystal: (crystal) => set({ crystal }),
+  setMaterialPrices: (priceInfo) =>
+    set((state) => ({
+      ...state,
+      crystal: {
+        ...state.crystal,
+        price: priceInfo[REINFORCE_MATERIAL.조화의결정체],
+      },
+      cube: {
+        ...state.cube,
+        price: priceInfo[REINFORCE_MATERIAL.무색큐브조각],
+      },
+      protector: {
+        ...state.protector,
+        price: priceInfo[REINFORCE_MATERIAL.증폭보호권],
+      },
+    })),
 }));
 
 export const useReinforceStore = <T>(
