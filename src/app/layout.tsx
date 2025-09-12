@@ -8,6 +8,17 @@ import Footer from "@/app/_components/Footer";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
 import GoogleAnalytics from "./_components/providers/GoogleAnalytics";
+import { MSWProvider } from "./_components/providers/MSWProvider";
+
+if (
+  process.env.NEXT_RUNTIME === "nodejs" &&
+  process.env.NODE_ENV !== "production"
+) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { server } = require("@/mocks/http");
+  server.listen();
+}
+
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
   weight: ["100", "300", "400", "500", "700", "900"],
@@ -41,24 +52,26 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={`${notoSansKr.variable} antialiased`}>
-        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS ? (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
-        ) : null}
-        <Toaster position="top-center" />
-        <QueryProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Navigation />
-            <main className="flex-1 container mx-auto px-4 py-4">
-              <Suspense>{children}</Suspense>
-            </main>
-            <Footer />
-          </ThemeProvider>
-        </QueryProvider>
+        <MSWProvider>
+          {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS ? (
+            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
+          ) : null}
+          <Toaster position="top-center" />
+          <QueryProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              <Navigation />
+              <main className="flex-1 container mx-auto px-4 py-4">
+                <Suspense>{children}</Suspense>
+              </main>
+              <Footer />
+            </ThemeProvider>
+          </QueryProvider>
+        </MSWProvider>
       </body>
     </html>
   );

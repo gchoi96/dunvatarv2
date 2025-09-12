@@ -16,6 +16,7 @@ import {
 } from "@/types/model/AvatarPartList";
 import { LookListRequest, LookListResponse } from "@/types/model/LookList";
 import { AuctionInfo } from "@/types/model/AuctionInfo";
+import { RankingMainResponse } from "@/types/model/RankingMain";
 
 interface ApiResponse<T> {
   statusCode: number;
@@ -94,6 +95,13 @@ export const getLookDetail = async (id: string) => {
   const res = await apiFetch<LookResponse>(`look/${id}`, {
     next: { tags: [QUERY_KEYS.LOOK_DETAIL, id] },
     cache: "force-cache",
+  });
+  return res;
+};
+
+export const getRankingMain = async () => {
+  const res = await apiFetch<RankingMainResponse>("/spec/ranking/main", {
+    next: { tags: [QUERY_KEYS.RANKING_MAIN], revalidate: 60 * 5 },
   });
   return res;
 };

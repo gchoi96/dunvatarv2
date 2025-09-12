@@ -2,6 +2,7 @@ import {
   ANIMATION,
   DYE_COLOR,
   JOB,
+  JOB_GROW_ID,
   LOOK_ORDER_TYPE,
   REINFORCE_MATERIAL,
   SERVER,
@@ -179,6 +180,7 @@ export const QUERY_KEYS = {
   CHARACTER_SEARCH: "characterSearch",
   AUCTION_INFO: "auctionInfo",
   REINFORCE_MATERIAL_INFO: "reinforceMaterialInfo",
+  RANKING_MAIN: "rankingMain",
 } as const;
 
 export const MUTATION_KEYS = {
@@ -341,5 +343,14 @@ export const reinforceSuccessRate: {
     defaultRate: 20,
     safetyRate: 0,
     correction: 0,
+  },
+};
+
+export const JOB_GROW_MAP: {
+  [key in JOB_GROW_ID]: { id: string; display: string };
+} = {
+  [JOB_GROW_ID.데몬슬레이어]: {
+    id: JOB_GROW_ID.데몬슬레이어,
+    display: "眞데몬슬레이어",
   },
 };

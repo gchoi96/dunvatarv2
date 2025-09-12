@@ -116,3 +116,7 @@ export enum SERVER {
   PREY = "prey",
   SIROCO = "siroco",
 }
+
+export enum JOB_GROW_ID {
+  데몬슬레이어 = "6d459bc74ba73ee4fe5cdc4655400193",
+}
