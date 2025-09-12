@@ -23,7 +23,12 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { AxiosError } from "axios";
 import { useCharacterSearch } from "../detail/[id]/hooks/useCharacterSearch";
-
+import { useFormState, useFormStatus } from "react-dom";
+import Form from "next/form";
+import {
+  FromCharacterError,
+  FromCharacterResponseV2,
+} from "@/types/model/FromCharacter";
 interface CharacterSearchModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -46,7 +51,6 @@ export function CharacterSearchModal({
   useEffect(() => {
     if (!isSuccess) return;
     if (!data) return;
-
     router.push(`/detail/${data.lookId}`);
     onOpenChange(false);
   }, [isSuccess, data, router, onOpenChange]);
@@ -63,6 +67,16 @@ export function CharacterSearchModal({
       toast.error(errorMessage);
     }
   }, [isError, error]);
+  // action: (state: Awaited<State>) => State | Promise<State>,
+  type FromCharacterFormState = FromCharacterResponseV2 | FromCharacterError;
+  const onSubmit = (prevState: FromCharacterFormState, formData: FormData) => {
+    const nickname = formData.get("nickname");
+    const server = formData.get("server") as SERVER;
+    return { message: "" };
+  };
+
+  const [state, formAction, isPending2] =
+    useFormState<FromCharacterFormState | null>(onSubmit, null);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -70,9 +84,9 @@ export function CharacterSearchModal({
         <DialogHeader>
           <DialogTitle className="text-center text-xl">룩 가져오기</DialogTitle>
         </DialogHeader>
-        <div className="flex flex-col gap-4 py-4">
+        <Form className="flex flex-col gap-4 py-4" action={onSubmit}>
           <div className="flex flex-row gap-4">
-            <Select value={server} onValueChange={setServer}>
+            <Select value={server} onValueChange={setServer} name="server">
               <SelectTrigger className="w-28" disabled={isPending}>
                 <SelectValue placeholder="서버" />
               </SelectTrigger>
@@ -85,6 +99,7 @@ export function CharacterSearchModal({
               </SelectContent>
             </Select>
             <Input
+              name="nickname"
               className="flex-1"
               placeholder="닉네임"
               value={nickname}
@@ -101,7 +116,7 @@ export function CharacterSearchModal({
               {isPending ? <Loader2 className="animate-spin" /> : "가져오기"}
             </Button>
           </div>
-        </div>
+        </Form>
       </DialogContent>
     </Dialog>
   );
