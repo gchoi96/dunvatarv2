@@ -21,6 +21,10 @@ const navItems = [
     href: "/util",
     label: "유틸",
   },
+  {
+    href: "/spec",
+    label: "스펙",
+  },
 ];
 
 export default function Navigation() {

@@ -1,3 +1,3 @@
-import { RankedCharacter } from "../RankedCharacter";
+import { DamageDealerSummary } from "../CharacterSummary";
 
-export type RankingMainResponse = RankedCharacter[];
+export type RankingMainResponse = DamageDealerSummary[];
