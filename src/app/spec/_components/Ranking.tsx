@@ -11,7 +11,6 @@ export default function Ranking({ data }: Props) {
   }
 
   const sortedData = [data[1], data[0], data[2]];
-
   return (
     <>
       <div className="hidden md:flex items-end justify-center gap-4">
@@ -20,9 +19,9 @@ export default function Ranking({ data }: Props) {
         ))}
       </div>
       <div className="flex md:hidden flex-col gap-2 w-full">
-        {data.map((el) => (
-          <RankCardMobile character={el} key={el.id} />
-        ))}
+        {data.map((el) => {
+          return <RankCardMobile character={el} key={el.id} />;
+        })}
       </div>
     </>
   );

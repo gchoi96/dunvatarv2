@@ -18,7 +18,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="rounded-full bg-transparent hidden sm:block"
+        className="rounded-full bg-transparent hidden sm:flex"
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
@@ -45,7 +45,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="rounded-full bg-transparent hidden sm:block"
+        className="rounded-full bg-transparent hidden sm:flex"
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >

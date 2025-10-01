@@ -36,7 +36,7 @@ export default async function SpecPage() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold mb-2">딜러 랭킹</h2>
-          <p className="text-muted-foreground">딜러 스펙 점수 기준 TOP 3</p>
+          <p className="text-muted-foreground">딜러 데미지 점수 기준 TOP 3</p>
         </div>
         <Ranking data={rankingData} />
         <div className="text-center">

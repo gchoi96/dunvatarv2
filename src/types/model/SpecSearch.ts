@@ -1,3 +1,3 @@
-import { CharacterSummary } from "../CharacterSummary";
+import { ICharacterSummary } from "../CharacterSummary";
 
-export type SpecSearchResponse = CharacterSummary[];
+export type SpecSearchResponse = ICharacterSummary[];

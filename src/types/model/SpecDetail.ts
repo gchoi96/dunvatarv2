@@ -1,7 +1,6 @@
-import { JOB_GROW, SERVER } from "@/lib/enum";
-
 export interface SpecDetailRequest {
   id: string;
+  server: string;
 }
 
 export type ItemRarity =
@@ -11,7 +10,6 @@ export type ItemRarity =
   | "레전더리"
   | "에픽"
   | "태초";
-type MainStat = "힘" | "지능" | "체력" | "정신력";
 
 interface SpecItem {
   id: string;
@@ -23,33 +21,24 @@ interface SpecItem {
 export interface Creature {
   id: string;
   name: string;
-  description: string;
-  artifact: SpecItem[];
+  artifacts: Omit<SpecItem, "description" | "rarity">[];
 }
 
 interface EquipmentSet {
   setName: string;
   setPoint: number;
-  setGrade: ItemRarity;
-  step: number;
+  setGrade: string;
 }
 
 interface BuffItem {
   id: string;
   name: string;
-  rarity: ItemRarity;
   level?: number;
-  description?: string;
-  enchant?: {
-    description: string;
-  };
+  increase?: number;
 }
 
 export interface Buff {
   level: number;
-  id: string;
-  name: string;
-  maxLevel: number;
   equipments: BuffItem[];
   creature: BuffItem;
   title?: BuffItem;
@@ -64,8 +53,8 @@ export interface Equipment {
   description: string;
   slot: string;
   enchant: string;
-
-  reinforce: {
+  upgrade: boolean;
+  reinforce?: {
     step: number;
     isAmplification: boolean;
   };
@@ -73,7 +62,6 @@ export interface Equipment {
     id: string;
     name: string;
     rarity: ItemRarity;
-    description: string;
   };
 }
 
@@ -92,50 +80,54 @@ export interface Avatar {
   emblems: Emblem[];
 }
 
-interface Adventure {
-  name: string;
-  level: number;
-}
-
 interface Jam {
   id: string;
   rarity: ItemRarity;
   name: string;
-  description: string;
 }
 
 export interface Flag {
   id: string;
-  rarity: ItemRarity;
+
   name: string;
-  description: string;
+  rarity: ItemRarity;
   jams: Jam[];
   reinforce: number;
+}
+
+export interface Ranking {
+  jobRanking: number;
+  jobCharacterCount: number;
+  totalRanking: number;
+  totalCharacterCount: number;
 }
 
 export interface SpecDetail {
   fame: number;
   level: number;
   id: string;
-  jobGrowId: JOB_GROW;
+  jobGrowId: string;
   nickname: string;
-  server: SERVER;
-  adventure: Adventure;
-  score: number;
-  ranking: number;
+  server: string;
+  jobId: string;
+  adventure: string;
+  // 딜러 : 4인 버퍼: 뮤즈 or 꼬홀 기준 데미지 증가율
+  score1: number;
+  // 딜러 : 1인 버퍼: 본인 직업 기준 데미지 증가율
+  score2: number;
   set: EquipmentSet;
   creature?: Creature;
   buff: Buff;
-  aura: SpecItem;
   equipments: Equipment[];
+  mainStat: { type: string; value: number };
   avatars: Avatar[];
   isBuffer: boolean;
-  mainStat: { type: MainStat; value: number };
-  finalDamageIncrease: number;
+  score3: number;
   flag: Flag;
 }
 
 export interface DamageDealerDetail extends SpecDetail {
+  attackPower: number;
   attackIncrease: number;
   attackAmplify: number;
   elementalEnhance: number;
@@ -144,16 +136,25 @@ export interface DamageDealerDetail extends SpecDetail {
   finalCooldownReduction: number;
   buffEnhance: number;
   critical: number;
+  finalDamageIncrease: number;
 }
 
 export interface BufferDetail extends SpecDetail {
-  buffPower: number;
-  buffPowerAmplify: number;
-  buffSkillLevel: number;
-  statIncrease: number;
-  attackPowerIncrease: number;
-  jobPassiveLevel: number;
-  awakeningPassiveLevel: number;
+  lv30: {
+    stat: number;
+    buffScore: number;
+    buffAmplify: number;
+    level: number;
+  };
+  lv50: {
+    stat: number;
+    buffScore: number;
+    buffAmplify: number;
+    level: { awakening: number; neo: number };
+  };
 }
 
-export type SpecDetailResponse = DamageDealerDetail | BufferDetail;
+export type SpecDetailResponse = {
+  character: DamageDealerDetail | BufferDetail;
+  ranking: Ranking;
+};

@@ -3,7 +3,7 @@ import { SERVER } from "@/lib/enum";
 import SpecSearchForm from "../_components/SpecSearchForm";
 import { RankingCard } from "./_components/RankingCard";
 interface Props {
-  searchParams: { server: string; nickname: string };
+  searchParams: Promise<{ server: string; nickname: string }>;
 }
 
 export default async function SpecSearchPage({ searchParams }: Props) {

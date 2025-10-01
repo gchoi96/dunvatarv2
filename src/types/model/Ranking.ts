@@ -1,13 +1,13 @@
-import { JOB_GROW } from "@/lib/enum";
 import { Pagination } from "../Pagination";
-import { DamageDealerSummary } from "../CharacterSummary";
+import { ICharacterSummary } from "../CharacterSummary";
 
 export interface RankingRequest {
-  jobGrow: JOB_GROW | "all";
+  jobId: string;
+  jobGrowId: string;
   page: number;
 }
 
 export interface RankingResponse {
-  items: DamageDealerSummary[];
+  items: ICharacterSummary[];
   pagination: Pagination;
 }

@@ -16,15 +16,8 @@ export default function BuffTab({ buff }: Props) {
             <div className="flex flex-1 justify-between items-center">
               <div className="flex flex-col ">
                 <p className={`font-medium text-sm `}>{buff.title.name}</p>
-                {buff.title.enchant && (
-                  <p className="text-xs text-muted-foreground">
-                    {buff.title.enchant.description}
-                  </p>
-                )}
               </div>
-              <p className="text-sm font-medium">
-                {`${buff.name} +${buff.title.level}`}
-              </p>
+              <p className="text-sm font-medium">{` +${buff.title.level}Lv`}</p>
             </div>
           </div>
         </div>
@@ -38,14 +31,9 @@ export default function BuffTab({ buff }: Props) {
             <div className="flex flex-1 justify-between items-center">
               <div className="flex flex-col ">
                 <p className={`font-medium text-sm `}>{buff.creature.name}</p>
-                {buff.creature.enchant && (
-                  <p className="text-xs text-muted-foreground">
-                    {buff.creature.enchant.description}
-                  </p>
-                )}
               </div>
               <p className="text-sm font-medium">
-                {`${buff.name} +${buff.creature.level}`}
+                {` +${buff.creature.level}Lv`}
               </p>
             </div>
           </div>
@@ -63,14 +51,8 @@ export default function BuffTab({ buff }: Props) {
               <div className="flex flex-1 justify-between items-center">
                 <div className="flex flex-col ">
                   <p className={`font-medium text-sm`}>{el.name}</p>
-
-                  {el.enchant && (
-                    <p className={`text-xs `}>{el.enchant.description}</p>
-                  )}
                 </div>
-                <p className="text-sm font-medium">
-                  {`${buff.name} +${el.level}`}
-                </p>
+                <p className="text-sm font-medium">{` +${el.level}Lv`}</p>
               </div>
             </div>
           ))}

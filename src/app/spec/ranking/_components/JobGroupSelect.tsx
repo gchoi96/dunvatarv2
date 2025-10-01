@@ -5,19 +5,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/app/_components/ui/select";
-import { JOB_MAP } from "@/lib/constants";
+import { JOB_ID_MAP, JOB_MAP } from "@/lib/constants";
 import { JOB, JOB_GROW } from "@/lib/enum";
 import { JobGroup } from "../page";
 
 interface Props {
-  jobGrow: JOB_GROW | null;
+  jobGrow: string | null;
   jobGroup: JobGroup;
   handelJobGroupChange: (jobGroup: JOB) => void;
   handleJobChange: (jobGroup: JOB_GROW) => void;
-  availableJobs: {
-    id: string;
-    display: string;
-  }[];
+  availableJobs: string[];
 }
 export default function JobGroupSelect({
   jobGrow,
@@ -56,8 +53,8 @@ export default function JobGroupSelect({
           </SelectTrigger>
           <SelectContent>
             {availableJobs.map((job) => (
-              <SelectItem key={job.id} value={job.id}>
-                {job.display}
+              <SelectItem key={job} value={job}>
+                {JOB_ID_MAP[jobGroup].jobGrow[job]}
               </SelectItem>
             ))}
           </SelectContent>

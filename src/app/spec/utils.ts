@@ -57,7 +57,7 @@ export const getPageRange = (page: number, totalPages: number) => {
 
   if (page - delta > 2) {
     rangeWithDots.push(1, "...");
-  } else {
+  } else if (totalPages > 1) {
     rangeWithDots.push(1);
   }
 

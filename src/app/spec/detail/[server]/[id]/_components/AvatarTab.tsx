@@ -36,7 +36,7 @@ export default function AvatarTab({ avatars }: Props) {
                   {el.option}
                 </span>
               </div>
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center sm:w-52">
                 {el.emblems &&
                   el.emblems.length &&
                   el.emblems.map((emblem, idx) => (

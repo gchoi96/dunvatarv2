@@ -1,3 +1,3 @@
-import { DamageDealerSummary } from "../CharacterSummary";
+import { ICharacterSummary } from "../CharacterSummary";
 
-export type RankingMainResponse = DamageDealerSummary[];
+export type RankingMainResponse = ICharacterSummary[];

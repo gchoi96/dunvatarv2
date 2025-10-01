@@ -12,9 +12,13 @@ export default async function SpecRankingLayout({
   const queryClient = createQueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: [QUERY_KEYS.RANKING_LIST, "all", 1],
+    queryKey: [QUERY_KEYS.RANKING_LIST, "dealer", "", 1],
     queryFn: async () => {
-      const response = await getRankingData({ jobGrow: "all", page: 1 });
+      const response = await getRankingData({
+        jobGrowId: "",
+        jobId: "dealer",
+        page: 1,
+      });
       return response;
     },
   });

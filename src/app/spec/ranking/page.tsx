@@ -11,14 +11,14 @@ import {
 } from "@/app/_components/ui/card";
 import { ChevronLeft, TrendingUp } from "lucide-react";
 import { JOB, JOB_GROW } from "@/lib/enum";
-import { JOB_GROUP_MAP, QUERY_KEYS } from "@/lib/constants";
+import { JOB_ID_MAP, QUERY_KEYS } from "@/lib/constants";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getRankingData } from "@/lib/api";
 import { RankCardMobile } from "../_components/RankingCard";
 import Pagination from "./_components/Pagination";
 import JobGroupSelect from "./_components/JobGroupSelect";
 
-export type JobGroup = "dealer" | "buffer" | JOB;
+export type JobGroup = "dealer" | "buffer" | string;
 
 export default function SpecRankingPage() {
   const [jobGroup, setJobGroup] = useState<JobGroup>("dealer");
@@ -26,17 +26,19 @@ export default function SpecRankingPage() {
     if (["all", "dealer", "buffer"].includes(jobGroup)) {
       return [];
     }
-    return JOB_GROUP_MAP[jobGroup as JOB].jobGrows;
+    return Object.keys(JOB_ID_MAP[jobGroup].jobGrow);
   }, [jobGroup]);
-  const [selectedJob, setSelectedJob] = useState<JOB_GROW | null>(null);
+
+  const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 500;
+
   const { data, isFetching } = useQuery({
-    queryKey: [QUERY_KEYS.RANKING_LIST, selectedJob || "dealer", currentPage],
+    queryKey: [QUERY_KEYS.RANKING_LIST, jobGroup, selectedJob, currentPage],
     placeholderData: keepPreviousData,
     queryFn: async () => {
       const response = await getRankingData({
-        jobGrow: selectedJob || "all",
+        jobId: jobGroup,
+        jobGrowId: selectedJob || "",
         page: currentPage,
       });
       return response;
@@ -49,7 +51,7 @@ export default function SpecRankingPage() {
     setSelectedJob(
       jobGroup === "dealer" || jobGroup === "buffer"
         ? null
-        : (JOB_GROUP_MAP[jobGroup as JOB].jobGrows[0].id as JOB_GROW)
+        : Object.keys(JOB_ID_MAP[jobGroup].jobGrow)[0]
     );
     setCurrentPage(1);
   };
@@ -94,12 +96,18 @@ export default function SpecRankingPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <TrendingUp className="h-5 w-5 text-primary" />
-            {jobGroup === "dealer"
-              ? "딜러"
-              : jobGroup === "buffer"
-                ? "버퍼"
-                : availableJobs.find((job) => job.id === selectedJob)?.display}
-            랭킹
+            <div className="flex gap-2">
+              <span>
+                {jobGroup === "dealer"
+                  ? "딜러"
+                  : jobGroup === "buffer"
+                    ? "버퍼"
+                    : JOB_ID_MAP[jobGroup].jobGrow[
+                        availableJobs.find((job) => job === selectedJob) || ""
+                      ]}
+              </span>
+              <span>랭킹</span>
+            </div>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -121,12 +129,11 @@ export default function SpecRankingPage() {
       </div>
       <Pagination
         currentPage={currentPage}
-        totalPages={totalPages}
+        totalPages={data?.pagination.totalPages || 1}
         handlePageChange={handlePageChange}
       />
       <div className="text-center text-sm text-muted-foreground">
-        {(currentPage - 1) * 20 + 1}-
-        {Math.min(currentPage * 20, totalPages * 20)}위 표시
+        {(currentPage - 1) * 20 + 1}-{Math.min(currentPage * 20)}위 표시
       </div>
     </div>
   );

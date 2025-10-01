@@ -1,34 +1,18 @@
-import {
-  BufferSummary,
-  CharacterSummary,
-  DamageDealerSummary,
-} from "@/types/CharacterSummary";
+import { ICharacterSummary } from "@/types/CharacterSummary";
 
 import Image from "next/image";
 import Link from "next/link";
-import { JOB_GROW_MAP, SERVER_MAP } from "@/lib/constants";
-import { JOB_GROW } from "@/lib/enum";
-import { Target, TrendingUp } from "lucide-react";
+import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
 
 interface Props {
-  character: CharacterSummary;
+  character: ICharacterSummary;
 }
 
-const iconStyle = "w-3 h-3";
-
 export function RankingCard({ character }: Props) {
-  const { id, nickname, server, jobGrowId, fame, adventure } = character;
-  let [critical, power] = [0, 0];
+  const { id, nickname, server, jobId, jobGrowId, fame, adventure } = character;
 
-  if (character.isBuffer) {
-    power = (character as BufferSummary).buffScore || 5000000;
-    critical = (character as BufferSummary).buffRate || 2302.6;
-  } else {
-    power = (character as DamageDealerSummary).power;
-    critical = (character as DamageDealerSummary).critical;
-  }
   return (
-    <Link href={`/spec/detail/${id}`} className="block">
+    <Link href={`/spec/detail/${server}/${id}`} className="block">
       <div className="relative bg-card border rounded-xl p-4 transform hover:scale-[1.02] transition-transform flex flex-col gap-2">
         <div className="flex items-center space-x-4 ">
           <div className="relative flex-shrink-0">
@@ -48,8 +32,8 @@ export function RankingCard({ character }: Props) {
               <span className="text-xs text-[#0A7900]">{adventure}</span>
             </div>
             <div className="flex justify-between items-center text-xs text-muted-foreground">
-              <p>{JOB_GROW_MAP[jobGrowId as JOB_GROW].display}</p>
-              <p>{SERVER_MAP[server].display}</p>
+              <p>{JOB_ID_MAP[jobId].jobGrow[jobGrowId]}</p>
+              <p>{SERVER_MAP[server]?.display}</p>
             </div>
             <div className="flex justify-end items-center text-xs text-muted-foreground mt-1 gap-1">
               <Image
@@ -62,17 +46,31 @@ export function RankingCard({ character }: Props) {
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap1 w-full">
-          <div className="flex justify-between items-center">
-            <h1 className="text-lg font-bold text-primary">{power}</h1>
-            <div className="flex items-center gap-1">
-              {character.isBuffer ? (
-                <TrendingUp className={iconStyle} />
-              ) : (
-                <Target className={iconStyle} />
-              )}
-              <span className="text-xs">{critical}%</span>
-            </div>
+        <div className="flex flex-col gap-1 w-full mt-2">
+          <div className="flex justify-around items-center">
+            {(character.isBuffer
+              ? [
+                  ["환산", character.score1],
+                  ["4인", character.score2],
+                  ["2인", character.score3],
+                ].filter((el) => el[1])
+              : [
+                  ["솔플", character.score1],
+                  ["파티", character.score2],
+                ]
+            ).map(([tag, value]) => (
+              <div
+                className="flex flex-col gap-[-1px] items-center"
+                key={character.id + tag}
+              >
+                <span className="text-xs px-1.5 py-0.5 bg-primary rounded-xs font-medium text-card">
+                  {tag}
+                </span>
+                <h1 className="text-md font-medium ">
+                  {value.toLocaleString()}
+                </h1>
+              </div>
+            ))}
           </div>
         </div>
       </div>

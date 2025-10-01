@@ -115,23 +115,6 @@ export const getLookDetail = async (id: string) => {
   return res;
 };
 
-export const getSpecSearch = async (
-  server: "adventure" | "all" | SERVER,
-  nickname: string
-) => {
-  const res = await apiFetch<SpecSearchResponse>(
-    `/spec/search?server=${server}&nickname=${nickname}`
-  );
-  return res;
-};
-
-export const getRankingMain = async () => {
-  const res = await apiFetch<RankingMainResponse>("/spec/ranking/main", {
-    next: { tags: [QUERY_KEYS.RANKING_MAIN], revalidate: 60 * 5 },
-  });
-  return res;
-};
-
 export const getAuctionInfo = async (id: string) => {
   const res = await apiFetch<AuctionInfo>(`auction?itemId=${id}`, {
     next: { tags: [QUERY_KEYS.AUCTION_INFO, id], revalidate: 60 * 5 },
@@ -239,4 +222,21 @@ export const getSpecDetail = async (params: SpecDetailRequest) => {
   const response = await apiFetch<SpecDetailResponse>(`/spec`, { queryString });
 
   return response;
+};
+
+export const getSpecSearch = async (
+  server: "adventure" | "all" | SERVER,
+  nickname: string
+) => {
+  const res = await apiFetch<SpecSearchResponse>(
+    `/spec/search?server=${server}&nickname=${nickname}`
+  );
+  return res;
+};
+
+export const getRankingMain = async () => {
+  const res = await apiFetch<RankingMainResponse>("/spec/ranking/main", {
+    next: { tags: [QUERY_KEYS.RANKING_MAIN], revalidate: 60 * 5 },
+  });
+  return res;
 };

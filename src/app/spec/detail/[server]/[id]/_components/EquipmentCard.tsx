@@ -21,21 +21,23 @@ export default function EquipmentCard({ item }: Props) {
             </span>
           </div>
           <div className="flex gap-1">
-            <span
-              className={cn(
-                "text-white text-xs font-bold py-px px-2 rounded-md",
-                getRarityTextColor(item.fusion.rarity)
-              )}
-            >
-              {item.fusion?.name.split(" :")[0]}
-            </span>
+            {item.fusion && (
+              <span
+                className={cn(
+                  "text-white text-xs font-bold py-px px-2 rounded-md",
+                  getRarityTextColor(item.fusion.rarity)
+                )}
+              >
+                {item.fusion?.name.split(" :")[0]}
+              </span>
+            )}
             <span
               className={cn(
                 `text-xs font-bold py-px px-2 rounded-md`,
-                item.reinforce.isAmplification && getRarityTextColor("유니크")
+                item.reinforce?.isAmplification && getRarityTextColor("유니크")
               )}
             >
-              +{item.reinforce.step}
+              +{item.reinforce?.step}
             </span>
           </div>
         </div>

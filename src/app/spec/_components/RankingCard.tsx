@@ -1,4 +1,4 @@
-import { DamageDealerSummary } from "@/types/CharacterSummary";
+import { ICharacterSummary } from "@/types/CharacterSummary";
 import { Award, Crown, Medal } from "lucide-react";
 import Image from "next/image";
 import {
@@ -8,8 +8,7 @@ import {
 } from "../utils";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { JOB_GROW_MAP, SERVER_MAP } from "@/lib/constants";
-import { JOB_GROW } from "@/lib/enum";
+import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
 
 const getRankIcon = (rank: number) => {
   switch (rank) {
@@ -25,20 +24,20 @@ const getRankIcon = (rank: number) => {
 };
 
 interface Props {
-  character: DamageDealerSummary;
+  character: ICharacterSummary;
 }
 
 export function RankCardMobile({
-  character: { id, nickname, server, power, jobGrowId, rank, fame },
+  character: { id, nickname, server, score1, ranking, fame, jobGrowName },
 }: Props) {
   return (
     <div
       className={cn(
         `relative bg-gradient-to-r border rounded-xl p-4 transform hover:scale-[1.02] transition-transform `,
-        getRankColor(rank)
+        getRankColor(ranking)
       )}
     >
-      <Link href={`/spec/detail/${id}`} className="block">
+      <Link href={`/spec/detail/${server}/${id}`} className="block">
         <div className={`flex items-center space-x-4 `}>
           <div className="relative flex-shrink-0">
             <div className="w-16 h-16 rounded-full overflow-hidden bg-secondary">
@@ -53,32 +52,30 @@ export function RankCardMobile({
             <div
               className={cn(
                 `absolute -top-1 -right-1 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold`,
-                getRankBadgeColor(rank)
+                getRankBadgeColor(ranking)
               )}
             >
-              {rank}
+              {ranking}
             </div>
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-lg truncate">{nickname}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {JOB_GROW_MAP[jobGrowId as JOB_GROW].display}
-                </p>
+                <p className="text-sm text-muted-foreground">{jobGrowName}</p>
                 <p className="text-xs text-muted-foreground">
                   {SERVER_MAP[server].display}
                 </p>
               </div>
               <div className="text-right flex-shrink-0">
-                <div className="text-xl font-bold text-primary">{power}</div>
+                <div className="text-xl font-bold text-primary">{score1}</div>
               </div>
             </div>
             <div className="flex justify-between text-xs text-muted-foreground mt-1">
               <span>명성 : {fame || " 77777"}</span>
               <div className="flex items-center space-x-1">
-                {getRankIcon(rank)}
-                <span className="font-medium">#{rank}</span>
+                {getRankIcon(ranking)}
+                <span className="font-medium">#{ranking}</span>
               </div>
             </div>
           </div>
@@ -89,25 +86,25 @@ export function RankCardMobile({
 }
 
 export const RankCardDesktop = ({
-  character: { id, nickname, server, power, jobGrowId, rank },
+  character: { id, nickname, server, score1, ranking, jobId, jobGrowId },
 }: Props) => {
   return (
     <div className="flex flex-col items-center">
       <div
         className={`relative bg-card border rounded-xl p-4 transform hover:scale-105 transition-transform w-64`}
       >
-        <Link href={`/spec/detail/${id}`} className="block">
+        <Link href={`/spec/detail/${server}/${id}`} className="block">
           <div
             className={cn(
               "flex flex-col items-center space-y-3",
-              rank === 1 && "md:space-y-6"
+              ranking === 1 && "md:space-y-6"
             )}
           >
             <div className="relative">
               <div
                 className={cn(
                   "w-20 h-20 rounded-full overflow-hidden border-4",
-                  getAvatarBorderColor(rank)
+                  getAvatarBorderColor(ranking)
                 )}
               >
                 <Image
@@ -121,21 +118,21 @@ export const RankCardDesktop = ({
               <div
                 className={cn(
                   "absolute -top-2 -right-2 bg-gradient-to-r text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold",
-                  getRankBadgeColor(rank)
+                  getRankBadgeColor(ranking)
                 )}
               >
-                {rank}
+                {ranking}
               </div>
             </div>
             <div className="text-center">
               <h3 className="font-bold text-lg">{nickname}</h3>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <p>{SERVER_MAP[server].display}</p>
-                <p>{JOB_GROW_MAP[jobGrowId as JOB_GROW].display}</p>;
+                <p>{JOB_ID_MAP[jobId].jobGrow[jobGrowId]}</p>
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">{power}</div>
+              <div className="text-2xl font-bold text-primary">{score1}</div>
             </div>
           </div>
         </Link>

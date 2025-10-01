@@ -6,19 +6,12 @@ export interface ICharacterSummary {
   nickname: string;
   adventure: string;
   jobGrowId: string;
-  rank: number;
+  jobId: string;
+  jobGrowName: string;
+  ranking: number;
   fame: number;
   isBuffer: boolean;
+  score1: number;
+  score2: number;
+  score3: number;
 }
-
-export interface DamageDealerSummary extends ICharacterSummary {
-  power: number;
-  critical: number;
-}
-
-export interface BufferSummary extends ICharacterSummary {
-  buffScore: number;
-  buffRate: number;
-}
-
-export type CharacterSummary = DamageDealerSummary | BufferSummary;
