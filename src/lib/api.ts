@@ -3,7 +3,7 @@ import {
   CreateLookResponse,
   LookResponse,
 } from "@/types/model/Look";
-import { ANIMATION, REINFORCE_MATERIAL } from "./enum";
+import { ANIMATION, REINFORCE_MATERIAL, SERVER } from "./enum";
 import { LookAnimationResponse } from "@/types/model/LookAnimation";
 import { QUERY_KEYS, REINFORCE_MATERIAL_MAP } from "./constants";
 import LookLikeResponse from "@/types/model/LookLike";
@@ -16,6 +16,13 @@ import {
 } from "@/types/model/AvatarPartList";
 import { LookListRequest, LookListResponse } from "@/types/model/LookList";
 import { AuctionInfo } from "@/types/model/AuctionInfo";
+import { RankingMainResponse } from "@/types/model/RankingMain";
+import { SpecSearchResponse } from "@/types/model/SpecSearch";
+import { RankingRequest, RankingResponse } from "@/types/model/Ranking";
+import {
+  SpecDetailRequest,
+  SpecDetailResponse,
+} from "@/types/model/SpecDetail";
 
 interface ApiResponse<T> {
   statusCode: number;
@@ -39,6 +46,7 @@ export enum FETCH_METHOD {
 }
 
 interface FetchOptions extends Omit<RequestInit, "body"> {
+  queryString?: string;
   next?: { revalidate?: number; tags?: string[] };
   method?: FETCH_METHOD;
   body?: object;
@@ -46,11 +54,19 @@ interface FetchOptions extends Omit<RequestInit, "body"> {
 
 export const apiFetch = async <T>(
   input: string,
-  { method = FETCH_METHOD.GET, body, ...options }: FetchOptions = {}
+  {
+    method = FETCH_METHOD.GET,
+    body,
+    queryString,
+    ...options
+  }: FetchOptions = {}
 ): Promise<T> => {
   const baseUrl =
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000";
-  const url = new URL(input, baseUrl);
+  const url = new URL(
+    `${input}${queryString ? `?${queryString}` : ""}`,
+    baseUrl
+  );
   const res = await fetch(url.toString(), {
     headers: {
       "Content-Type": "application/json",
@@ -60,6 +76,7 @@ export const apiFetch = async <T>(
     ...options,
   });
   const json = await res.json();
+
   if (!res.ok) {
     const message = json.message as string;
     const statusCode = json.statusCode as number;
@@ -189,4 +206,37 @@ export const getAvatarPartList = async (params: AvatarPartListRequest) => {
     }
   );
   return response;
+};
+
+export const getRankingData = async (params: RankingRequest) => {
+  const queryString = createQueryString(params);
+  const response = await apiFetch<RankingResponse>(`/spec/ranking`, {
+    queryString,
+    next: { revalidate: 60 * 3 },
+  });
+  return response;
+};
+
+export const getSpecDetail = async (params: SpecDetailRequest) => {
+  const queryString = createQueryString(params);
+  const response = await apiFetch<SpecDetailResponse>(`/spec`, { queryString });
+
+  return response;
+};
+
+export const getSpecSearch = async (
+  server: "adventure" | "all" | SERVER,
+  nickname: string
+) => {
+  const res = await apiFetch<SpecSearchResponse>(
+    `/spec/search?server=${server}&nickname=${nickname}`
+  );
+  return res;
+};
+
+export const getRankingMain = async () => {
+  const res = await apiFetch<RankingMainResponse>("/spec/ranking/main", {
+    next: { tags: [QUERY_KEYS.RANKING_MAIN], revalidate: 60 * 5 },
+  });
+  return res;
 };
