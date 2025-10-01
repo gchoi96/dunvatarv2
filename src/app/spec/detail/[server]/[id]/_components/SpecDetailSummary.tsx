@@ -10,7 +10,7 @@ interface Props {
 }
 
 const getRankingString = (ranking: number, totalCount: number) => {
-  return `${ranking}위(${Math.floor((ranking / totalCount) * 1000) / 10}%)`;
+  return `${ranking.toLocaleString()}위(${Math.floor((ranking / totalCount) * 1000) / 10}%)`;
 };
 
 export default function SpecDetailSummary({
@@ -100,13 +100,13 @@ export default function SpecDetailSummary({
               <span className="text-xs text-muted-foreground font-bold">
                 {getRankingString(
                   ranking.jobRanking,
-                  ranking.totalCharacterCount
+                  ranking.jobCharacterCount
                 )}
               </span>
             </div>
             <div className="flex flex-col items-start gap-px">
               <span className="text-xs text-muted-foreground font-bold">
-                직업 랭킹
+                전체 랭킹
               </span>
               <span className="text-xs text-muted-foreground font-bold">
                 {getRankingString(
