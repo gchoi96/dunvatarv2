@@ -41,7 +41,7 @@ export default function BuffTab({ buff }: Props) {
       )}
       {buff.avatars && (
         <div className="flex flex-col gap-3">
-          <h1 className="text-lg font-bold pl-2">크리쳐</h1>
+          <h1 className="text-lg font-bold pl-2">아바타</h1>
           {buff.avatars.map((el, idx) => (
             <div
               className="flex items-center gap-3 rounded-xl border p-3"

@@ -118,7 +118,7 @@ export default function SpecDetailSummary({
                   ["2인", character.score3],
                 ].filter((el) => el[1])
               : [
-                  ["솔플", character.score1],
+                  // ["솔플", character.score1],
                   ["파티", character.score2],
                 ]
             ).map(([tag, value]) => (

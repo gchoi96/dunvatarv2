@@ -28,7 +28,17 @@ interface Props {
 }
 
 export function RankCardMobile({
-  character: { id, nickname, server, score1, ranking, fame, jobGrowName },
+  character: {
+    id,
+    nickname,
+    server,
+    score1,
+    ranking,
+    fame,
+    score2,
+    jobGrowName,
+    isBuffer,
+  },
 }: Props) {
   return (
     <div
@@ -69,7 +79,7 @@ export function RankCardMobile({
               </div>
               <div className="text-right flex-shrink-0">
                 <div className="text-xl font-bold text-primary">
-                  {score1.toLocaleString()}
+                  {isBuffer ? score1.toLocaleString() : score2.toLocaleString()}
                 </div>
               </div>
             </div>
@@ -88,7 +98,17 @@ export function RankCardMobile({
 }
 
 export const RankCardDesktop = ({
-  character: { id, nickname, server, score1, ranking, jobId, jobGrowId },
+  character: {
+    id,
+    nickname,
+    server,
+    score1,
+    ranking,
+    jobId,
+    jobGrowId,
+    isBuffer,
+    score2,
+  },
 }: Props) => {
   return (
     <div className="flex flex-col items-center">
@@ -135,7 +155,7 @@ export const RankCardDesktop = ({
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-primary">
-                {score1.toLocaleString()}
+                {isBuffer ? score1.toLocaleString() : score2.toLocaleString()}
               </div>
             </div>
           </div>
