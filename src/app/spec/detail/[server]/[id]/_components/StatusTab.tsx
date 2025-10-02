@@ -8,13 +8,22 @@ interface Props {
 function DamageDealerContent({ character }: { character: DamageDealerDetail }) {
   const getDamageDealerStatus = (character: DamageDealerDetail) => {
     return [
-      [character.mainStat.type, Math.round(character.mainStat.value)],
-      ["물리/마법 공격력", character.attackPower],
-      ["최종 데미지 증가", Math.floor(character.finalDamageIncrease) + "%"],
-      ["공격력 증가", Math.floor(character.attackIncrease) + "%"],
-      ["공격력 증폭", character.attackAmplify + "%"],
-      ["속성 강화", character.elementalEnhance],
-      ["버프 강화", character.buffEnhance],
+      [
+        character.mainStat.type,
+        Math.round(character.mainStat.value).toLocaleString(),
+      ],
+      ["물리/마법 공격력", character.attackPower.toLocaleString()],
+      [
+        "최종 데미지 증가",
+        Math.floor(character.finalDamageIncrease).toLocaleString() + "%",
+      ],
+      [
+        "공격력 증가",
+        Math.floor(character.attackIncrease).toLocaleString() + "%",
+      ],
+      ["공격력 증폭", character.attackAmplify.toLocaleString() + "%"],
+      ["속성 강화", character.elementalEnhance.toLocaleString()],
+      ["버프 강화", character.buffEnhance.toLocaleString()],
     ];
   };
   return (
@@ -37,8 +46,11 @@ function DamageDealerContent({ character }: { character: DamageDealerDetail }) {
 function BufferContent({ character }: { character: BufferDetail }) {
   const get30LvStatus = (character: BufferDetail) => {
     return [
-      [character.mainStat.type, Math.round(character.lv30.stat)],
-      ["버프력", character.lv30.buffScore],
+      [
+        character.mainStat.type,
+        Math.round(character.lv30.stat).toLocaleString(),
+      ],
+      ["버프력", character.lv30.buffScore.toLocaleString()],
       ["버프력 증폭", character.lv30.buffAmplify + "%"],
       ["버프 레벨", character.lv30.level],
     ];
@@ -46,7 +58,10 @@ function BufferContent({ character }: { character: BufferDetail }) {
 
   const get50LvStatus = (character: BufferDetail) => {
     return [
-      [character.mainStat.type, Math.round(character.lv50.stat)],
+      [
+        character.mainStat.type,
+        Math.round(character.lv50.stat).toLocaleString(),
+      ],
       ["버프력", character.lv50.buffScore],
       ["버프력 증폭", character.lv50.buffAmplify + "%"],
       ["1차 각성 레벨", character.lv50.level.awakening],

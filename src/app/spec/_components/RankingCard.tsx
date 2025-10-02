@@ -68,11 +68,13 @@ export function RankCardMobile({
                 </p>
               </div>
               <div className="text-right flex-shrink-0">
-                <div className="text-xl font-bold text-primary">{score1}</div>
+                <div className="text-xl font-bold text-primary">
+                  {score1.toLocaleString()}
+                </div>
               </div>
             </div>
             <div className="flex justify-between text-xs text-muted-foreground mt-1">
-              <span>명성 : {fame || " 77777"}</span>
+              <span>명성 : {(fame || 0).toLocaleString()}</span>
               <div className="flex items-center space-x-1">
                 {getRankIcon(ranking)}
                 <span className="font-medium">#{ranking}</span>
@@ -132,7 +134,9 @@ export const RankCardDesktop = ({
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">{score1}</div>
+              <div className="text-2xl font-bold text-primary">
+                {score1.toLocaleString()}
+              </div>
             </div>
           </div>
         </Link>

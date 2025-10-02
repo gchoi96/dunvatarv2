@@ -54,6 +54,9 @@ export default async function Home() {
                   <Button variant="outline" size="lg" asChild>
                     <Link href="/list">룩 목록 보기</Link>
                   </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <Link href="/list">내 캐릭터 점수 확인하기</Link>
+                  </Button>
                 </div>
               </div>
               <PreviewCarousel />
