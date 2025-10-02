@@ -1,7 +1,14 @@
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/app/_components/ui/hover-card";
+
 import { getAvatarUrl } from "@/app/spec/utils";
 import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
 import { SpecDetailResponse } from "@/types/model/SpecDetail";
+import { CircleQuestionMark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,7 +24,43 @@ export default function SpecDetailSummary({
   data: { character, ranking },
 }: Props) {
   return (
-    <div className="twitter-card gap-2">
+    <div className="twitter-card gap-2 relative">
+      <HoverCard>
+        <HoverCardTrigger className="absolute right-2 top-2 cursor-pointer">
+          <button className={"flex gap-1 items-center bg-none cursor-pointer"}>
+            <CircleQuestionMark className="text-primary h-4 w-4 mt-[1.5px]" />
+          </button>
+        </HoverCardTrigger>
+        <HoverCardContent className="flex flex-col gap-1 py-2 px-2 w-[380px]">
+          <p className="text-xs font-bold">딜러</p>
+          <ul className="text-[10px] ">
+            <li>
+              - <span className="font-medium">장궁/그림자 세트를</span> 기준으로
+              데미지 증가 옵션의 총합을 점수로 보여주고 있어요
+            </li>
+            <li>
+              <p>{`- 쿨타임 감소 옵션의 경우 동급 장비의 증가량과 동일하게 적용하고 있어요`}</p>
+              <p>{`(창조 -> 축복)`}</p>
+            </li>
+            <li>
+              {`- 비교할 장비가 없는 경우 아처 직업군의 레거시 무기와 같은 비율로 최종데미지에 합산해서 적용하고 있어요 (베누스 고유, 마법석, 큐브 등)`}
+            </li>
+            <li>
+              - 황금향세트의 옵션을 최대 수치로 받는 경우 최종데미지 1%만큼
+              더해서 계산 중이에요
+            </li>
+          </ul>
+          <p className="text-xs font-bold">버퍼</p>
+          <ul className="text-[10px]">
+            <li>
+              - 파티원의 데미지를 얼마나 증가시켜주는지 점수로 보여주고 있어요
+            </li>
+            <li>
+              - 환산 점수의 경우 캐릭터가 뮤즈인 경우를 기준으로 계산된 점수에요
+            </li>
+          </ul>
+        </HoverCardContent>
+      </HoverCard>
       <div className="flex flex-col md:flex-row justify-between gap-4">
         <div className="flex flex-row items-center gap-2 justify-around">
           <div className="w-24 h-24 rounded-full overflow-hidden bg-secondary border-3 border-primary/30">

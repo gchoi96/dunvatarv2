@@ -21,10 +21,10 @@ const navItems = [
     href: "/util",
     label: "유틸",
   },
-  // {
-  //   href: "/spec",
-  //   label: "스펙",
-  // },
+  {
+    href: "/spec",
+    label: "스펙",
+  },
 ];
 
 export default function Navigation() {
@@ -74,7 +74,10 @@ export default function Navigation() {
               onClick={() => setIsSearchModalOpen(true)}
             >
               <Search className="h-4 w-4" />
-              <span>캐릭터 닉네임으로 검색하기</span>
+              <span>
+                캐릭터 닉네임으로 <span className="font-bold">{`"룩"`}</span>{" "}
+                검색하기
+              </span>
             </Button>
           </div>
           <ThemeToggle />
@@ -96,7 +99,10 @@ export default function Navigation() {
             }}
           >
             <Search className="h-4 w-4" />
-            <span>캐릭터 닉네임으로 검색하기</span>
+            <span>
+              캐릭터 닉네임으로 <span className="font-bold">{`"룩"`}</span>{" "}
+              검색하기
+            </span>
           </Button>
         </div>
         <nav className="grid gap-4">
