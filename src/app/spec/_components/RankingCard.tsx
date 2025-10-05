@@ -33,10 +33,10 @@ export function RankCardMobile({
     nickname,
     server,
     score1,
+    score2,
     ranking,
     fame,
     jobGrowName,
-    isBuffer,
   },
 }: Props) {
   return (
@@ -80,7 +80,10 @@ export function RankCardMobile({
               </div>
               <div className="text-right flex-shrink-0">
                 <div className="text-xl font-bold text-primary">
-                  {isBuffer ? score1.toLocaleString() : score1.toLocaleString()}
+                  {score1.toLocaleString()}
+                </div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  ({score2.toLocaleString()})
                 </div>
               </div>
             </div>
