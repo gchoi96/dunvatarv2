@@ -1,8 +1,8 @@
 import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/app/_components/ui/hover-card";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/app/_components/ui/popover";
 
 import { getAvatarUrl } from "@/app/spec/utils";
 import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
@@ -25,13 +25,16 @@ export default function SpecDetailSummary({
 }: Props) {
   return (
     <div className="twitter-card gap-2 relative">
-      <HoverCard>
-        <HoverCardTrigger className="absolute right-2 top-2 cursor-pointer">
+      <Popover>
+        <PopoverTrigger
+          className="absolute right-2 top-2 cursor-pointer"
+          asChild
+        >
           <button className={"flex gap-1 items-center bg-none cursor-pointer"}>
             <CircleQuestionMark className="text-primary h-4 w-4 mt-[1.5px]" />
           </button>
-        </HoverCardTrigger>
-        <HoverCardContent className="flex flex-col gap-1 py-2 px-2 w-[380px]">
+        </PopoverTrigger>
+        <PopoverContent className="flex flex-col gap-1 py-2 px-2 w-[380px]">
           <p className="text-xs font-bold">딜러</p>
           <ul className="text-[10px] ">
             <li>
@@ -49,6 +52,14 @@ export default function SpecDetailSummary({
               - 황금향세트의 옵션을 최대 수치로 받는 경우 최종데미지 1%만큼
               더해서 계산 중이에요
             </li>
+            <li>
+              - 종결 칭호의 1~95Lv 모든 스킬 Lv +1 옵션은 최종 데미지 +9%
+              플래티넘 칭호는 최종 데미지 +1.5%로 적용 중이에요
+            </li>
+            <li>
+              - 특수장비의 나벨 고유 융합석의 경우 아직 -- 융합석으로 적용
+              중이에요
+            </li>
           </ul>
           <p className="text-xs font-bold">버퍼</p>
           <ul className="text-[10px]">
@@ -59,8 +70,9 @@ export default function SpecDetailSummary({
               - 환산 점수의 경우 캐릭터가 뮤즈인 경우를 기준으로 계산된 점수에요
             </li>
           </ul>
-        </HoverCardContent>
-      </HoverCard>
+        </PopoverContent>
+      </Popover>
+
       <div className="flex flex-col md:flex-row justify-between gap-4">
         <div className="flex flex-row items-center gap-2 justify-around">
           <div className="w-24 h-24 rounded-full overflow-hidden bg-secondary border-3 border-primary/30">
@@ -118,7 +130,7 @@ export default function SpecDetailSummary({
                   ["2인", character.score3],
                 ].filter((el) => el[1])
               : [
-                  // ["솔플", character.score1],
+                  ["솔플", character.score1],
                   ["파티", character.score2],
                 ]
             ).map(([tag, value]) => (
