@@ -98,7 +98,6 @@ export const getRarityTextColor = (rarity: ItemRarity | string) => {
   return "";
 };
 export const getRarityBGColor = (rarity: ItemRarity | string) => {
-  console.log(rarity);
   if (rarity === "에픽") {
     return `bg-[#FFB400]`;
   }
@@ -164,4 +163,6 @@ export const getSetShortName = (fullName: string) => {
   if (fullName === "신도의 맹세 세트") {
     return "버퍼고유";
   }
+
+  return "";
 };

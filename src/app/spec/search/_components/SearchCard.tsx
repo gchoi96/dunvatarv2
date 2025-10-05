@@ -3,8 +3,8 @@ import { ICharacterSummary } from "@/types/CharacterSummary";
 import Image from "next/image";
 import Link from "next/link";
 import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import { getRarityBGColor, getSetShortName } from "../../utils";
+import { getSetShortName } from "../../utils";
+import SetBadge from "../../_components/SetBadge";
 
 interface Props {
   character: ICharacterSummary;
@@ -12,7 +12,6 @@ interface Props {
 
 export function SearchCard({ character }: Props) {
   const { id, nickname, server, jobId, jobGrowId, fame, adventure } = character;
-  console.log(character.set);
   return (
     <Link href={`/spec/detail/${server}/${id}`} className="block">
       <div className="relative bg-card border rounded-xl px-4 py-6 transform hover:scale-[1.02] transition-transform flex flex-col gap-2">
@@ -29,7 +28,9 @@ export function SearchCard({ character }: Props) {
           <div className="flex flex-col flex-1 min-w-0 ">
             <div className="flex justify-between items-center">
               <h3 className="font-bold text-lg truncate">{nickname}</h3>
-              <span className="text-xs text-[#0A7900]">{adventure}</span>
+              <span className="text-xs text-[#79af7a] font-bold">
+                {adventure}
+              </span>
             </div>
             <div className="flex justify-between items-center text-xs text-muted-foreground">
               <p>{JOB_ID_MAP[jobId].jobGrow[jobGrowId]}</p>
@@ -73,16 +74,12 @@ export function SearchCard({ character }: Props) {
             ))}
           </div>
         </div>
-        <div className="absolute top-2 right-4 text-xs flex gap-1">
+        <div className="absolute top-2 right-4 flex gap-1">
           {character.set?.name && (
-            <span
-              className={cn(
-                "px-1 py-px rounded-xs text-card font-bold",
-                getRarityBGColor(character.set.grade.replace(/\d/, ""))
-              )}
-            >
-              {getSetShortName(character.set.name)}
-            </span>
+            <SetBadge
+              grade={character.set.grade.replace(/\d/, "")}
+              name={getSetShortName(character.set.name)}
+            />
           )}
         </div>
       </div>
