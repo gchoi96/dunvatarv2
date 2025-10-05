@@ -3,13 +3,9 @@
 import { cn, formatUpdatedDate } from "@/lib/utils";
 import { AvatarPart } from "@/types/AvatarPart";
 
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@radix-ui/react-hover-card";
 import { CircleQuestionMark } from "lucide-react";
 import { useMemo } from "react";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 interface Props {
   avatarPart: AvatarPart;
@@ -32,8 +28,8 @@ export default function AvatarPartPrice({ avatarPart }: Props) {
   );
 
   return (
-    <HoverCard>
-      <HoverCardTrigger>
+    <Popover>
+      <PopoverTrigger asChild>
         <button
           className={cn(
             "flex gap-1 items-center bg-none",
@@ -49,9 +45,9 @@ export default function AvatarPartPrice({ avatarPart }: Props) {
             <CircleQuestionMark className="text-primary h-3 w-3 mt-[1.5px]" />
           )}
         </button>
-      </HoverCardTrigger>
+      </PopoverTrigger>
       {selectedPrice && (
-        <HoverCardContent className="twitter-card z-100">
+        <PopoverContent className="twitter-card z-100">
           <div className="flex flex-col gap-2 text-[10px]">
             <div className="flex flex-col gap-1">
               <p
@@ -75,8 +71,8 @@ export default function AvatarPartPrice({ avatarPart }: Props) {
               <p className="text-[10px]">{`기준 일시 : ${formatUpdatedDate(avatarPart.updatedAt)}`}</p>
             </div>
           </div>
-        </HoverCardContent>
+        </PopoverContent>
       )}
-    </HoverCard>
+    </Popover>
   );
 }
