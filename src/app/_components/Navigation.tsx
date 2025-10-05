@@ -24,7 +24,7 @@ const navItems = [
   },
   {
     href: "/spec",
-    label: "스펙",
+    label: "장비 점수",
   },
 ];
 
