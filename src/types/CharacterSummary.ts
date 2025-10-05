@@ -14,4 +14,9 @@ export interface ICharacterSummary {
   score1: number;
   score2: number;
   score3: number;
+  weaponInfo: {
+    type: string;
+    rarity: string;
+  };
+  set: { name: string; grade: string };
 }

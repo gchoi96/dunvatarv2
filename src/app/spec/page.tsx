@@ -30,6 +30,19 @@ export default async function SpecPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <SpecSearchForm />
+            <div className="text-center">
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-full bg-card"
+                asChild
+              >
+                <Link href="/spec/ranking">
+                  <TrendingUp className="mr-2 h-5 w-5" />
+                  전체 랭킹 보기
+                </Link>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -39,19 +52,6 @@ export default async function SpecPage() {
           <p className="text-muted-foreground">딜러 데미지 점수 기준 TOP 3</p>
         </div>
         <Ranking data={rankingData} />
-        <div className="text-center">
-          <Button
-            variant="outline"
-            size="lg"
-            className="rounded-full bg-card mt-8"
-            asChild
-          >
-            <Link href="/spec/ranking">
-              <TrendingUp className="mr-2 h-5 w-5" />
-              전체 랭킹 보기
-            </Link>
-          </Button>
-        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { getSpecSearch } from "@/lib/api";
 import { SERVER } from "@/lib/enum";
 import SpecSearchForm from "../_components/SpecSearchForm";
-import { RankingCard } from "./_components/RankingCard";
+import { SearchCard } from "./_components/SearchCard";
 interface Props {
   searchParams: Promise<{ server: string; nickname: string }>;
 }
@@ -34,7 +34,7 @@ export default async function SpecSearchPage({ searchParams }: Props) {
         </div>
         <div className="grid grid-cols-1 gap-6  lg:grid-cols-3 xl:grid-cols-4">
           {data.map((character, idx) => (
-            <RankingCard character={character} key={character.id + idx} />
+            <SearchCard character={character} key={character.id + idx} />
           ))}
         </div>
         <div className="py-8 text-center text-muted-foreground">
