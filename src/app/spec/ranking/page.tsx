@@ -113,7 +113,7 @@ export default function SpecRankingPage() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            스펙 점수를 기준으로 정렬된 랭킹입니다.
+            장비 점수를 기준으로 정렬된 랭킹입니다.
           </p>
         </CardContent>
       </Card>
