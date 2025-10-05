@@ -20,7 +20,7 @@ export default async function SpecPage() {
       <div className="text-center space-y-4">
         <h1 className="text-3xl font-bold">캐릭터 검색</h1>
         <p className="text-muted-foreground text-lg">
-          캐릭터의 스펙 점수를 확인해보세요
+          캐릭터의 장비 점수를 확인해보세요
         </p>
       </div>
       <div className="max-w-2xl mx-auto">
