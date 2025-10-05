@@ -83,6 +83,7 @@ export default function SpecRankingPage() {
           </Button>
           <h1 className="text-2xl font-bold">랭킹</h1>
         </div>
+
         <JobGroupSelect
           jobGrow={selectedJob}
           jobGroup={jobGroup}

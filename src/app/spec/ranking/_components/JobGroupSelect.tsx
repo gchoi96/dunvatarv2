@@ -48,7 +48,7 @@ export default function JobGroupSelect({
           disabled={["dealer", "buffer"].includes(jobGroup)}
           value={jobGrow || undefined}
         >
-          <SelectTrigger className="w-[140px] rounded-full">
+          <SelectTrigger className="w-[170px] rounded-full">
             <SelectValue placeholder="직업" />
           </SelectTrigger>
           <SelectContent>

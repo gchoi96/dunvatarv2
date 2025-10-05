@@ -667,7 +667,8 @@ export const JOB_ID_MAP: Record<
   f6a4ad30555b99b499c07835f87ce522: {
     display: "프리스트(남)",
     jobGrow: {
-      "37495b941da3b1661bc900e68ef3b2c6": "眞 크루세이더",
+      "37495b941da3b1661bc900e68ef3b2c6_buff": "眞 크루세이더(버프)",
+      "37495b941da3b1661bc900e68ef3b2c6_battle": "眞 크루세이더(배틀)",
       "618326026de1a1f1cfba5dbd0b8396e7": "眞 인파이터",
       "6d459bc74ba73ee4fe5cdc4655400193": "眞 퇴마사",
       c9b492038ee3ca8d27d7004cf58d59f3: "眞 어벤저",

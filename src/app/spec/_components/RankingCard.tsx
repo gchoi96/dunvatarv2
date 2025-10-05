@@ -35,7 +35,6 @@ export function RankCardMobile({
     score1,
     ranking,
     fame,
-
     jobGrowName,
     isBuffer,
   },
@@ -59,14 +58,16 @@ export function RankCardMobile({
                 className="object-fit scale-200"
               />
             </div>
-            <div
-              className={cn(
-                `absolute -top-1 -right-1 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold`,
-                getRankBadgeColor(ranking)
-              )}
-            >
-              {ranking}
-            </div>
+            {ranking < 10 && (
+              <div
+                className={cn(
+                  `absolute -top-1 -right-1 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold`,
+                  getRankBadgeColor(ranking)
+                )}
+              >
+                {ranking}
+              </div>
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
