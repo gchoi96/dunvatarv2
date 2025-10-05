@@ -3,8 +3,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/app/_components/ui/popover";
+import SetBadge from "@/app/spec/_components/SetBadge";
 
-import { getAvatarUrl } from "@/app/spec/utils";
+import { getAvatarUrl, getSetShortName } from "@/app/spec/utils";
 import { JOB_ID_MAP, SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
 import { SpecDetailResponse } from "@/types/model/SpecDetail";
@@ -86,13 +87,21 @@ export default function SpecDetailSummary({
           </div>
           <div className="flex flex-col justify-between items-center md:h-full">
             <div className="flex flex-col items-center">
-              <Link
-                href={`/spec/search?server=adventure&nickname=${character.adventure}`}
-              >
-                <span className="flex gap-1 text-xs text-[#0A7900]">
-                  {character.adventure}
-                </span>
-              </Link>
+              <div className="flex items-center gap-1">
+                <Link
+                  href={`/spec/search?server=adventure&nickname=${character.adventure}`}
+                >
+                  <span className="text-xs text-[#79af7a] font-bold">
+                    {character.adventure}
+                  </span>
+                </Link>
+                {character.set?.setName && (
+                  <SetBadge
+                    grade={character.set.setGrade.replace(/\d/, "")}
+                    name={getSetShortName(character.set.setName)}
+                  />
+                )}
+              </div>
               <div className="flex gap-1 items-center font-bold">
                 <h1 className="text-sm">
                   {SERVER_MAP[character.server as SERVER].display}
