@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/app/_components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { CharacterSearchModal } from "@/app/_components/CharacterSearchModal";
 import { Button } from "@/app/_components/ui/button";
+import { usePathname } from "next/navigation";
 
 const navItems = [
   {
@@ -30,6 +31,8 @@ const navItems = [
 export default function Navigation() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-xs">
       <div className="container flex h-16 items-center justify-between px-4">
@@ -67,18 +70,17 @@ export default function Navigation() {
           </nav>
         </div>
         <div className="flex items-center gap-4">
-          <div className="relative hidden sm:flex items-center">
-            <Button
-              variant="ghost"
-              className="flex items-center gap-2 text-muted-foreground rounded-full pl-3 pr-4 border cursor-pointer"
-              onClick={() => setIsSearchModalOpen(true)}
-            >
-              <Search className="h-4 w-4" />
-              <span>
-                캐릭터 닉네임으로 <span className="font-bold">{`"룩"`}</span>{" "}
-                검색하기
-              </span>
-            </Button>
+          <div className="relative hidden sm:flex items-center w-[230px]">
+            {!pathname.startsWith("/spec") && (
+              <Button
+                variant="ghost"
+                className="flex items-center gap-2 text-muted-foreground rounded-full pl-3 pr-4 border cursor-pointer"
+                onClick={() => setIsSearchModalOpen(true)}
+              >
+                <Search className="h-4 w-4" />
+                <span>캐릭터 닉네임으로 룩 검색하기</span>
+              </Button>
+            )}
           </div>
           <ThemeToggle />
         </div>
@@ -99,10 +101,7 @@ export default function Navigation() {
             }}
           >
             <Search className="h-4 w-4" />
-            <span>
-              캐릭터 닉네임으로 <span className="font-bold">{`"룩"`}</span>{" "}
-              검색하기
-            </span>
+            <span>캐릭터 닉네임으로 룩 검색하기</span>
           </Button>
         </div>
         <nav className="grid gap-4">

@@ -35,7 +35,7 @@ export function RankCardMobile({
     score1,
     ranking,
     fame,
-    score2,
+
     jobGrowName,
     isBuffer,
   },
@@ -79,7 +79,7 @@ export function RankCardMobile({
               </div>
               <div className="text-right flex-shrink-0">
                 <div className="text-xl font-bold text-primary">
-                  {isBuffer ? score1.toLocaleString() : score2.toLocaleString()}
+                  {isBuffer ? score1.toLocaleString() : score1.toLocaleString()}
                 </div>
               </div>
             </div>
@@ -107,7 +107,6 @@ export const RankCardDesktop = ({
     jobId,
     jobGrowId,
     isBuffer,
-    score2,
   },
 }: Props) => {
   return (
@@ -155,7 +154,7 @@ export const RankCardDesktop = ({
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-primary">
-                {isBuffer ? score1.toLocaleString() : score2.toLocaleString()}
+                {isBuffer ? score1.toLocaleString() : score1.toLocaleString()}
               </div>
             </div>
           </div>
