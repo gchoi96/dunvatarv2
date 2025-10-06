@@ -68,7 +68,7 @@ export function SearchCard({ character }: Props) {
                   {tag}
                 </span>
                 <h1 className="text-md font-medium ">
-                  {value.toLocaleString()}
+                  {`${value.toLocaleString()}${character.isBuffer ? "%" : ""}`}
                 </h1>
               </div>
             ))}

@@ -34,6 +34,7 @@ export function RankCardMobile({
     server,
     score1,
     score2,
+    isBuffer,
     ranking,
     fame,
     jobGrowName,
@@ -80,10 +81,10 @@ export function RankCardMobile({
               </div>
               <div className="text-right flex-shrink-0">
                 <div className="text-xl font-bold text-primary">
-                  {score1.toLocaleString()}
+                  {`${score1.toLocaleString()}${isBuffer ? "%" : ""}`}
                 </div>
                 <div className="text-xs font-medium text-muted-foreground">
-                  ({score2.toLocaleString()})
+                  ({`${score2.toLocaleString()}${isBuffer ? "%" : ""}`})
                 </div>
               </div>
             </div>

@@ -10,7 +10,6 @@ import { Button } from "../_components/ui/button";
 import Link from "next/link";
 import SpecSearchForm from "./_components/SpecSearchForm";
 import Ranking from "./_components/Ranking";
-
 import { getRankingMain } from "@/lib/api";
 
 export default async function SpecPage() {
