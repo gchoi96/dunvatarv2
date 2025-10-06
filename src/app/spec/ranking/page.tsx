@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Button } from "@/app/_components/ui/button";
 import {
@@ -10,59 +10,58 @@ import {
   CardTitle,
 } from "@/app/_components/ui/card";
 import { ChevronLeft, TrendingUp } from "lucide-react";
-import { JOB, JOB_GROW } from "@/lib/enum";
+import { JOB_GROW } from "@/lib/enum";
 import { JOB_ID_MAP, QUERY_KEYS } from "@/lib/constants";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getRankingData } from "@/lib/api";
 import { RankCardMobile } from "../_components/RankingCard";
 import Pagination from "./_components/Pagination";
 import JobGroupSelect from "./_components/JobGroupSelect";
-
+import useRankingParams from "./hooks/useParams";
 export type JobGroup = "dealer" | "buffer" | string;
 
 export default function SpecRankingPage() {
-  const [jobGroup, setJobGroup] = useState<JobGroup>("dealer");
+  const { rankingParams, setRankingParams } = useRankingParams();
   const availableJobs = useMemo(() => {
-    if (["all", "dealer", "buffer"].includes(jobGroup)) {
+    if (["all", "dealer", "buffer"].includes(rankingParams.job)) {
       return [];
     }
-    return Object.keys(JOB_ID_MAP[jobGroup].jobGrow);
-  }, [jobGroup]);
-
-  const [selectedJob, setSelectedJob] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
+    return Object.keys(JOB_ID_MAP[rankingParams.job].jobGrow);
+  }, [rankingParams.job]);
 
   const { data, isFetching } = useQuery({
-    queryKey: [QUERY_KEYS.RANKING_LIST, jobGroup, selectedJob, currentPage],
+    queryKey: [
+      QUERY_KEYS.RANKING_LIST,
+      rankingParams.job,
+      rankingParams.jobGrow,
+      rankingParams.page,
+    ],
     placeholderData: keepPreviousData,
     queryFn: async () => {
       const response = await getRankingData({
-        jobId: jobGroup,
-        jobGrowId: selectedJob || "",
-        page: currentPage,
+        jobId: rankingParams.job,
+        jobGrowId: rankingParams.jobGrow || "",
+        page: rankingParams.page,
       });
       return response;
     },
   });
 
-  const handelJobGroupChange = (jobGroup: JobGroup) => {
-    setJobGroup(jobGroup as JOB);
+  const handelJobGroupChange = (job: JobGroup) => {
+    const jobGrow =
+      job === "dealer" || job === "buffer"
+        ? ""
+        : Object.keys(JOB_ID_MAP[job].jobGrow)[0];
 
-    setSelectedJob(
-      jobGroup === "dealer" || jobGroup === "buffer"
-        ? null
-        : Object.keys(JOB_ID_MAP[jobGroup].jobGrow)[0]
-    );
-    setCurrentPage(1);
+    setRankingParams({ job, jobGrow, page: 1 });
   };
 
-  const handleJobChange = (job: JOB_GROW) => {
-    setSelectedJob(job);
-    setCurrentPage(1);
+  const handleJobChange = (jobGrow: JOB_GROW) => {
+    setRankingParams((prev) => ({ ...prev, jobGrow, page: 1 }));
   };
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    setRankingParams((prev) => ({ ...prev, page }));
   };
 
   useEffect(() => {
@@ -85,8 +84,8 @@ export default function SpecRankingPage() {
         </div>
 
         <JobGroupSelect
-          jobGrow={selectedJob}
-          jobGroup={jobGroup}
+          jobGrow={rankingParams.jobGrow}
+          jobGroup={rankingParams.job}
           handelJobGroupChange={handelJobGroupChange}
           handleJobChange={handleJobChange}
           availableJobs={availableJobs}
@@ -99,12 +98,14 @@ export default function SpecRankingPage() {
             <TrendingUp className="h-5 w-5 text-primary" />
             <div className="flex gap-2">
               <span>
-                {jobGroup === "dealer"
+                {rankingParams.job === "dealer"
                   ? "딜러"
-                  : jobGroup === "buffer"
+                  : rankingParams.job === "buffer"
                     ? "버퍼"
-                    : JOB_ID_MAP[jobGroup].jobGrow[
-                        availableJobs.find((job) => job === selectedJob) || ""
+                    : JOB_ID_MAP[rankingParams.job].jobGrow[
+                        availableJobs.find(
+                          (job) => job === rankingParams.jobGrow
+                        ) || ""
                       ]}
               </span>
               <span>랭킹</span>
@@ -129,12 +130,13 @@ export default function SpecRankingPage() {
         )}
       </div>
       <Pagination
-        currentPage={currentPage}
+        currentPage={rankingParams.page}
         totalPages={data?.pagination.totalPages || 1}
         handlePageChange={handlePageChange}
       />
       <div className="text-center text-sm text-muted-foreground">
-        {(currentPage - 1) * 20 + 1}-{Math.min(currentPage * 20)}위 표시
+        {(rankingParams.page - 1) * 20 + 1}-{Math.min(rankingParams.page * 20)}
+        위 표시
       </div>
     </div>
   );
