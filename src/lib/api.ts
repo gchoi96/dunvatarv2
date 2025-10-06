@@ -224,12 +224,18 @@ export const getSpecDetail = async (params: SpecDetailRequest) => {
   return response;
 };
 
-export const getSpecSearch = async (
-  server: "adventure" | "all" | SERVER,
-  nickname: string
-) => {
+export const getSpecSearch = async (server: string, nickname: string) => {
+  let _server: SERVER | "adventure" | "all";
+  if (Object.values(SERVER).includes(server as SERVER)) {
+    _server = server as SERVER;
+  } else if (server === "adventure") {
+    _server = "adventure";
+  } else {
+    _server = "all";
+  }
   const res = await apiFetch<SpecSearchResponse>(
-    `/spec/search?server=${server}&nickname=${nickname}`
+    `/spec/search?server=${_server}&nickname=${nickname}`,
+    { cache: "no-store" }
   );
   return res;
 };
