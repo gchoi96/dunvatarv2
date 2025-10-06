@@ -31,7 +31,7 @@ export default function FilterSection() {
   const handleJobChange = (job: string) => {
     const params = new URLSearchParams();
     params.set("job", job);
-    router.push(`?${params.toString()}`);
+    router.replace(`?${params.toString()}`);
   };
 
   return (

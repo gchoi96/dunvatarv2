@@ -124,7 +124,6 @@ export interface SpecDetail {
   isBuffer: boolean;
   score3: number;
   flag: Flag;
-  weaponInfo: { type: string; rarity: string };
 }
 
 export interface DamageDealerDetail extends SpecDetail {

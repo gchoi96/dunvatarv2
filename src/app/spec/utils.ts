@@ -154,7 +154,7 @@ export const getSetShortName = (fullName: string) => {
   if (fullName === "소울 페어리 세트") {
     return "페어리";
   }
-  if (fullName === "차원 속의 에너지 세트") {
+  if (fullName === "차원 속의 이야기 세트") {
     return "차원";
   }
   if (fullName === "테라 스카이 디스크 세트") {

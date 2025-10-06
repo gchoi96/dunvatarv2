@@ -1,24 +1,29 @@
+"use client";
+
+// import { SERVER } from "@/lib/enum";
+// import { useSearchParams } from "next/navigation";
 import { getSpecSearch } from "@/lib/api";
-import { SERVER } from "@/lib/enum";
 import SpecSearchForm from "../_components/SpecSearchForm";
 import { SearchCard } from "./_components/SearchCard";
-interface Props {
-  searchParams: Promise<{ server: string; nickname: string }>;
-}
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/lib/constants";
+import { useSearchParams } from "next/navigation";
 
-export default async function SpecSearchPage({ searchParams }: Props) {
-  const { server, nickname } = await searchParams;
+export default function SpecSearchPage() {
+  const searchParams = useSearchParams();
+  const server = searchParams.get("server") ?? "all";
+  const nickname = searchParams.get("nickname") ?? "";
 
-  let _server: SERVER | "adventure" | "all";
-  if (Object.values(SERVER).includes(server as SERVER)) {
-    _server = server as SERVER;
-  } else if (server === "adventure") {
-    _server = "adventure";
-  } else {
-    _server = "all";
-  }
+  const { data } = useQuery({
+    queryKey: [QUERY_KEYS.SPEC_SEARCH, server, nickname],
+    queryFn: async () => {
+      const response = await getSpecSearch(server, nickname);
+      return response;
+    },
 
-  const data = await getSpecSearch(_server, nickname);
+    refetchOnMount: true,
+    staleTime: 0,
+  });
 
   return (
     <div className="flex flex-col space-y-6">
@@ -33,9 +38,10 @@ export default async function SpecSearchPage({ searchParams }: Props) {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-6  lg:grid-cols-3 xl:grid-cols-4">
-          {data.map((character, idx) => (
-            <SearchCard character={character} key={character.id + idx} />
-          ))}
+          {data &&
+            data.map((character, idx) => (
+              <SearchCard character={character} key={character.id + idx} />
+            ))}
         </div>
         <div className="py-8 text-center text-muted-foreground">
           더 이상 표시할 항목이 없습니다

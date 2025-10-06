@@ -6,13 +6,15 @@ interface Props {
 }
 export default function SetBadge({ grade, name }: Props) {
   return (
-    <span
-      className={cn(
-        "px-1 py-px rounded-xs text-white font-bold text-xs",
-        getRarityBGColor(grade.replace(/\d/, ""))
-      )}
-    >
-      {name}
-    </span>
+    name && (
+      <span
+        className={cn(
+          "px-1 py-px rounded-xs text-white font-bold text-xs",
+          getRarityBGColor(grade.replace(/\d/, ""))
+        )}
+      >
+        {name}
+      </span>
+    )
   );
 }
