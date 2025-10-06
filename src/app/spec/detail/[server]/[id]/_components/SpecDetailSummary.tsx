@@ -43,19 +43,18 @@ export default function SpecDetailSummary({
               데미지 증가 옵션의 총합을 점수로 보여주고 있어요
             </li>
             <li>
-              <p>{`- 쿨타임 감소 옵션의 경우 동급 장비의 증가량과 동일하게 적용하고 있어요`}</p>
-              <p>{`(창조 -> 축복)`}</p>
+              <p>{`- 쿨타임 감소 옵션의 경우 동급 깡딜 장비의 최종뎀으로 적용하고 있어요 (창조 -> 축복 / 나벨 무기 업글 등)`}</p>
             </li>
             <li>
-              {`- 비교할 장비가 없는 경우 아처 직업군의 레거시 무기와 같은 비율로 최종데미지에 합산해서 적용하고 있어요 (베누스 고유, 마법석, 큐브 등)`}
+              {`- 비교할 장비가 없는 경우 아처 레거시 무기의 장비 스킬을 기준으로 변환해서 적용하고 있어요 (베누스 고유 / 마법석 / 큐브 등)`}
             </li>
             <li>
-              - 황금향세트의 옵션을 최대 수치로 받는 경우 최종데미지 1%만큼
-              더해서 계산 중이에요
+              - 황금향 세트의 옵션을 모두 받는 경우 최종 데미지 1%만큼 더해서
+              계산 중이에요
             </li>
             <li>
-              - 종결 칭호의 1~95Lv 모든 스킬 Lv +1 옵션은 최종 데미지 +9%
-              플래티넘 칭호는 최종 데미지 +1.5%로 적용 중이에요
+              - 종결 칭호의 모든 스킬 레벨 옵션은 스증 9%로 플래티넘 칭호는 스증
+              1.5%로 적용하고 있어요
             </li>
             <li>
               - 특수장비의 나벨 고유 융합석의 경우 아직 -- 융합석으로 적용
@@ -65,10 +64,17 @@ export default function SpecDetailSummary({
           <p className="text-xs font-bold">버퍼</p>
           <ul className="text-[10px]">
             <li>
-              - 파티원의 데미지를 얼마나 증가시켜주는지 점수로 보여주고 있어요
+              - 파티원의 데미지를 얼마나 증가시켜 주는지 점수로 보여주고 있어요
             </li>
             <li>
-              - 환산 점수의 경우 캐릭터가 뮤즈인 경우를 기준으로 계산된 점수에요
+              - 환산 점수의 경우 캐릭터가 뮤즈인 경우를 기준으로 계산된 점수예요
+            </li>
+            <li>
+              <p>
+                - 버프 계산에 필요한 상수는 공개된 정보가 없어서 추론 값을
+                사용하고 있어요.
+              </p>
+              <p>실제 적용되는 수치와 차이가 있을 수 있습니다</p>
             </li>
           </ul>
         </PopoverContent>
@@ -151,13 +157,13 @@ export default function SpecDetailSummary({
                   {tag}
                 </span>
                 <h1 className="text-md font-medium ">
-                  {value.toLocaleString()}
+                  {`${value.toLocaleString()}${character.isBuffer ? "%" : ""}`}
                 </h1>
               </div>
             ))}
           </div>
           <div className="flex flex-row items-center gap-4">
-            <div className="flex flex-col items-start gap-px">
+            <div className="flex flex-col items-center gap-px">
               <span className="text-xs text-muted-foreground font-bold">
                 직업 랭킹
               </span>
@@ -168,9 +174,9 @@ export default function SpecDetailSummary({
                 )}
               </span>
             </div>
-            <div className="flex flex-col items-start gap-px">
+            <div className="flex flex-col items-center gap-px">
               <span className="text-xs text-muted-foreground font-bold">
-                전체 랭킹
+                {character.isBuffer ? "버퍼" : "딜러"} 랭킹
               </span>
               <span className="text-xs text-muted-foreground font-bold">
                 {getRankingString(
