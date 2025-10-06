@@ -44,7 +44,7 @@ export default async function Home() {
                     조합하고 공유하세요.
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                <div className="flex flex-col gap-2 min-[600px]:flex-row">
                   <Button asChild size="lg">
                     <Link href="/create">
                       시뮬레이션 시작하기
