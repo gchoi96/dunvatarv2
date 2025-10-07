@@ -1,5 +1,6 @@
+"use client";
+
 import { Button } from "@/app/_components/ui/button";
-import { Input } from "@/app/_components/ui/input";
 import {
   Select,
   SelectContent,
@@ -10,10 +11,34 @@ import {
 import { SERVER_MAP } from "@/lib/constants";
 import { Search } from "lucide-react";
 import Form from "next/form";
+import AutoComplete from "./AutoComplete";
+import { FormEvent, useState } from "react";
 
 export default function SpecSearchForm() {
+  const [history, setHistory] = useState(() => {
+    if (typeof window === "undefined") {
+      return new Set<string[]>();
+    }
+    return new Set(
+      JSON.parse(localStorage.getItem("searchHistory") || "[]") as string[][]
+    );
+  });
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const formData = new FormData(e.target as HTMLFormElement);
+    const values = [...formData.values()] as string[];
+    setHistory(
+      (prev) =>
+        new Set([
+          ...[...prev].filter(
+            (el) => values[0] !== el[0] || values[1] !== el[1]
+          ),
+          [values[0], values[1]],
+        ])
+    );
+  };
+
   return (
-    <Form action="/spec/search" className="flex gap-2">
+    <Form action="/spec/search" className="flex gap-2" onSubmit={handleSubmit}>
       <Select defaultValue={"all"} name="server">
         <SelectTrigger className="w-[100px]">
           <SelectValue placeholder="서버" />
@@ -28,7 +53,7 @@ export default function SpecSearchForm() {
           ))}
         </SelectContent>
       </Select>
-      <Input name="nickname" placeholder="닉네임/모험단" className="flex-1" />
+      <AutoComplete history={history} setHistory={setHistory} />
       <Button className="hidden sm:flex">
         <Search className="mr-2 h-4 w-4" />
         검색
