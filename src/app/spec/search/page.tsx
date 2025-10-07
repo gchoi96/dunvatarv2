@@ -8,6 +8,7 @@ import { SearchCard } from "./_components/SearchCard";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/lib/constants";
 import { useSearchParams } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 export default function SpecSearchPage() {
   const searchParams = useSearchParams();
@@ -28,14 +29,13 @@ export default function SpecSearchPage() {
   return (
     <div className="flex flex-col space-y-6">
       <div className="space-y-4 py-4">
-        <div className="top-16 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 pb-4">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <h1 className="text-2xl font-bold">캐릭터 검색 결과</h1>
-            <div className="flex items-center gap-2">
-              <SpecSearchForm />
-              <div></div>
-            </div>
-          </div>
+        <div
+          className={cn(
+            "flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-4 top-16"
+          )}
+        >
+          <h1 className="text-2xl font-bold">캐릭터 검색 결과</h1>
+          <SpecSearchForm />
         </div>
         <div className="grid grid-cols-1 gap-6  lg:grid-cols-3 xl:grid-cols-4">
           {data &&
