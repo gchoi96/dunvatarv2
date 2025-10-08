@@ -1,6 +1,7 @@
 "use client";
 
 import { Input } from "@/app/_components/ui/input";
+import { ScrollArea, ScrollBar } from "@/app/_components/ui/scroll-area";
 import { SERVER_MAP } from "@/lib/constants";
 import { SERVER } from "@/lib/enum";
 import { cn } from "@/lib/utils";
@@ -71,11 +72,11 @@ export default function AutoComplete({ history, setHistory }: Props) {
         <div
           className={cn(
             "border-input flex min-w-0 rounded-md border bg-card w-[120%] sm:w-full",
-            "px-3 py-1 shadow-xs transition-[color,box-shadow] outline-none",
+            "px-1 py-1 shadow-xs transition-[color,box-shadow] outline-none",
             "absolute top-11 z-1000 flex-col left-[-10%] sm:left-0"
           )}
         >
-          <div className="flex justify-between text-xs px-4 py-2">
+          <div className="flex justify-between text-xs px-6 py-2">
             <p className="font-bold">검색 기록</p>
             <p
               className="text-secondary-foreground cursor-pointer"
@@ -84,7 +85,9 @@ export default function AutoComplete({ history, setHistory }: Props) {
               전체 삭제
             </p>
           </div>
-          <div className="max-h-60 overflow-y-scroll">
+          <ScrollArea
+            className={cn("overflow-y-hidden px-2", history.size > 7 && "h-60")}
+          >
             {[...history].reverse().map(([server, nickname]) => (
               <div
                 className="py-2 flex items-center px-2 cursor-pointer border-t first:border-none text-xs "
@@ -111,7 +114,8 @@ export default function AutoComplete({ history, setHistory }: Props) {
                 />
               </div>
             ))}
-          </div>
+            <ScrollBar className="w-1" />
+          </ScrollArea>
         </div>
       )}
     </div>
