@@ -24,6 +24,19 @@ export default function Footer() {
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Link
                 target="_blank"
+                href="https://discord.gg/s4wrNHTZ
+"
+              >
+                <Image
+                  src="/discord.svg"
+                  alt="discord_invite"
+                  width={24}
+                  height={24}
+                  className="rounded-xs"
+                />
+              </Link>
+              <Link
+                target="_blank"
                 href="http://pf.kakao.com/_pnxivn/chat
 "
               >
@@ -36,10 +49,6 @@ export default function Footer() {
                 />
               </Link>
             </div>
-            {/*<div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Mail className="h-4 w-4" />
-              <span>dunvatar@gmail.com</span>
-            </div> */}
           </div>
         </div>
       </div>
