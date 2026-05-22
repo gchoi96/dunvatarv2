@@ -70,7 +70,7 @@ export default function SpecRankingPage() {
 
   const totalPages = data?.pagination.totalPages ?? 1;
   const rangeStart = (rankingParams.page - 1) * 20 + 1;
-  const rangeEnd = Math.min(rankingParams.page * 20, data?.pagination.totalItems ?? 0);
+  const rangeEnd = Math.min(rankingParams.page * 20, data?.pagination.total ?? 0);
 
   const rankingTitle =
     rankingParams.job === "dealer"
