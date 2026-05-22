@@ -1,4 +1,4 @@
-import { apiFetch, FETCH_METHOD } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 import { QUERY_KEYS } from "@/lib/constants";
 
 import { FromCharacterResponse } from "@/types/model/FromCharacter";
@@ -23,7 +23,7 @@ const getCharacterSearch = async (server: string, nickname: string) => {
   const response = await apiFetch<FromCharacterResponse>(
     `look/from-character`,
     {
-      method: FETCH_METHOD.POST,
+      method: "POST",
       body: {
         server,
         nickname,

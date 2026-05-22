@@ -12,7 +12,7 @@ import { JobGroup } from "../page";
 interface Props {
   jobGrow: string | null;
   jobGroup: JobGroup;
-  handelJobGroupChange: (jobGroup: JOB) => void;
+  handleJobGroupChange: (jobGroup: JOB) => void;
   handleJobChange: (jobGroup: JOB_GROW) => void;
   availableJobs: string[];
 }
@@ -20,13 +20,13 @@ export default function JobGroupSelect({
   jobGrow,
   jobGroup,
   availableJobs,
-  handelJobGroupChange,
+  handleJobGroupChange,
   handleJobChange,
 }: Props) {
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div className="flex items-center gap-2 flex-wrap">
-        <Select value={jobGroup} onValueChange={handelJobGroupChange}>
+        <Select value={jobGroup} onValueChange={handleJobGroupChange}>
           <SelectTrigger className="w-[120px] rounded-full">
             <SelectValue placeholder="직업군" />
           </SelectTrigger>

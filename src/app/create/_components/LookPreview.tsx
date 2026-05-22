@@ -6,19 +6,19 @@ import { useCreateStore } from "@/stores/createStore";
 import { useEffect } from "react";
 
 export default function LookPreview() {
-  const [
+  const {
     selectedAnimation,
     setSelectedAnimation,
     selectedAvatarParts,
     selectedJob,
     setPreviewImage,
-  ] = useCreateStore((state) => [
-    state.selectedAnimation,
-    state.setSelectedAnimation,
-    state.selectedAvatarParts,
-    state.selectedJob,
-    state.setPreviewImage,
-  ]);
+  } = useCreateStore((state) => ({
+    selectedAnimation: state.selectedAnimation,
+    setSelectedAnimation: state.setSelectedAnimation,
+    selectedAvatarParts: state.selectedAvatarParts,
+    selectedJob: state.selectedJob,
+    setPreviewImage: state.setPreviewImage,
+  }));
 
   const { frames, isPending } = usePreviewAnimation({
     selectedAvatarParts,
@@ -27,16 +27,12 @@ export default function LookPreview() {
   });
 
   useEffect(() => {
-    if (!isPending) {
-      return;
-    }
+    if (!isPending) return;
     setPreviewImage("");
   }, [isPending, setPreviewImage]);
 
   useEffect(() => {
-    if (!frames || !frames.length) {
-      return;
-    }
+    if (!frames.length) return;
     setPreviewImage(frames[0]);
   }, [frames, setPreviewImage]);
 

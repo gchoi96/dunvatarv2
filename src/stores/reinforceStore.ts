@@ -74,19 +74,9 @@ export const reinforceStore = create<IReinforceStore>((set) => ({
   setCrystal: (crystal) => set({ crystal }),
   setMaterialPrices: (priceInfo) =>
     set((state) => ({
-      ...state,
-      crystal: {
-        ...state.crystal,
-        price: priceInfo[REINFORCE_MATERIAL.조화의결정체],
-      },
-      cube: {
-        ...state.cube,
-        price: priceInfo[REINFORCE_MATERIAL.무색큐브조각],
-      },
-      protector: {
-        ...state.protector,
-        price: priceInfo[REINFORCE_MATERIAL.증폭보호권],
-      },
+      crystal: { ...state.crystal, price: priceInfo[REINFORCE_MATERIAL.조화의결정체] },
+      cube: { ...state.cube, price: priceInfo[REINFORCE_MATERIAL.무색큐브조각] },
+      protector: { ...state.protector, price: priceInfo[REINFORCE_MATERIAL.증폭보호권] },
     })),
 }));
 

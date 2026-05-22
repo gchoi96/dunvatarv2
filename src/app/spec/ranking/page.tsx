@@ -37,17 +37,15 @@ export default function SpecRankingPage() {
       rankingParams.page,
     ],
     placeholderData: keepPreviousData,
-    queryFn: async () => {
-      const response = await getRankingData({
+    queryFn: () =>
+      getRankingData({
         jobId: rankingParams.job,
         jobGrowId: rankingParams.jobGrow || "",
         page: rankingParams.page,
-      });
-      return response;
-    },
+      }),
   });
 
-  const handelJobGroupChange = (job: JobGroup) => {
+  const handleJobGroupChange = (job: JobGroup) => {
     const jobGrow =
       job === "dealer" || job === "buffer"
         ? ""
@@ -70,6 +68,17 @@ export default function SpecRankingPage() {
     }
   }, [data, isFetching]);
 
+  const totalPages = data?.pagination.totalPages ?? 1;
+  const rangeStart = (rankingParams.page - 1) * 20 + 1;
+  const rangeEnd = Math.min(rankingParams.page * 20, data?.pagination.totalItems ?? 0);
+
+  const rankingTitle =
+    rankingParams.job === "dealer"
+      ? "딜러"
+      : rankingParams.job === "buffer"
+        ? "버퍼"
+        : JOB_ID_MAP[rankingParams.job]?.jobGrow[rankingParams.jobGrow ?? ""] ?? "";
+
   return (
     <div className="space-y-6 py-4">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -86,7 +95,7 @@ export default function SpecRankingPage() {
         <JobGroupSelect
           jobGrow={rankingParams.jobGrow}
           jobGroup={rankingParams.job}
-          handelJobGroupChange={handelJobGroupChange}
+          handleJobGroupChange={handleJobGroupChange}
           handleJobChange={handleJobChange}
           availableJobs={availableJobs}
         />
@@ -96,20 +105,7 @@ export default function SpecRankingPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <TrendingUp className="h-5 w-5 text-primary" />
-            <div className="flex gap-2">
-              <span>
-                {rankingParams.job === "dealer"
-                  ? "딜러"
-                  : rankingParams.job === "buffer"
-                    ? "버퍼"
-                    : JOB_ID_MAP[rankingParams.job].jobGrow[
-                        availableJobs.find(
-                          (job) => job === rankingParams.jobGrow
-                        ) || ""
-                      ]}
-              </span>
-              <span>랭킹</span>
-            </div>
+            <span>{rankingTitle} 랭킹</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -118,6 +114,7 @@ export default function SpecRankingPage() {
           </p>
         </CardContent>
       </Card>
+
       <div className="space-y-3">
         {data && data.items.length ? (
           data.items.map((el, idx) => (
@@ -129,14 +126,14 @@ export default function SpecRankingPage() {
           </div>
         )}
       </div>
+
       <Pagination
         currentPage={rankingParams.page}
-        totalPages={data?.pagination.totalPages || 1}
+        totalPages={totalPages}
         handlePageChange={handlePageChange}
       />
       <div className="text-center text-sm text-muted-foreground">
-        {(rankingParams.page - 1) * 20 + 1}-{Math.min(rankingParams.page * 20)}
-        위 표시
+        {rangeStart}-{rangeEnd}위 표시
       </div>
     </div>
   );

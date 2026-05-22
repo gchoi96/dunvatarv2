@@ -1,7 +1,5 @@
-// import { ParsedFrame } from "gifuct-js";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// export default function useGifAnimation(frames: ParsedFrame[]) {
 export default function useGifAnimation(frames: HTMLImageElement[]) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
@@ -19,9 +17,7 @@ export default function useGifAnimation(frames: HTMLImageElement[]) {
 
     const loop = () => {
       setFrameIndex((prev) => (prev + 1) % frames.length);
-      // const delay = frames[0]?.delay ?? 100;
-      const delay = 100;
-      timerRef.current = setTimeout(loop, delay);
+      timerRef.current = setTimeout(loop, 100);
     };
     loop();
   }, [frames]);
@@ -66,11 +62,5 @@ export default function useGifAnimation(frames: HTMLImageElement[]) {
     return () => clearTimer();
   }, [clearTimer]);
 
-  return {
-    isPlaying,
-    frameIndex,
-    togglePlay,
-    handleNextFrame,
-    handlePrevFrame,
-  };
+  return { isPlaying, frameIndex, togglePlay, handleNextFrame, handlePrevFrame };
 }
