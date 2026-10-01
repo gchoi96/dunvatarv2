@@ -14,10 +14,8 @@ interface IListStore {
   setSearchQuery: (query: string) => void;
   selectedSlot: string;
   setSelectedSlot: (slot: string) => void;
-  selectedAvatarParts: {
-    [key: string]: string;
-  };
-  setSelectedAvatarParts: (parts: { [key: string]: string }) => void;
+  selectedAvatarParts: Record<string, string>;
+  setSelectedAvatarParts: (parts: Record<string, string>) => void;
   deleteSelectedAvatarPart: (slot: string) => void;
   clearSelectedAvatarParts: () => void;
 }
@@ -26,34 +24,27 @@ export const listStore = create<IListStore>((set) => ({
   selectedJob: JOB_MAP[JOB.SWORDMAN].id,
   selectedOrder: LOOK_ORDER_TYPE_MAP[LOOK_ORDER_TYPE.DATE].id,
   isFilterModalOpen: false,
-  setIsFilterModalOpen: (isOpen: boolean) =>
-    set(() => ({ isFilterModalOpen: isOpen, searchQuery: "" })),
-  setSelectedJob: (jobId: string) =>
-    set(() => ({
-      selectedJob: jobId,
-      selectedAvatarParts: {},
-    })),
-  setSelectedOrder: (orderId: string) =>
-    set(() => ({ selectedOrder: orderId })),
+  setIsFilterModalOpen: (isOpen) =>
+    set({ isFilterModalOpen: isOpen, searchQuery: "" }),
+  setSelectedJob: (jobId) =>
+    set({ selectedJob: jobId, selectedAvatarParts: {} }),
+  setSelectedOrder: (orderId) => set({ selectedOrder: orderId }),
   searchQuery: "",
-  setSearchQuery: (query: string) => set(() => ({ searchQuery: query })),
+  setSearchQuery: (query) => set({ searchQuery: query }),
   selectedSlot: SLOT_MAP[SLOT.HAIR].id,
-  setSelectedSlot: (slot: string) => set(() => ({ selectedSlot: slot })),
+  setSelectedSlot: (slot) => set({ selectedSlot: slot }),
   selectedAvatarParts: {},
-  setSelectedAvatarParts: (parts: { [key: string]: string }) =>
+  setSelectedAvatarParts: (parts) =>
     set((state) => ({
-      selectedAvatarParts: {
-        ...state.selectedAvatarParts,
-        ...parts,
-      },
+      selectedAvatarParts: { ...state.selectedAvatarParts, ...parts },
     })),
-  deleteSelectedAvatarPart: (slot: string) =>
+  deleteSelectedAvatarPart: (slot) =>
     set((state) => {
-      const prev = { ...state.selectedAvatarParts };
-      delete prev[slot];
-      return { selectedAvatarParts: prev };
+      const next = { ...state.selectedAvatarParts };
+      delete next[slot];
+      return { selectedAvatarParts: next };
     }),
-  clearSelectedAvatarParts: () => set(() => ({ selectedAvatarParts: {} })),
+  clearSelectedAvatarParts: () => set({ selectedAvatarParts: {} }),
 }));
 
 export const useListStore = <T>(selector: (state: IListStore) => T) => {

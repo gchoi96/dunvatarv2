@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { createCanvasFromFrame } from "@/lib/utils";
 import { AnimationControls } from "@/app/_components/AnimationControls";
 import useContainerSize from "@/app/_components/GifPlayer/_hooks/useContainerSize";
 import useGifAnimation from "@/app/_components/GifPlayer/_hooks/useGifAnimation";
@@ -26,13 +25,8 @@ export default function GifPlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const containerSize = useContainerSize(containerRef);
   const { frames, isLoading } = useGifFrames(urls);
-  const {
-    isPlaying,
-    frameIndex,
-    togglePlay,
-    handleNextFrame,
-    handlePrevFrame,
-  } = useGifAnimation(frames);
+  const { isPlaying, frameIndex, togglePlay, handleNextFrame, handlePrevFrame } =
+    useGifAnimation(frames);
 
   useEffect(() => {
     return () => {
@@ -42,52 +36,36 @@ export default function GifPlayer({
 
   const canvasProps = useMemo(() => {
     if (containerSize.width === 0 || frames.length === 0) {
-      return {
-        canvasWidth: 0,
-        canvasHeight: 0,
-        gifWidth: 0,
-        gifHeight: 0,
-        dx: 0,
-        dy: 0,
-      };
+      return { canvasWidth: 0, canvasHeight: 0, gifWidth: 0, gifHeight: 0, dx: 0, dy: 0 };
     }
 
     const { width: canvasWidth, height: canvasHeight } = containerSize;
-    const originalWidth = 200;
-    const originalHeight = 230;
-    const scale = canvasHeight / originalHeight;
+    const scale = canvasHeight / 230;
     const gifHeight = canvasHeight;
-    const gifWidth = scale * originalWidth;
+    const gifWidth = scale * 200;
     const dx = (canvasWidth - gifWidth) / 2;
-    const dy = 0;
 
-    return { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy };
+    return { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy: 0 };
   }, [containerSize, frames]);
 
   const draw = useCallback(
-    async (index: number) => {
+    (index: number) => {
       const canvas = canvasRef.current;
-      if (!canvas || frames.length === 0 || !containerRef.current) return;
+      if (!canvas || frames.length === 0) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       const frame = frames[index];
       if (!frame) return;
-      const tempCanvas = await createCanvasFromFrame(frame);
-      if (!tempCanvas) return;
 
-      const { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy } =
-        canvasProps;
-
+      const { canvasWidth, canvasHeight, gifWidth, gifHeight, dx, dy } = canvasProps;
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-      ctx.drawImage(tempCanvas, dx, dy, gifWidth, gifHeight);
+      ctx.drawImage(frame, dx, dy, gifWidth, gifHeight);
     },
     [frames, canvasProps]
   );
 
   useEffect(() => {
-    if (isLoading || !frames.length) {
-      return;
-    }
+    if (isLoading || !frames.length) return;
     draw(frameIndex);
   }, [frameIndex, draw, isLoading, frames.length]);
 

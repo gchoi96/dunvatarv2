@@ -10,21 +10,21 @@ import { useAvatarPartListQuery } from "@/app/list/hooks/useAvatarPartListQuery"
 import { AvatarPart } from "@/types/AvatarPart";
 
 export default function AvatarPartList() {
-  const [
+  const {
     selectedJob,
     searchQuery,
     selectedSlot,
     setSelectedAvatarPart,
     selectedAvatarParts,
     orderType,
-  ] = useCreateStore((state) => [
-    state.selectedJob,
-    state.searchQuery,
-    state.selectedSlot,
-    state.setSelectedAvatarPart,
-    state.selectedAvatarParts,
-    state.orderType,
-  ]);
+  } = useCreateStore((state) => ({
+    selectedJob: state.selectedJob,
+    searchQuery: state.searchQuery,
+    selectedSlot: state.selectedSlot,
+    setSelectedAvatarPart: state.setSelectedAvatarPart,
+    selectedAvatarParts: state.selectedAvatarParts,
+    orderType: state.orderType,
+  }));
 
   const { data, fetchNextPage, hasNextPage } = useAvatarPartListQuery({
     selectedJob,
@@ -45,7 +45,7 @@ export default function AvatarPartList() {
     <ScrollArea className="flex-1 p-4 overflow-y-auto" id="scroll-area">
       <InfiniteScroll
         dataLength={
-          data?.pages.reduce((acc, page) => acc + page.items.length, 0) || 0
+          data?.pages.reduce((acc, page) => acc + page.items.length, 0) ?? 0
         }
         next={fetchNextPage}
         hasMore={hasNextPage}

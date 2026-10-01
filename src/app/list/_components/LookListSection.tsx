@@ -10,13 +10,13 @@ import { useLookListQuery } from "../hooks/useLookListQuery";
 import { useListStore } from "@/stores/listStore";
 
 export default function LookListSection() {
-  const [selectedJob, selectedOrder, selectedAvatarParts, setSelectedJob] =
-    useListStore((state) => [
-      state.selectedJob,
-      state.selectedOrder,
-      state.selectedAvatarParts,
-      state.setSelectedJob,
-    ]);
+  const { selectedJob, selectedOrder, selectedAvatarParts, setSelectedJob } =
+    useListStore((state) => ({
+      selectedJob: state.selectedJob,
+      selectedOrder: state.selectedOrder,
+      selectedAvatarParts: state.selectedAvatarParts,
+      setSelectedJob: state.setSelectedJob,
+    }));
 
   const job = useSearchParams().get("job");
 
@@ -27,16 +27,14 @@ export default function LookListSection() {
   });
 
   useEffect(() => {
-    if (!job) {
-      return;
-    }
+    if (!job) return;
     setSelectedJob(job);
   }, [job, setSelectedJob]);
 
   return (
     <InfiniteScroll
       dataLength={
-        data?.pages.reduce((acc, page) => acc + page.items.length, 0) || 0
+        data?.pages.reduce((acc, page) => acc + page.items.length, 0) ?? 0
       }
       next={fetchNextPage}
       hasMore={hasNextPage}
@@ -49,9 +47,9 @@ export default function LookListSection() {
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {data?.pages.map((page) =>
-          page.items.map((item, idx) => {
-            return <LookCard key={`${item.id} ${idx}`} data={item} />;
-          })
+          page.items.map((item, idx) => (
+            <LookCard key={`${item.id}-${idx}`} data={item} />
+          ))
         )}
       </div>
     </InfiniteScroll>

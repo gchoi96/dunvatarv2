@@ -9,74 +9,74 @@ import { Input } from "@/app/_components/ui/input";
 import ReinforceEquipmentInfo from "../_components/ReinforceEquipmentInfo";
 import ReinforceSetting from "../_components/ReinforceSetting";
 import ReinforceResult from "../_components/ReinforceResult";
-import {
-  ReinforceSimulateResult,
-  useReinforceStore,
-} from "@/stores/reinforceStore";
+import { useReinforceStore } from "@/stores/reinforceStore";
 import ReinforceMaterials from "../_components/ReinforceMaterials";
 
 export default function ReinforcePage() {
-  const [
+  const {
     currentReinforce,
     goal,
     safetyStepList,
     isWeapon,
-    setResults,
+    setSimulateResults,
     isEvent,
     protector,
     cube,
     crystal,
-  ] = useReinforceStore((state) => [
-    state.currentReinforce,
-    state.goal,
-    state.safetyStepList,
-    state.isWeapon,
-    state.setSimulateResults,
-    state.isEvent,
-    state.protector,
-    state.cube,
-    state.crystal,
-  ]);
+  } = useReinforceStore((state) => ({
+    currentReinforce: state.currentReinforce,
+    goal: state.goal,
+    safetyStepList: state.safetyStepList,
+    isWeapon: state.isWeapon,
+    setSimulateResults: state.setSimulateResults,
+    isEvent: state.isEvent,
+    protector: state.protector,
+    cube: state.cube,
+    crystal: state.crystal,
+  }));
 
   const workerRef = useRef<Worker>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [runCount, setRunCount] = useState(100000);
 
-  const onClickRun = () => {
-    setIsRunning(true);
-  };
+  const onClickRun = () => setIsRunning(true);
 
   const onClickStop = () => {
     setProgress(0);
     setIsRunning(false);
     workerRef.current?.terminate();
   };
+
   useEffect(() => {
     if (!isRunning) return;
+
     workerRef.current = new Worker(new URL("./worker.ts", import.meta.url));
     workerRef.current.onmessage = (
       event: MessageEvent<{
         type: string;
-        value: ReinforceSimulateResult[] | number;
+        value: { gold: number; crystal: number; cube: number; destroyCount: number }[] | number;
       }>
     ) => {
       if (event.data.type === "complete") {
-        const results: ReinforceSimulateResult[] = (
-          event.data.value as ReinforceSimulateResult[]
-        )
-          .map((el) => {
-            let totalGold = el.gold;
-            totalGold += !crystal.enabled ? 0 : el.crystal * crystal.price;
-            totalGold += !cube.enabled ? 0 : el.cube * cube.price;
-            totalGold += !protector.enabled
-              ? 0
-              : el.destroyCount * protector.price;
-            return { ...el, totalGold };
-          })
+        const raw = event.data.value as {
+          gold: number;
+          crystal: number;
+          cube: number;
+          destroyCount: number;
+        }[];
+        const results = raw
+          .map((el) => ({
+            ...el,
+            totalGold:
+              el.gold +
+              (crystal.enabled ? el.crystal * crystal.price : 0) +
+              (cube.enabled ? el.cube * cube.price : 0) +
+              (protector.enabled ? el.destroyCount * protector.price : 0),
+          }))
           .filter((_, idx) => idx < runCount * 0.99);
 
-        setResults(results);
+        setSimulateResults(results);
         setProgress(0);
         setIsRunning(false);
         workerRef.current?.terminate();
@@ -86,20 +86,19 @@ export default function ReinforcePage() {
       }
     };
 
-    workerRef.current?.postMessage({
+    workerRef.current.postMessage({
       isEvent,
       start: currentReinforce,
-      goal: goal,
+      goal,
       safetySteps: new Set(safetyStepList),
-      runCount: runCount,
+      runCount,
       isWeapon,
     });
 
     return () => {
       workerRef.current?.terminate();
     };
-    // eslint-disable-next-line
-  }, [isRunning]);
+  }, [isRunning]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex flex-1 flex-col gap-4">
@@ -109,7 +108,7 @@ export default function ReinforcePage() {
           <ReinforceEquipmentInfo />
           <ReinforceSetting />
           <ReinforceMaterials />
-          <div className="flex flex-col  items-center gap-4 px-2 sm:flex-row sm:justify-between">
+          <div className="flex flex-col items-center gap-4 px-2 sm:flex-row sm:justify-between">
             <div className="flex items-center gap-2">
               <Input
                 type="number"
@@ -118,15 +117,13 @@ export default function ReinforcePage() {
                 defaultValue={runCount}
                 min={1_000}
                 max={100_000}
-                onChange={(e) => {
-                  setRunCount(Number(e.target.value));
-                }}
+                onChange={(e) => setRunCount(Number(e.target.value))}
               />
               <span>회</span>
             </div>
             <div className="flex items-center gap-2">
               <Button
-                size={"lg"}
+                size="lg"
                 onClick={onClickRun}
                 disabled={!!progress}
                 className="flex-1"
@@ -142,7 +139,7 @@ export default function ReinforcePage() {
                 )}
               </Button>
               <Button
-                size={"lg"}
+                size="lg"
                 onClick={onClickStop}
                 disabled={!progress}
                 className="w-[100px]"
@@ -153,7 +150,6 @@ export default function ReinforcePage() {
           </div>
         </div>
         <Separator orientation="vertical" className="hidden lg:block" />
-        {/* 조결 총비용 파괴횟수 */}
         <div className="flex-1">
           <ReinforceResult />
         </div>
